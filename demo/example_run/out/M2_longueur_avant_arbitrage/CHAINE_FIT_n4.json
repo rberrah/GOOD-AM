@@ -1,0 +1,48 @@
+{
+    "depart_retenu": "theta_n2",
+    "ecart_bic_entre_departs": 1.5732,
+    "ecart_ofv_entre_departs": 1.5732,
+    "theta": [
+        7.610069855838034,
+        24.976116393975953,
+        112.39820584545788
+    ],
+    "omega": [
+        0.013753354040221386,
+        0.09637789807799395,
+        0.02889337162375591
+    ],
+    "n_transit": 4,
+    "clinical_use": false,
+    "bic": -2958.420267280911,
+    "structure": "1cmt_transit_Ffix_n4",
+    "ofv": -3005.509099532512,
+    "converged": true,
+    "research_poc_only": true,
+    "n_ajustements": 2,
+    "departs": [
+        {
+            "bic": -2956.847041485918,
+            "budget_s": 300,
+            "retenu": false,
+            "tronque": false,
+            "ofv": -3003.935873737519,
+            "converged": true,
+            "duree_s": 1.9,
+            "depart": "init_appelant"
+        },
+        {
+            "bic": -2958.420267280911,
+            "budget_s": 300,
+            "retenu": true,
+            "tronque": false,
+            "traduction": "3 θ traduits (noms de l'ajustement n2)",
+            "ofv": -3005.509099532512,
+            "converged": true,
+            "duree_s": 1.9,
+            "depart": "theta_n2",
+            "source_n": 2
+        }
+    ],
+    "correctif": "v1.6.6 : meilleur de deux départs par longueur"
+}

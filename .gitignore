@@ -1,0 +1,18 @@
+# Local environments (created by install.sh)
+.venv/
+.julia_depot/
+# Model files: distributed separately, never committed (see models/MODELS.json)
+engine/artifacts/
+*.joblib
+# Run outputs and user data
+runs/
+logs/
+engine/pillars/pillar_B_appjp/data/
+*.zip
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+goodam.env
+.julia_bin/
+_install_test/
+paper/work/

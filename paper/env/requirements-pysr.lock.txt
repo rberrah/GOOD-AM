@@ -1,0 +1,25 @@
+# The Python environment of the discovery layer (.venv_pysr of the thesis, installed 2026-10-11, unchanged
+# through the article runs). Python 3.10.18. pysr 1.5.10 drives Julia through juliacall 0.9.26.
+# The Julia side is pinned in paper/snapshots/pysr_env_39686332/.../Manifest.toml (SymbolicRegression 1.11.3).
+click==8.5.0
+cloudpickle==3.1.2
+filelock==3.32.7
+joblib==1.6.0
+juliacall==0.9.26
+juliapkg==0.1.27
+mpmath==1.3.0
+numpy==2.2.6
+pandas==2.3.3
+pysr==1.5.10
+python_dateutil==2.9.0.post0
+pytz==2026.5
+scikit_learn==1.7.2
+scipy==1.15.3
+semver==3.1.0
+six==1.17.0
+sympy==1.14.0
+threadpoolctl==3.7.0
+tomli==2.5.0
+tomlkit==0.15.1
+typing_extensions==4.16.0
+tzdata==2026.5

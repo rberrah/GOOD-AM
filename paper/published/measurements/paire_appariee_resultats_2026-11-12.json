@@ -1,0 +1,3027 @@
+{
+ "clinical_use": false,
+ "research_poc_only": true,
+ "temoins": {
+  "T1_expression_au_bit": {
+   "au_bit": 120,
+   "ecarts": []
+  },
+  "T2_f3_au_bit": {
+   "au_bit": 806,
+   "fichiers": 806,
+   "ecarts": []
+  },
+  "controle_emboitement": {
+   "paires": 446,
+   "ofv_au_dessus_de_R1": 60,
+   "pire": 944.1156367998842
+  },
+  "T3_defaut_au_bit": true
+ },
+ "scenarios": {
+  "F1b": {
+   "n": 20,
+   "decouvertes": {
+    "publie_REF_FIXED": 20,
+    "apparie_R1": 20,
+    "gagnees": 0,
+    "perdues": 0,
+    "mcnemar_p": 1.0
+   },
+   "transferts": {
+    "publie": 19,
+    "apparie": 19,
+    "gagnes": 0,
+    "perdus": 0,
+    "mcnemar_p": 1.0,
+    "faits": 20
+   },
+   "verdict_scenario": {
+    "publie": "PASS",
+    "apparie": "PASS"
+   },
+   "R1_moins_REF_FIXED_IC95": [
+    0.05495512054658036,
+    -0.9103192738257064,
+    0.6363670120979421,
+    20
+   ],
+   "expression_moins_R2_IC95": [
+    -0.5169545026958744,
+    -3.061588877160081,
+    1.2343150463614592,
+    20
+   ],
+   "contre_paire_decouvertes": 4,
+   "contre_paire_n": 20,
+   "deplaces": [],
+   "replicats": {
+    "F1b_r01": {
+     "bic_avec": -131.1276182239157,
+     "REF_FIXED": -95.89724641104416,
+     "R1": -93.8664908473024,
+     "R2": -133.1302377073517,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9950355327427909,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r02": {
+     "bic_avec": -13.033650891523576,
+     "REF_FIXED": 24.789338016650518,
+     "R1": 25.23572292047257,
+     "R2": -8.257688595686762,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9895530979584064,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r03": {
+     "bic_avec": -145.28312230017147,
+     "REF_FIXED": -97.43128113973904,
+     "R1": -99.82923088494445,
+     "R2": -148.01883654428994,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9962940103166942,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r04": {
+     "bic_avec": -199.9425492055641,
+     "REF_FIXED": -124.64646462209924,
+     "R1": -126.40676362712514,
+     "R2": -175.79145541310496,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9588743224845736,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1b_r05": {
+     "bic_avec": -140.67961059301084,
+     "REF_FIXED": -87.45774514746697,
+     "R1": -87.47716218251941,
+     "R2": -140.20145074781212,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9938870794280932,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r06": {
+     "bic_avec": -86.26789366177267,
+     "REF_FIXED": -20.310771875613952,
+     "R1": -20.87386004995996,
+     "R2": -75.96482238810562,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.984772422912945,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1b_r07": {
+     "bic_avec": -113.06255275973444,
+     "REF_FIXED": -58.19421067591588,
+     "R1": -58.83252188428344,
+     "R2": -106.84244895567626,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9863662824928746,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1b_r08": {
+     "bic_avec": -155.1806236095232,
+     "REF_FIXED": -111.43706109651674,
+     "R1": -112.27224026117418,
+     "R2": -149.6944349344434,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9736642578381485,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r09": {
+     "bic_avec": -140.51126644458895,
+     "REF_FIXED": -84.23753683939904,
+     "R1": -85.22299622239302,
+     "R2": -141.07556957586655,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9942006080697028,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r10": {
+     "bic_avec": -106.10431786503872,
+     "REF_FIXED": -75.32431296893654,
+     "R1": -75.16933992446977,
+     "R2": -110.71165714806291,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9720967368280425,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r11": {
+     "bic_avec": -191.1196712080138,
+     "REF_FIXED": -121.29205248271316,
+     "R1": -123.48123261304627,
+     "R2": -171.1566217062179,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9915295850562261,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1b_r12": {
+     "bic_avec": -76.8863365694771,
+     "REF_FIXED": -19.546872837538814,
+     "R1": -18.72052371716498,
+     "R2": -75.71745247455733,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9909504470088928,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r13": {
+     "bic_avec": -36.3769971494379,
+     "REF_FIXED": 13.102270936245061,
+     "R1": 9.516217184067662,
+     "R2": -38.78744192791896,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9931376179957285,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r14": {
+     "bic_avec": -56.65251969846652,
+     "REF_FIXED": -17.84704901904003,
+     "R1": -14.899609273236566,
+     "R2": -56.09677053827349,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9892256742586932,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r15": {
+     "bic_avec": -106.58580291223332,
+     "REF_FIXED": -81.01225411799527,
+     "R1": -80.88292684184967,
+     "R2": -105.59676672764188,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9795060978131004,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r16": {
+     "bic_avec": -123.30419680063908,
+     "REF_FIXED": -84.13309722544855,
+     "R1": -83.02197365776695,
+     "R2": -125.2085237620844,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9732213966335113,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r17": {
+     "bic_avec": -174.29618077974263,
+     "REF_FIXED": -115.55649824753434,
+     "R1": -116.68390586289337,
+     "R2": -174.31877392211598,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9880786181358068,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r18": {
+     "bic_avec": -112.54322322832925,
+     "REF_FIXED": -57.34348549404368,
+     "R1": -55.10532081619279,
+     "R2": -111.1960077698459,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9901223707656724,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r19": {
+     "bic_avec": -83.28714307845806,
+     "REF_FIXED": -66.85029678667706,
+     "R1": -66.64828426195484,
+     "R2": -87.14334344667687,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9699621391671905,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1b_r20": {
+     "bic_avec": -166.57573120182795,
+     "REF_FIXED": -130.39534074285513,
+     "R1": -127.8185979510047,
+     "R2": -167.01584637671277,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9715006398632545,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    }
+   },
+   "transferts_detail": [
+    {
+     "source": "F1b_r01",
+     "cible": "F1b_r02",
+     "publie": true,
+     "delta_vs_R1": -33.725555697321205,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r02",
+     "cible": "F1b_r03",
+     "publie": true,
+     "delta_vs_R1": -41.557554606904006,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r03",
+     "cible": "F1b_r04",
+     "publie": true,
+     "delta_vs_R1": -60.28361869751467,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r04",
+     "cible": "F1b_r05",
+     "publie": true,
+     "delta_vs_R1": -45.68362841725252,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r05",
+     "cible": "F1b_r06",
+     "publie": true,
+     "delta_vs_R1": -51.35081615916984,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r06",
+     "cible": "F1b_r07",
+     "publie": true,
+     "delta_vs_R1": -49.56567716962515,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r07",
+     "cible": "F1b_r08",
+     "publie": true,
+     "delta_vs_R1": -21.193606121939098,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r08",
+     "cible": "F1b_r09",
+     "publie": true,
+     "delta_vs_R1": -53.43715258510227,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r09",
+     "cible": "F1b_r10",
+     "publie": true,
+     "delta_vs_R1": -29.479000653655106,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r10",
+     "cible": "F1b_r11",
+     "publie": true,
+     "delta_vs_R1": -46.63608185054608,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r11",
+     "cible": "F1b_r12",
+     "publie": true,
+     "delta_vs_R1": -44.85763197403893,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r12",
+     "cible": "F1b_r13",
+     "publie": true,
+     "delta_vs_R1": -37.458298150133075,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r13",
+     "cible": "F1b_r14",
+     "publie": true,
+     "delta_vs_R1": -33.733187294402455,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r14",
+     "cible": "F1b_r15",
+     "publie": true,
+     "delta_vs_R1": -18.189735217803687,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r15",
+     "cible": "F1b_r16",
+     "publie": true,
+     "delta_vs_R1": -33.32970076085648,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r16",
+     "cible": "F1b_r17",
+     "publie": true,
+     "delta_vs_R1": -51.256044374007786,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r17",
+     "cible": "F1b_r18",
+     "publie": true,
+     "delta_vs_R1": -50.408974404654,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r18",
+     "cible": "F1b_r19",
+     "publie": false,
+     "delta_vs_R1": -3.1838035411381327,
+     "apparie": false
+    },
+    {
+     "source": "F1b_r19",
+     "cible": "F1b_r20",
+     "publie": true,
+     "delta_vs_R1": -31.051165740589596,
+     "apparie": true
+    },
+    {
+     "source": "F1b_r20",
+     "cible": "F1b_r01",
+     "publie": true,
+     "delta_vs_R1": -25.00694392231449,
+     "apparie": true
+    }
+   ]
+  },
+  "F1bp": {
+   "n": 20,
+   "decouvertes": {
+    "publie_REF_FIXED": 20,
+    "apparie_R1": 20,
+    "gagnees": 0,
+    "perdues": 0,
+    "mcnemar_p": 1.0
+   },
+   "transferts": {
+    "publie": 17,
+    "apparie": 16,
+    "gagnes": 0,
+    "perdus": 1,
+    "mcnemar_p": 1.0,
+    "faits": 20
+   },
+   "verdict_scenario": {
+    "publie": "PASS",
+    "apparie": "PASS"
+   },
+   "R1_moins_REF_FIXED_IC95": [
+    -0.009094775343342576,
+    -2.2933744055711465,
+    1.2563883520720438,
+    20
+   ],
+   "expression_moins_R2_IC95": null,
+   "contre_paire_decouvertes": 0,
+   "contre_paire_n": 0,
+   "deplaces": [],
+   "replicats": {
+    "F1bp_r01": {
+     "bic_avec": -99.20949293293735,
+     "REF_FIXED": -74.84187173162317,
+     "R1": -73.03423592492527,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.97746727174387,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r02": {
+     "bic_avec": -73.7243282205614,
+     "REF_FIXED": -42.398087890530576,
+     "R1": -40.96970599969295,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.979216560544186,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r03": {
+     "bic_avec": -104.95898238580311,
+     "REF_FIXED": -70.82555147488671,
+     "R1": -69.74115666158025,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9848558133018294,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r04": {
+     "bic_avec": -78.28438930209651,
+     "REF_FIXED": -36.5489352317,
+     "R1": -32.316187119035376,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9725741085346075,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r05": {
+     "bic_avec": -29.56343805719756,
+     "REF_FIXED": 24.40723291839869,
+     "R1": 26.07213106438998,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9678681373798507,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r06": {
+     "bic_avec": -54.79782283899384,
+     "REF_FIXED": -19.657412922725044,
+     "R1": -25.322298612326236,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9157994977154514,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r07": {
+     "bic_avec": -24.798093043098028,
+     "REF_FIXED": 3.1222238107665685,
+     "R1": 1.676034521952145,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9971124467608422,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r08": {
+     "bic_avec": -12.528789371718453,
+     "REF_FIXED": 7.8536016920372145,
+     "R1": 5.401995001758754,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9303193300501302,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r09": {
+     "bic_avec": -65.1338250888701,
+     "REF_FIXED": -50.15430090109237,
+     "R1": -52.060520638632894,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9491502575116969,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r10": {
+     "bic_avec": -227.7169375196828,
+     "REF_FIXED": -192.21643074657956,
+     "R1": -194.3515728674434,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9013812281907896,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r11": {
+     "bic_avec": -115.67091067654492,
+     "REF_FIXED": -105.82267386749638,
+     "R1": -108.41410367564049,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9342119342454251,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r12": {
+     "bic_avec": -151.0213266555842,
+     "REF_FIXED": -118.06920486945668,
+     "R1": -117.20365992475294,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9730180663792563,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r13": {
+     "bic_avec": -198.25100261880849,
+     "REF_FIXED": -167.03592078719302,
+     "R1": -170.9165815413668,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9843660396050169,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r14": {
+     "bic_avec": -153.34646048310154,
+     "REF_FIXED": -122.21740463036215,
+     "R1": -125.64947360132737,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9800693348737043,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r15": {
+     "bic_avec": -149.93045061770292,
+     "REF_FIXED": -121.76024968370751,
+     "R1": -122.0541972444556,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9666972707318287,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r16": {
+     "bic_avec": -85.14021056127223,
+     "REF_FIXED": -57.03594232353862,
+     "R1": -54.60797484431791,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9309235801272335,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r17": {
+     "bic_avec": -160.6810365871736,
+     "REF_FIXED": -124.11837986796809,
+     "R1": -123.84262185790669,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9723822090490037,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r18": {
+     "bic_avec": -109.11788590086341,
+     "REF_FIXED": -73.96671182324161,
+     "R1": -73.05065611132818,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9650132877969714,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r19": {
+     "bic_avec": -112.120222891027,
+     "REF_FIXED": -78.77695589630915,
+     "R1": -81.65811922851086,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9946431521430391,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    },
+    "F1bp_r20": {
+     "bic_avec": -108.99603446855411,
+     "REF_FIXED": -71.05731622062606,
+     "R1": -67.88932573840586,
+     "R2": null,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "AGE"
+      }
+     ],
+     "r": 0.9808599299053651,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": null
+    }
+   },
+   "transferts_detail": [
+    {
+     "source": "F1bp_r01",
+     "cible": "F1bp_r02",
+     "publie": true,
+     "delta_vs_R1": -27.58468836997241,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r02",
+     "cible": "F1bp_r03",
+     "publie": true,
+     "delta_vs_R1": -19.234947512583147,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r03",
+     "cible": "F1bp_r04",
+     "publie": true,
+     "delta_vs_R1": -31.569130378415423,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r04",
+     "cible": "F1bp_r05",
+     "publie": true,
+     "delta_vs_R1": -38.32468467175723,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r05",
+     "cible": "F1bp_r06",
+     "publie": true,
+     "delta_vs_R1": -7.354755401227379,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r06",
+     "cible": "F1bp_r07",
+     "publie": false,
+     "delta_vs_R1": -4.0934254402947055,
+     "apparie": false
+    },
+    {
+     "source": "F1bp_r07",
+     "cible": "F1bp_r08",
+     "publie": true,
+     "delta_vs_R1": -3.755956067662977,
+     "apparie": false
+    },
+    {
+     "source": "F1bp_r08",
+     "cible": "F1bp_r09",
+     "publie": false,
+     "delta_vs_R1": -3.827637936638233,
+     "apparie": false
+    },
+    {
+     "source": "F1bp_r09",
+     "cible": "F1bp_r10",
+     "publie": true,
+     "delta_vs_R1": -30.351016111958927,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r10",
+     "cible": "F1bp_r11",
+     "publie": false,
+     "delta_vs_R1": 2.480266465407041,
+     "apparie": false
+    },
+    {
+     "source": "F1bp_r11",
+     "cible": "F1bp_r12",
+     "publie": true,
+     "delta_vs_R1": -23.42850196177227,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r12",
+     "cible": "F1bp_r13",
+     "publie": true,
+     "delta_vs_R1": -9.271938208208297,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r13",
+     "cible": "F1bp_r14",
+     "publie": true,
+     "delta_vs_R1": -27.775791687695488,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r14",
+     "cible": "F1bp_r15",
+     "publie": true,
+     "delta_vs_R1": -18.42153900567959,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r15",
+     "cible": "F1bp_r16",
+     "publie": true,
+     "delta_vs_R1": -17.358218612938273,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r16",
+     "cible": "F1bp_r17",
+     "publie": true,
+     "delta_vs_R1": -13.81524309912524,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r17",
+     "cible": "F1bp_r18",
+     "publie": true,
+     "delta_vs_R1": -31.649487686774947,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r18",
+     "cible": "F1bp_r19",
+     "publie": true,
+     "delta_vs_R1": -24.157389498608993,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r19",
+     "cible": "F1bp_r20",
+     "publie": true,
+     "delta_vs_R1": -33.163586497951,
+     "apparie": true
+    },
+    {
+     "source": "F1bp_r20",
+     "cible": "F1bp_r01",
+     "publie": true,
+     "delta_vs_R1": -24.79339297322352,
+     "apparie": true
+    }
+   ]
+  },
+  "F1d": {
+   "n": 20,
+   "decouvertes": {
+    "publie_REF_FIXED": 19,
+    "apparie_R1": 19,
+    "gagnees": 0,
+    "perdues": 0,
+    "mcnemar_p": 1.0
+   },
+   "transferts": {
+    "publie": 14,
+    "apparie": 14,
+    "gagnes": 0,
+    "perdus": 0,
+    "mcnemar_p": 1.0,
+    "faits": 20
+   },
+   "verdict_scenario": {
+    "publie": "PASS",
+    "apparie": "PASS"
+   },
+   "R1_moins_REF_FIXED_IC95": [
+    -0.15471303313704254,
+    -1.3343022970388887,
+    0.4297200626015609,
+    20
+   ],
+   "expression_moins_R2_IC95": [
+    -0.31390783050044035,
+    -1.6179718555491718,
+    1.3216477980180201,
+    20
+   ],
+   "contre_paire_decouvertes": 4,
+   "contre_paire_n": 20,
+   "deplaces": [],
+   "replicats": {
+    "F1d_r01": {
+     "bic_avec": -139.00626882938965,
+     "REF_FIXED": -120.85615501803329,
+     "R1": -123.87354323334478,
+     "R2": -139.73601704969224,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9893722696119441,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r02": {
+     "bic_avec": -105.08726795701314,
+     "REF_FIXED": -102.57579338060225,
+     "R1": -102.11943614544,
+     "R2": -107.62597508896427,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9597557270570682,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F1d_r03": {
+     "bic_avec": -201.83227370242747,
+     "REF_FIXED": -195.3997788153802,
+     "R1": -195.67768520198874,
+     "R2": -205.39493950808824,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9670042764167545,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r04": {
+     "bic_avec": -45.86372432548073,
+     "REF_FIXED": -20.27994449719516,
+     "R1": -18.99061457564089,
+     "R2": -44.56548506642089,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 1.0,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r05": {
+     "bic_avec": -64.76317263686663,
+     "REF_FIXED": -52.412939834161406,
+     "R1": -56.003177615093875,
+     "R2": -69.06583045586096,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9903066850627114,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r06": {
+     "bic_avec": -201.79322099233423,
+     "REF_FIXED": -186.83140635414566,
+     "R1": -185.7886969046459,
+     "R2": -198.58418351331065,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9448123318347686,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r07": {
+     "bic_avec": -197.58636467785203,
+     "REF_FIXED": -180.5927613577909,
+     "R1": -182.08037115699017,
+     "R2": -183.4545070499537,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9523915429816774,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1d_r08": {
+     "bic_avec": -225.07583195621947,
+     "REF_FIXED": -193.0426384471819,
+     "R1": -194.2236332420604,
+     "R2": -228.88586469131113,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9999999999999998,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r09": {
+     "bic_avec": -206.1195001165184,
+     "REF_FIXED": -190.70422124986703,
+     "R1": -190.93363673087748,
+     "R2": -204.1817956644799,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9788180271750335,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r10": {
+     "bic_avec": -100.30756250242034,
+     "REF_FIXED": -68.06814104739101,
+     "R1": -67.66505815735013,
+     "R2": -99.1140720635121,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9908584711677615,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r11": {
+     "bic_avec": -213.44058577038868,
+     "REF_FIXED": -197.08036346191992,
+     "R1": -197.05537470618802,
+     "R2": -205.25098103621255,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9432919942548482,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1d_r12": {
+     "bic_avec": -91.58641801898368,
+     "REF_FIXED": -79.4067936616637,
+     "R1": -77.30903895211046,
+     "R2": -92.03501930347333,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9857787690978289,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r13": {
+     "bic_avec": -209.29877788441675,
+     "REF_FIXED": -186.0180500233793,
+     "R1": -184.5302538600761,
+     "R2": -208.5014864525157,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9894127366858624,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r14": {
+     "bic_avec": -179.97682694436298,
+     "REF_FIXED": -145.54567892961109,
+     "R1": -145.4051841431614,
+     "R2": -179.63078998755742,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9692740524895282,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r15": {
+     "bic_avec": -197.3533254955694,
+     "REF_FIXED": -168.91219800235297,
+     "R1": -168.9922085876166,
+     "R2": -198.08492568622884,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.997753005416523,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r16": {
+     "bic_avec": -172.88595415048883,
+     "REF_FIXED": -156.2829660967854,
+     "R1": -156.93777687893373,
+     "R2": -174.79764955586543,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9974452245414531,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r17": {
+     "bic_avec": -88.22704577475288,
+     "REF_FIXED": -73.41022887845426,
+     "R1": -71.97451953032967,
+     "R2": -87.94526707055756,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9814043834952053,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1d_r18": {
+     "bic_avec": -129.7219450275524,
+     "REF_FIXED": -107.45759771975256,
+     "R1": -109.55317957766815,
+     "R2": -112.16440744808598,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9946367404928432,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1d_r19": {
+     "bic_avec": -32.155177570766256,
+     "REF_FIXED": -7.153719927383209,
+     "R1": -8.813246166074252,
+     "R2": -16.08466588285197,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9987974558483728,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1d_r20": {
+     "bic_avec": -41.65129588884334,
+     "REF_FIXED": -18.59530654895063,
+     "R1": -20.61703497307711,
+     "R2": -44.3331352080414,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9681674793446289,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    }
+   },
+   "transferts_detail": [
+    {
+     "source": "F1d_r01",
+     "cible": "F1d_r02",
+     "publie": false,
+     "delta_vs_R1": -2.9693877718358834,
+     "apparie": false
+    },
+    {
+     "source": "F1d_r02",
+     "cible": "F1d_r03",
+     "publie": false,
+     "delta_vs_R1": -0.17631729935158091,
+     "apparie": false
+    },
+    {
+     "source": "F1d_r03",
+     "cible": "F1d_r04",
+     "publie": true,
+     "delta_vs_R1": -16.723743350911683,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r04",
+     "cible": "F1d_r05",
+     "publie": true,
+     "delta_vs_R1": -9.220644067650639,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r05",
+     "cible": "F1d_r06",
+     "publie": true,
+     "delta_vs_R1": -19.25187595617581,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r06",
+     "cible": "F1d_r07",
+     "publie": false,
+     "delta_vs_R1": -2.49873290118083,
+     "apparie": false
+    },
+    {
+     "source": "F1d_r07",
+     "cible": "F1d_r08",
+     "publie": true,
+     "delta_vs_R1": -11.167239929858766,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r08",
+     "cible": "F1d_r09",
+     "publie": true,
+     "delta_vs_R1": -11.29212715972011,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r09",
+     "cible": "F1d_r10",
+     "publie": true,
+     "delta_vs_R1": -20.71801526015075,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r10",
+     "cible": "F1d_r11",
+     "publie": false,
+     "delta_vs_R1": -5.907571828178021,
+     "apparie": false
+    },
+    {
+     "source": "F1d_r11",
+     "cible": "F1d_r12",
+     "publie": false,
+     "delta_vs_R1": 0.32703938190594783,
+     "apparie": false
+    },
+    {
+     "source": "F1d_r12",
+     "cible": "F1d_r13",
+     "publie": true,
+     "delta_vs_R1": -16.97014717610739,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r13",
+     "cible": "F1d_r14",
+     "publie": true,
+     "delta_vs_R1": -30.707443441556308,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r14",
+     "cible": "F1d_r15",
+     "publie": true,
+     "delta_vs_R1": -18.669686925090133,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r15",
+     "cible": "F1d_r16",
+     "publie": true,
+     "delta_vs_R1": -12.338515816145701,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r16",
+     "cible": "F1d_r17",
+     "publie": true,
+     "delta_vs_R1": -21.684512612070264,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r17",
+     "cible": "F1d_r18",
+     "publie": true,
+     "delta_vs_R1": -9.985621932753006,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r18",
+     "cible": "F1d_r19",
+     "publie": true,
+     "delta_vs_R1": -19.296022125146962,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r19",
+     "cible": "F1d_r20",
+     "publie": true,
+     "delta_vs_R1": -15.935467388766881,
+     "apparie": true
+    },
+    {
+     "source": "F1d_r20",
+     "cible": "F1d_r01",
+     "publie": false,
+     "delta_vs_R1": -2.1092565756660235,
+     "apparie": false
+    }
+   ]
+  },
+  "F1e": {
+   "n": 20,
+   "decouvertes": {
+    "publie_REF_FIXED": 20,
+    "apparie_R1": 20,
+    "gagnees": 0,
+    "perdues": 0,
+    "mcnemar_p": 1.0
+   },
+   "transferts": {
+    "publie": 17,
+    "apparie": 17,
+    "gagnes": 0,
+    "perdus": 0,
+    "mcnemar_p": 1.0,
+    "faits": 20
+   },
+   "verdict_scenario": {
+    "publie": "PASS",
+    "apparie": "PASS"
+   },
+   "R1_moins_REF_FIXED_IC95": [
+    -0.06051318064572797,
+    -0.9154961742313219,
+    0.8605453058512182,
+    20
+   ],
+   "expression_moins_R2_IC95": [
+    -1.4484368751192207,
+    -3.245245421700787,
+    0.12094125784504683,
+    20
+   ],
+   "contre_paire_decouvertes": 3,
+   "contre_paire_n": 20,
+   "deplaces": [],
+   "replicats": {
+    "F1e_r01": {
+     "bic_avec": -110.8896383732834,
+     "REF_FIXED": -92.29361233685361,
+     "R1": -93.03951073990527,
+     "R2": -116.51326598994028,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9735344715363867,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r02": {
+     "bic_avec": -132.49231576319386,
+     "REF_FIXED": -108.06762607185303,
+     "R1": -107.12816661433757,
+     "R2": -131.1809650770008,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9589740497014033,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r03": {
+     "bic_avec": -163.49006575771543,
+     "REF_FIXED": -144.92209800466804,
+     "R1": -146.00719195007903,
+     "R2": -165.24614335401787,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "HT_M"
+      }
+     ],
+     "r": 0.9740242891042064,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r04": {
+     "bic_avec": -205.48385201811828,
+     "REF_FIXED": -173.92759699469931,
+     "R1": -176.28111959111934,
+     "R2": -201.3245828805507,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9784531760714219,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r05": {
+     "bic_avec": -90.73402817379596,
+     "REF_FIXED": -60.599322874363,
+     "R1": -63.15929618499467,
+     "R2": -96.38235644949607,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "HT_M"
+      }
+     ],
+     "r": 0.9474202161945964,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r06": {
+     "bic_avec": -135.74768882832194,
+     "REF_FIXED": -106.80612238932022,
+     "R1": -107.5143849609511,
+     "R2": -131.6029472676071,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9599007363754465,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r07": {
+     "bic_avec": -159.94070843338156,
+     "REF_FIXED": -135.19392129807355,
+     "R1": -134.8054289105407,
+     "R2": -159.03848246304105,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9532604782826184,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r08": {
+     "bic_avec": -182.07053692740465,
+     "REF_FIXED": -159.27701316156086,
+     "R1": -155.96984492273592,
+     "R2": -175.60823262557713,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9746194729822634,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1e_r09": {
+     "bic_avec": -160.3780365124963,
+     "REF_FIXED": -138.388245253057,
+     "R1": -137.53675725913826,
+     "R2": -158.10812019735238,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9897616822106807,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r10": {
+     "bic_avec": -64.48680061116517,
+     "REF_FIXED": -40.940232522282486,
+     "R1": -47.41767261979601,
+     "R2": -67.50523387899953,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9853057190615551,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r11": {
+     "bic_avec": -175.51394638515035,
+     "REF_FIXED": -150.97604292253425,
+     "R1": -151.29811377635232,
+     "R2": -167.96282700566104,
+     "R1_effet": [
+      {
+       "shape": "linear",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9914756146361362,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1e_r12": {
+     "bic_avec": -160.6000648753273,
+     "REF_FIXED": -121.23112044276473,
+     "R1": -121.24872530371547,
+     "R2": -161.7441733613579,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9820807809470339,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r13": {
+     "bic_avec": -122.84828303822886,
+     "REF_FIXED": -78.06998373110414,
+     "R1": -80.4367062163706,
+     "R2": -116.35585903590545,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9909525634102492,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": true
+    },
+    "F1e_r14": {
+     "bic_avec": -3.96505908717079,
+     "REF_FIXED": 29.980238629779357,
+     "R1": 29.876817129438642,
+     "R2": -2.3795360231254143,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.985680018414141,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r15": {
+     "bic_avec": -168.83820122752027,
+     "REF_FIXED": -154.49608489247908,
+     "R1": -152.4808859857922,
+     "R2": -167.62721534296085,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9750693299998353,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r16": {
+     "bic_avec": -59.68722490003803,
+     "REF_FIXED": -45.1546218382049,
+     "R1": -44.842046650631005,
+     "R2": -56.712300460979904,
+     "R1_effet": [
+      {
+       "shape": "exp",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9406754692877588,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r17": {
+     "bic_avec": -187.733384589092,
+     "REF_FIXED": -163.78655395900626,
+     "R1": -162.55703950718484,
+     "R2": -191.84678591296702,
+     "R1_effet": [
+      {
+       "shape": "binary",
+       "covariate": "SEX"
+      }
+     ],
+     "r": 0.9714732810327441,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r18": {
+     "bic_avec": -73.30534691365553,
+     "REF_FIXED": -40.911664135777585,
+     "R1": -39.89114237827313,
+     "R2": -72.2906090966474,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9789439289332218,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r19": {
+     "bic_avec": -169.92793240331704,
+     "REF_FIXED": -139.2719634152714,
+     "R1": -140.6824363421683,
+     "R2": -168.1878223272669,
+     "R1_effet": [
+      {
+       "shape": "binary",
+       "covariate": "SEX"
+      }
+     ],
+     "r": 0.9784264985656485,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F1e_r20": {
+     "bic_avec": -148.9061187191206,
+     "REF_FIXED": -130.43216563394836,
+     "R1": -129.56256301616466,
+     "R2": -145.39055231477715,
+     "R1_effet": [
+      {
+       "shape": "emax",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9472078625595411,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    }
+   },
+   "transferts_detail": [
+    {
+     "source": "F1e_r01",
+     "cible": "F1e_r02",
+     "publie": true,
+     "delta_vs_R1": -15.889569593205707,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r02",
+     "cible": "F1e_r03",
+     "publie": true,
+     "delta_vs_R1": -16.081036598835027,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r03",
+     "cible": "F1e_r04",
+     "publie": true,
+     "delta_vs_R1": -17.981018594443498,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r04",
+     "cible": "F1e_r05",
+     "publie": true,
+     "delta_vs_R1": -13.305135708321131,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r05",
+     "cible": "F1e_r06",
+     "publie": true,
+     "delta_vs_R1": -6.425317860899781,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r06",
+     "cible": "F1e_r07",
+     "publie": true,
+     "delta_vs_R1": -13.846340009300974,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r07",
+     "cible": "F1e_r08",
+     "publie": true,
+     "delta_vs_R1": -11.668655679017803,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r08",
+     "cible": "F1e_r09",
+     "publie": true,
+     "delta_vs_R1": -12.399190400614174,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r09",
+     "cible": "F1e_r10",
+     "publie": true,
+     "delta_vs_R1": -23.503555801586018,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r10",
+     "cible": "F1e_r11",
+     "publie": true,
+     "delta_vs_R1": -12.351755976649173,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r11",
+     "cible": "F1e_r12",
+     "publie": true,
+     "delta_vs_R1": -25.55410184086074,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r12",
+     "cible": "F1e_r13",
+     "publie": true,
+     "delta_vs_R1": -25.293564774578655,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r13",
+     "cible": "F1e_r14",
+     "publie": true,
+     "delta_vs_R1": -23.72389275745293,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r14",
+     "cible": "F1e_r15",
+     "publie": true,
+     "delta_vs_R1": -17.865541466932257,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r15",
+     "cible": "F1e_r16",
+     "publie": false,
+     "delta_vs_R1": -3.989021662885463,
+     "apparie": false
+    },
+    {
+     "source": "F1e_r16",
+     "cible": "F1e_r17",
+     "publie": false,
+     "delta_vs_R1": -3.1870569043488786,
+     "apparie": false
+    },
+    {
+     "source": "F1e_r17",
+     "cible": "F1e_r18",
+     "publie": true,
+     "delta_vs_R1": -26.757728419056775,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r18",
+     "cible": "F1e_r19",
+     "publie": true,
+     "delta_vs_R1": -22.727849504582025,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r19",
+     "cible": "F1e_r20",
+     "publie": true,
+     "delta_vs_R1": -14.710500234365071,
+     "apparie": true
+    },
+    {
+     "source": "F1e_r20",
+     "cible": "F1e_r01",
+     "publie": false,
+     "delta_vs_R1": -0.7636463965454681,
+     "apparie": false
+    }
+   ]
+  },
+  "F4a": {
+   "n": 20,
+   "decouvertes": {
+    "publie_REF_FIXED": 19,
+    "apparie_R1": 19,
+    "gagnees": 0,
+    "perdues": 0,
+    "mcnemar_p": 1.0
+   },
+   "transferts": {
+    "publie": 14,
+    "apparie": 14,
+    "gagnes": 0,
+    "perdus": 0,
+    "mcnemar_p": 1.0,
+    "faits": 20
+   },
+   "verdict_scenario": {
+    "publie": "PASS",
+    "apparie": "PASS"
+   },
+   "R1_moins_REF_FIXED_IC95": [
+    0.04944500720800704,
+    -1.2842374834855264,
+    1.946834823208249,
+    20
+   ],
+   "expression_moins_R2_IC95": [
+    15.937773361454461,
+    10.017865344975647,
+    20.65964893006482,
+    20
+   ],
+   "contre_paire_decouvertes": 0,
+   "contre_paire_n": 20,
+   "deplaces": [],
+   "replicats": {
+    "F4a_r01": {
+     "bic_avec": 150.43844170290848,
+     "REF_FIXED": 178.38571048915796,
+     "R1": 184.81680277969633,
+     "R2": 155.2366692376061,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9931979371421448,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r02": {
+     "bic_avec": 254.534114230075,
+     "REF_FIXED": 286.74449509510004,
+     "R1": 285.45272916158376,
+     "R2": 239.10394293082913,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.981277006811005,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r03": {
+     "bic_avec": 183.28211888059718,
+     "REF_FIXED": 174.28339590359258,
+     "R1": 176.4616538473241,
+     "R2": 149.37407585046395,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9891835056299156,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4a_r04": {
+     "bic_avec": 159.93830328989432,
+     "REF_FIXED": 176.5935234864026,
+     "R1": 176.18764753702257,
+     "R2": 140.2876162572391,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9951577706778229,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r05": {
+     "bic_avec": 202.328324224752,
+     "REF_FIXED": 263.0323547471065,
+     "R1": 259.83931012506235,
+     "R2": 193.08783859649614,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9927399064632009,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r06": {
+     "bic_avec": 106.21140152720716,
+     "REF_FIXED": 124.01468921952329,
+     "R1": 125.73010092220827,
+     "R2": 89.7660261035441,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9867026171487666,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r07": {
+     "bic_avec": 233.92217934848182,
+     "REF_FIXED": 267.4710160403672,
+     "R1": 265.47234093430774,
+     "R2": 231.9478464008307,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9895632164559232,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r08": {
+     "bic_avec": 274.3191961632626,
+     "REF_FIXED": 311.4138713542979,
+     "R1": 319.00909321864106,
+     "R2": 265.97931473969044,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9938621948580114,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r09": {
+     "bic_avec": 106.58064021152552,
+     "REF_FIXED": 140.5263702129544,
+     "R1": 139.2496611794996,
+     "R2": 93.29549982885261,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9958644476598703,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r10": {
+     "bic_avec": 192.48730871780347,
+     "REF_FIXED": 233.27569750147742,
+     "R1": 235.6256556747735,
+     "R2": 178.34003028438278,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.994432200856178,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r11": {
+     "bic_avec": 99.06352394819206,
+     "REF_FIXED": 119.95891589574748,
+     "R1": 118.63664268670236,
+     "R2": 81.80962421437873,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9901416391610502,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r12": {
+     "bic_avec": 265.06606043532094,
+     "REF_FIXED": 275.1045176376486,
+     "R1": 275.2447514882999,
+     "R2": 242.13352016509788,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9914651477026682,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r13": {
+     "bic_avec": 273.65328696381914,
+     "REF_FIXED": 288.05730170302985,
+     "R1": 286.31336808170386,
+     "R2": 251.49128285316056,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9906263581364553,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r14": {
+     "bic_avec": 245.47580164826144,
+     "REF_FIXED": 297.4637900616708,
+     "R1": 296.2746633899252,
+     "R2": 223.807190820787,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9944552312331938,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r15": {
+     "bic_avec": 150.61945439635699,
+     "REF_FIXED": 191.01882322187126,
+     "R1": 190.97747938563595,
+     "R2": 142.38966818924922,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9973993524462298,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r16": {
+     "bic_avec": 223.4856880512353,
+     "REF_FIXED": 247.79580645609767,
+     "R1": 258.49453072240226,
+     "R2": 195.03374270356113,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9871602565696926,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r17": {
+     "bic_avec": 166.80726519122695,
+     "REF_FIXED": 177.21365133094955,
+     "R1": 180.560825420371,
+     "R2": 156.01202012953152,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9842437166340198,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r18": {
+     "bic_avec": 166.98285009345258,
+     "REF_FIXED": 189.6981210046802,
+     "R1": 188.1565617431128,
+     "R2": 138.64135705819882,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9905242034728642,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r19": {
+     "bic_avec": 258.40556299156276,
+     "REF_FIXED": 268.8862761658853,
+     "R1": 269.3445306487501,
+     "R2": 250.44752977928943,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.992586826792925,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4a_r20": {
+     "bic_avec": 312.19347743785363,
+     "REF_FIXED": 339.6547520873425,
+     "R1": 340.61937544216386,
+     "R2": 294.6288223363852,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9949458468724602,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    }
+   },
+   "transferts_detail": [
+    {
+     "source": "F4a_r01",
+     "cible": "F4a_r02",
+     "publie": true,
+     "delta_vs_R1": -36.834841289245645,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r02",
+     "cible": "F4a_r03",
+     "publie": false,
+     "delta_vs_R1": 20.037121489089003,
+     "apparie": false
+    },
+    {
+     "source": "F4a_r03",
+     "cible": "F4a_r04",
+     "publie": false,
+     "delta_vs_R1": 3.070145334091876,
+     "apparie": false
+    },
+    {
+     "source": "F4a_r04",
+     "cible": "F4a_r05",
+     "publie": true,
+     "delta_vs_R1": -53.81381684739304,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r05",
+     "cible": "F4a_r06",
+     "publie": true,
+     "delta_vs_R1": -11.664648476193122,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r06",
+     "cible": "F4a_r07",
+     "publie": true,
+     "delta_vs_R1": -21.581843452752707,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r07",
+     "cible": "F4a_r08",
+     "publie": true,
+     "delta_vs_R1": -37.574170531067864,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r08",
+     "cible": "F4a_r09",
+     "publie": true,
+     "delta_vs_R1": -17.64885401249154,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r09",
+     "cible": "F4a_r10",
+     "publie": true,
+     "delta_vs_R1": -52.56269674918585,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r10",
+     "cible": "F4a_r11",
+     "publie": true,
+     "delta_vs_R1": -22.90132608293051,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r11",
+     "cible": "F4a_r12",
+     "publie": false,
+     "delta_vs_R1": -4.880570637815254,
+     "apparie": false
+    },
+    {
+     "source": "F4a_r12",
+     "cible": "F4a_r13",
+     "publie": true,
+     "delta_vs_R1": -13.75937652328895,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r13",
+     "cible": "F4a_r14",
+     "publie": true,
+     "delta_vs_R1": -38.88300361545777,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r14",
+     "cible": "F4a_r15",
+     "publie": true,
+     "delta_vs_R1": -13.34614945727597,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r15",
+     "cible": "F4a_r16",
+     "publie": true,
+     "delta_vs_R1": -58.22680005991228,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r16",
+     "cible": "F4a_r17",
+     "publie": false,
+     "delta_vs_R1": 14.684584947159976,
+     "apparie": false
+    },
+    {
+     "source": "F4a_r17",
+     "cible": "F4a_r18",
+     "publie": false,
+     "delta_vs_R1": -2.2822183365753688,
+     "apparie": false
+    },
+    {
+     "source": "F4a_r18",
+     "cible": "F4a_r19",
+     "publie": false,
+     "delta_vs_R1": 17.795220043399297,
+     "apparie": false
+    },
+    {
+     "source": "F4a_r19",
+     "cible": "F4a_r20",
+     "publie": true,
+     "delta_vs_R1": -20.513060332420935,
+     "apparie": true
+    },
+    {
+     "source": "F4a_r20",
+     "cible": "F4a_r01",
+     "publie": true,
+     "delta_vs_R1": -15.516634681128977,
+     "apparie": true
+    }
+   ]
+  },
+  "F4b": {
+   "n": 20,
+   "decouvertes": {
+    "publie_REF_FIXED": 9,
+    "apparie_R1": 11,
+    "gagnees": 2,
+    "perdues": 0,
+    "mcnemar_p": 0.5
+   },
+   "transferts": {
+    "publie": 2,
+    "apparie": 2,
+    "gagnes": 0,
+    "perdus": 0,
+    "mcnemar_p": 1.0,
+    "faits": 20
+   },
+   "verdict_scenario": {
+    "publie": "FAIL",
+    "apparie": "FAIL"
+   },
+   "R1_moins_REF_FIXED_IC95": [
+    1.1459270471889766,
+    -1.4926072731773843,
+    1.4822032472628734,
+    20
+   ],
+   "expression_moins_R2_IC95": [
+    10.607012856058802,
+    5.263236597654476,
+    15.705625085043863,
+    20
+   ],
+   "contre_paire_decouvertes": 0,
+   "contre_paire_n": 20,
+   "deplaces": [
+    "F4b_r04",
+    "F4b_r06"
+   ],
+   "replicats": {
+    "F4b_r01": {
+     "bic_avec": 184.1651212859662,
+     "REF_FIXED": 205.85142068009424,
+     "R1": 202.8302512809992,
+     "R2": 188.4648879483944,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9937255214713664,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r02": {
+     "bic_avec": 167.7865839187747,
+     "REF_FIXED": 176.4010377552559,
+     "R1": 180.83621049520698,
+     "R2": 157.4354586510264,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9907385288748208,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r03": {
+     "bic_avec": 171.4083119418468,
+     "REF_FIXED": 194.46432173394575,
+     "R1": 192.52583016864648,
+     "R2": 170.65389878286337,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9882691251404193,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r04": {
+     "bic_avec": 122.66331047374638,
+     "REF_FIXED": 128.42026248193312,
+     "R1": 130.3925806914219,
+     "R2": 105.95816909234787,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.988319845544964,
+     "decouverte_publiee": false,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r05": {
+     "bic_avec": 184.1527673604679,
+     "REF_FIXED": 204.86331835772256,
+     "R1": 206.2168399336037,
+     "R2": 188.29617017665896,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9864181147347953,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r06": {
+     "bic_avec": 226.46666441389965,
+     "REF_FIXED": 231.72137789929133,
+     "R1": 232.94788588825483,
+     "R2": 200.59700590211514,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.992543984167502,
+     "decouverte_publiee": false,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r07": {
+     "bic_avec": 241.51303703961867,
+     "REF_FIXED": 253.8848796735438,
+     "R1": 260.0655917491128,
+     "R2": 245.29773137389716,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9964908054884785,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r08": {
+     "bic_avec": 156.0015792804442,
+     "REF_FIXED": 154.6599928822613,
+     "R1": 156.15185550462067,
+     "R2": 148.55689541528943,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9925087722902294,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r09": {
+     "bic_avec": 221.2619422825163,
+     "REF_FIXED": 216.16458919174843,
+     "R1": 217.90248769731068,
+     "R2": 208.87015063798012,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9942146316602497,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r10": {
+     "bic_avec": 95.21159254317007,
+     "REF_FIXED": 108.74738987612403,
+     "R1": 109.863480795979,
+     "R2": 70.69216027348048,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9890035273269574,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r11": {
+     "bic_avec": 267.01574244161895,
+     "REF_FIXED": 276.3230397158063,
+     "R1": 279.96439694078526,
+     "R2": 256.15284199724965,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9945554689862779,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r12": {
+     "bic_avec": 95.660781918055,
+     "REF_FIXED": 101.91813722563498,
+     "R1": 103.09390040015796,
+     "R2": 92.5789925879008,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9887245923316422,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r13": {
+     "bic_avec": 168.05043777215198,
+     "REF_FIXED": 173.92481521740908,
+     "R1": 173.41570100215012,
+     "R2": 158.22008792098728,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9870528189218624,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r14": {
+     "bic_avec": 247.54619910056454,
+     "REF_FIXED": 239.10765866043698,
+     "R1": 237.4787534162649,
+     "R2": 229.10606291179158,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9892933148589951,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r15": {
+     "bic_avec": 188.74576572476278,
+     "REF_FIXED": 221.22736345468613,
+     "R1": 217.3082034321532,
+     "R2": 193.37333751709465,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9952040693323237,
+     "decouverte_publiee": true,
+     "decouverte_appariee": true,
+     "contre_paire": false
+    },
+    "F4b_r16": {
+     "bic_avec": 183.43795470832688,
+     "REF_FIXED": 176.94360710500777,
+     "R1": 178.28328455220597,
+     "R2": 175.6008475843616,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9864280189707706,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r17": {
+     "bic_avec": 120.72396706698012,
+     "REF_FIXED": 121.6067994100842,
+     "R1": 120.69797144578753,
+     "R2": 104.42001065533123,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.986003559346031,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r18": {
+     "bic_avec": 87.918670146848,
+     "REF_FIXED": 85.94901195712804,
+     "R1": 84.00489277468024,
+     "R2": 72.81137638840917,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.994982092277227,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r19": {
+     "bic_avec": 132.00029608430583,
+     "REF_FIXED": 132.9821177086592,
+     "R1": 127.63371572554809,
+     "R2": 115.61475214354024,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9944179053770476,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    },
+    "F4b_r20": {
+     "bic_avec": 56.43130284639681,
+     "REF_FIXED": 56.86068170353963,
+     "R1": 55.50437240135694,
+     "R2": 43.444863246695064,
+     "R1_effet": [
+      {
+       "shape": "power",
+       "covariate": "WT"
+      }
+     ],
+     "r": 0.9923641518808363,
+     "decouverte_publiee": false,
+     "decouverte_appariee": false,
+     "contre_paire": false
+    }
+   },
+   "transferts_detail": [
+    {
+     "source": "F4b_r01",
+     "cible": "F4b_r02",
+     "publie": true,
+     "delta_vs_R1": -14.902347004625682,
+     "apparie": true
+    },
+    {
+     "source": "F4b_r02",
+     "cible": "F4b_r03",
+     "publie": true,
+     "delta_vs_R1": -11.05895091439649,
+     "apparie": true
+    },
+    {
+     "source": "F4b_r03",
+     "cible": "F4b_r04",
+     "publie": false,
+     "delta_vs_R1": 7.2066235157008975,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r04",
+     "cible": "F4b_r05",
+     "publie": false,
+     "delta_vs_R1": 0.29222749110931545,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r05",
+     "cible": "F4b_r06",
+     "publie": false,
+     "delta_vs_R1": 11.344305477428492,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r06",
+     "cible": "F4b_r07",
+     "publie": false,
+     "delta_vs_R1": 16.07907674782382,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r07",
+     "cible": "F4b_r08",
+     "publie": false,
+     "delta_vs_R1": -4.670278894219024,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r08",
+     "cible": "F4b_r09",
+     "publie": false,
+     "delta_vs_R1": 13.773083378984524,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r09",
+     "cible": "F4b_r10",
+     "publie": false,
+     "delta_vs_R1": -2.0600372135037333,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r10",
+     "cible": "F4b_r11",
+     "publie": false,
+     "delta_vs_R1": 15.971029762209412,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r11",
+     "cible": "F4b_r12",
+     "publie": false,
+     "delta_vs_R1": 23.113136383532805,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r12",
+     "cible": "F4b_r13",
+     "publie": false,
+     "delta_vs_R1": 30.72252119869802,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r13",
+     "cible": "F4b_r14",
+     "publie": false,
+     "delta_vs_R1": 10.720462605296603,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r14",
+     "cible": "F4b_r15",
+     "publie": false,
+     "delta_vs_R1": 9.575715607477122,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r15",
+     "cible": "F4b_r16",
+     "publie": false,
+     "delta_vs_R1": 12.608865738080311,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r16",
+     "cible": "F4b_r17",
+     "publie": false,
+     "delta_vs_R1": 15.089659798208586,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r17",
+     "cible": "F4b_r18",
+     "publie": false,
+     "delta_vs_R1": 20.941699058477084,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r18",
+     "cible": "F4b_r19",
+     "publie": false,
+     "delta_vs_R1": 16.964832500964093,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r19",
+     "cible": "F4b_r20",
+     "publie": false,
+     "delta_vs_R1": 1.5311989222488904,
+     "apparie": false
+    },
+    {
+     "source": "F4b_r20",
+     "cible": "F4b_r01",
+     "publie": false,
+     "delta_vs_R1": 2.9426168151039747,
+     "apparie": false
+    }
+   ]
+  }
+ }
+}

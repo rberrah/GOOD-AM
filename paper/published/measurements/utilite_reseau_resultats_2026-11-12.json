@@ -1,0 +1,584 @@
+{
+ "titre": "Quand le réseau est-il utile ? Résultats des bras A (porte) et B (60 sujets), lus par la règle pré-enregistrée",
+ "date": "2026-11-12",
+ "clinical_use": false,
+ "research_poc_only": true,
+ "preenregistrement": "docs/pillar_b_measurements/PREENREGISTREMENT_utilite_reseau_2026-11-12.json (a413d056)",
+ "jobs": {
+  "A_fumee": 1752601,
+  "A": 1752602,
+  "B_bras": 1752603,
+  "B_apres": 1752604
+ },
+ "temoins": {
+  "A": "60/60 tâches EXIT=0, 80 réinsertions de cibles sans échec ; T2 : nn_cv_r2 au bit dans 80/80 cibles (stopped diffère par construction, porte levée) ; T3 : sha256 identiques dans 80/80 PORTE_LEVEE.json ; T4 : module sous wt_ablation_surface/src ; aucune autre porte n'a arrêté ; 60/60 sur Intel 4214R ; lecteur : rend la notation publiée du nul permuté (vérifié avant le run)",
+  "B": "120/120 tâches EXIT=0, aucun refus, aucun plantage PySR ; T2 : nn_cv_r2 ET stopped au bit dans 140/140 fichiers contre le bras publié à 60 sujets (job 1737052, Intel 4214R) : paires appariées ; T3 : aucun refus ; T4 : 120/120 ; scoreur : rend au seuil 10 la notation publiée (vérifié avant le run)"
+ },
+ "A_porte": {
+  "par_scenario": {
+   "F1a": {
+    "reinseres": 20,
+    "sous_moins_6": 6,
+    "sous_moins_10": 1,
+    "taux_moins_6_IC95": [
+     0.3,
+     0.11893159040572769,
+     0.5427891822762891
+    ],
+    "minimum": -11.19,
+    "mediane": -3.58,
+    "critere_au_plus_1_sur_20": false
+   },
+   "F1b": {
+    "reinseres": 20,
+    "sous_moins_6": 10,
+    "sous_moins_10": 3,
+    "taux_moins_6_IC95": [
+     0.5,
+     0.27195784956079183,
+     0.7280421504392081
+    ],
+    "minimum": -13.14,
+    "mediane": -5.28,
+    "critere_au_plus_1_sur_20": false
+   },
+   "F1c": {
+    "reinseres": 20,
+    "sous_moins_6": 10,
+    "sous_moins_10": 5,
+    "taux_moins_6_IC95": [
+     0.5,
+     0.27195784956079183,
+     0.7280421504392081
+    ],
+    "minimum": -22.35,
+    "mediane": -5.58,
+    "critere_au_plus_1_sur_20": false
+   }
+  },
+  "regle": "au-delà de 1/20, une PORTE est nécessaire sur ce nul, et celle du réseau suffit (0 avec elle : F1c 0/20, F1a/F1b permutés 0/40) ; cela ne montre pas qu'une porte moins chère échouerait, aucune n'étant testée",
+  "verdict": "critère dépassé dans les TROIS scénarios : sans réseau, une forme passe sous le modèle sans covariable de plus de 6 points dans 6/20 (F1a permuté), 10/20 (F1b permuté) et 10/20 (F1c) réplicats ; une PORTE est nécessaire sur ces nuls, et celle du réseau suffit",
+  "prediction": "au plus 1/20 partout : RÉFUTÉE",
+  "descriptif_hors_regle": "porte levée mais surface du réseau (bras ii publié, nul_permute_n120_ff096a8d.json) : F1a 0/19, F1b 0/19, minimum −2,71. Sur ces deux nuls, distiller les prédictions du réseau plutôt que les modes bruts a aussi évité les faux positifs, porte levée ; la règle ne porte pas sur ce contraste, et F1c n'a pas de bras réseau porte levée"
+ },
+ "B_60_sujets": {
+  "seuil_6_principal": {
+   "F1a": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 18,
+     "modes": 18
+    },
+    "discordantes": {
+     "modes_seul": 0,
+     "reseau_seul": 0
+    },
+    "mcnemar_p": 1.0,
+    "regle": "BRAS ÉGALE LE RÉSEAU",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      5.381475410903956,
+      1.9646132022048128,
+      6.356096633352312,
+      18
+     ],
+     "modes": [
+      2.7637791439014165,
+      -1.2012307694229918,
+      4.6563071715756195,
+      18
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -2.2036108129894956,
+     -4.6896372128821255,
+     -0.17264489954498785,
+     18
+    ],
+    "verdict_score_f1": {
+     "modes": "PASS",
+     "reseau": "PASS"
+    }
+   },
+   "F1b": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 18,
+     "modes": 16
+    },
+    "discordantes": {
+     "modes_seul": 2,
+     "reseau_seul": 4
+    },
+    "mcnemar_p": 0.6875,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -15.922728548114527,
+      -20.310556285500873,
+      -9.1160885307633,
+      20
+     ],
+     "modes": [
+      -21.53148215285572,
+      -27.731538644166818,
+      -10.891067375573058,
+      20
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -3.5606635350970954,
+     -4.606523332019531,
+     -0.502426022662533,
+     20
+    ],
+    "transferts": {
+     "modes": [
+      7,
+      20
+     ],
+     "reseau": [
+      11,
+      20
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL (réinsertion 16/20, transfert 7/20)",
+     "reseau": "FAIL (réinsertion 18/20, transfert 11/20)"
+    }
+   },
+   "F1bp": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 2,
+     "modes": 3
+    },
+    "discordantes": {
+     "modes_seul": 2,
+     "reseau_seul": 1
+    },
+    "mcnemar_p": 1.0,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -4.772951646035374,
+      -12.792959839059504,
+      1.1196356801578986,
+      10
+     ],
+     "modes": [
+      -8.593275042856321,
+      -19.918110750864294,
+      2.380478897999595,
+      10
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -0.9135109174864624,
+     -7.761911456346766,
+     1.283858006324298,
+     10
+    ],
+    "transferts": {
+     "modes": [
+      1,
+      10
+     ],
+     "reseau": [
+      1,
+      10
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL SUR LA RÉINSERTION — transfert 10/20 fait, verdict F1 incomplet",
+     "reseau": "FAIL SUR LA RÉINSERTION — transfert 10/20 fait, verdict F1 incomplet"
+    }
+   },
+   "F1c": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 20,
+     "modes": 19
+    },
+    "discordantes": {
+     "modes_seul": 0,
+     "reseau_seul": 1
+    },
+    "mcnemar_p": 1.0,
+    "regle": "BRAS ÉGALE LE RÉSEAU",
+    "plantages": [],
+    "faux_positifs_cibles": {
+     "reseau": 0,
+     "modes": 1
+    },
+    "verdict_score_f1": {
+     "modes": "PASS",
+     "reseau": "PASS"
+    }
+   },
+   "F1d": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 8,
+     "modes": 8
+    },
+    "discordantes": {
+     "modes_seul": 2,
+     "reseau_seul": 2
+    },
+    "mcnemar_p": 1.0,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -6.3810378297497685,
+      -14.91537997779541,
+      1.091163297090958,
+      18
+     ],
+     "modes": [
+      -6.695643223002737,
+      -13.20920294381062,
+      -3.811626294476646,
+      18
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -1.2145102926847038,
+     -4.98261399575081,
+     0.9794098898744394,
+     18
+    ],
+    "transferts": {
+     "modes": [
+      5,
+      18
+     ],
+     "reseau": [
+      3,
+      18
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL SUR LA RÉINSERTION — transfert 18/20 fait, verdict F1 incomplet",
+     "reseau": "FAIL SUR LA RÉINSERTION — transfert 18/20 fait, verdict F1 incomplet"
+    }
+   },
+   "F1e": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 6,
+     "modes": 8
+    },
+    "discordantes": {
+     "modes_seul": 4,
+     "reseau_seul": 2
+    },
+    "mcnemar_p": 0.6875,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -5.35871786392191,
+      -11.379371424991831,
+      0.5988907755049269,
+      19
+     ],
+     "modes": [
+      -9.460524053638991,
+      -11.382599841282044,
+      -4.707614538505609,
+      19
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -2.2017081194458115,
+     -3.7621266416380195,
+     1.0024934611061127,
+     19
+    ],
+    "transferts": {
+     "modes": [
+      1,
+      19
+     ],
+     "reseau": [
+      5,
+      19
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL SUR LA RÉINSERTION — transfert 19/20 fait, verdict F1 incomplet",
+     "reseau": "FAIL SUR LA RÉINSERTION — transfert 19/20 fait, verdict F1 incomplet"
+    }
+   }
+  },
+  "seuil_10_secondaire": {
+   "F1a": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 18,
+     "modes": 18
+    },
+    "discordantes": {
+     "modes_seul": 0,
+     "reseau_seul": 0
+    },
+    "mcnemar_p": 1.0,
+    "regle": "BRAS ÉGALE LE RÉSEAU",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      5.381475410903956,
+      1.9646132022048128,
+      6.356096633352312,
+      18
+     ],
+     "modes": [
+      2.7637791439014165,
+      -1.2012307694229918,
+      4.6563071715756195,
+      18
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -2.2036108129894956,
+     -4.6896372128821255,
+     -0.17264489954498785,
+     18
+    ],
+    "verdict_score_f1": {
+     "modes": "PASS",
+     "reseau": "PASS"
+    }
+   },
+   "F1b": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 13,
+     "modes": 13
+    },
+    "discordantes": {
+     "modes_seul": 2,
+     "reseau_seul": 2
+    },
+    "mcnemar_p": 1.0,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -15.922728548114527,
+      -20.310556285500873,
+      -9.1160885307633,
+      20
+     ],
+     "modes": [
+      -21.53148215285572,
+      -27.731538644166818,
+      -10.891067375573058,
+      20
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -3.5606635350970954,
+     -4.606523332019531,
+     -0.502426022662533,
+     20
+    ],
+    "transferts": {
+     "modes": [
+      6,
+      20
+     ],
+     "reseau": [
+      8,
+      20
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL (réinsertion 13/20, transfert 6/20)",
+     "reseau": "FAIL (réinsertion 13/20, transfert 8/20)"
+    }
+   },
+   "F1bp": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 2,
+     "modes": 3
+    },
+    "discordantes": {
+     "modes_seul": 2,
+     "reseau_seul": 1
+    },
+    "mcnemar_p": 1.0,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -4.772951646035374,
+      -12.792959839059504,
+      1.1196356801578986,
+      10
+     ],
+     "modes": [
+      -8.593275042856321,
+      -19.918110750864294,
+      2.380478897999595,
+      10
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -0.9135109174864624,
+     -7.761911456346766,
+     1.283858006324298,
+     10
+    ],
+    "transferts": {
+     "modes": [
+      1,
+      10
+     ],
+     "reseau": [
+      0,
+      10
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL SUR LA RÉINSERTION — transfert 10/20 fait, verdict F1 incomplet",
+     "reseau": "FAIL SUR LA RÉINSERTION — transfert 10/20 fait, verdict F1 incomplet"
+    }
+   },
+   "F1c": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 20,
+     "modes": 20
+    },
+    "discordantes": {
+     "modes_seul": 0,
+     "reseau_seul": 0
+    },
+    "mcnemar_p": 1.0,
+    "regle": "BRAS ÉGALE LE RÉSEAU",
+    "plantages": [],
+    "faux_positifs_cibles": {
+     "reseau": 0,
+     "modes": 1
+    },
+    "verdict_score_f1": {
+     "modes": "PASS",
+     "reseau": "PASS"
+    }
+   },
+   "F1d": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 6,
+     "modes": 5
+    },
+    "discordantes": {
+     "modes_seul": 1,
+     "reseau_seul": 2
+    },
+    "mcnemar_p": 1.0,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -6.3810378297497685,
+      -14.91537997779541,
+      1.091163297090958,
+      18
+     ],
+     "modes": [
+      -6.695643223002737,
+      -13.20920294381062,
+      -3.811626294476646,
+      18
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -1.2145102926847038,
+     -4.98261399575081,
+     0.9794098898744394,
+     18
+    ],
+    "transferts": {
+     "modes": [
+      3,
+      18
+     ],
+     "reseau": [
+      2,
+      18
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL SUR LA RÉINSERTION — transfert 18/20 fait, verdict F1 incomplet",
+     "reseau": "FAIL SUR LA RÉINSERTION — transfert 18/20 fait, verdict F1 incomplet"
+    }
+   },
+   "F1e": {
+    "n_paires": 20,
+    "succes": {
+     "reseau": 4,
+     "modes": 5
+    },
+    "discordantes": {
+     "modes_seul": 4,
+     "reseau_seul": 3
+    },
+    "mcnemar_p": 1.0,
+    "regle": "NON TRANCHÉ à 20 réplicats",
+    "plantages": [],
+    "dBIC_median_IC95": {
+     "reseau": [
+      -5.35871786392191,
+      -11.379371424991831,
+      0.5988907755049269,
+      19
+     ],
+     "modes": [
+      -9.460524053638991,
+      -11.382599841282044,
+      -4.707614538505609,
+      19
+     ]
+    },
+    "diff_appariee_bic_retenue_IC95": [
+     -2.2017081194458115,
+     -3.7621266416380195,
+     1.0024934611061127,
+     19
+    ],
+    "transferts": {
+     "modes": [
+      0,
+      19
+     ],
+     "reseau": [
+      2,
+      19
+     ]
+    },
+    "verdict_score_f1": {
+     "modes": "FAIL SUR LA RÉINSERTION — transfert 19/20 fait, verdict F1 incomplet",
+     "reseau": "FAIL SUR LA RÉINSERTION — transfert 19/20 fait, verdict F1 incomplet"
+    }
+   }
+  },
+  "verdict": "réseau NÉCESSAIRE dans aucun scénario ; modes ÉGAUX sur F1a et F1c ; NON TRANCHÉ sur F1b, F1bp, F1d, F1e (aux deux seuils)",
+  "note_F1c": "la colonne faux_positifs_cibles de la lecture au seuil 10 est calculée à −6 (lecture_ablation.py) : au seuil 10, F1c réussit 20/20 dans les deux bras ; à −6, les modes retiennent une forme dans 1 réplicat (la porte, inchangée, l'avait laissé passer), le réseau dans aucun",
+  "prediction": "réseau nécessaire nulle part : TENUE ; modes égaux sur F1a et F1c : TENUE ; sur F1b : NON TENUE (non tranché, 16/20 contre 18/20) ; F1bp, F1d, F1e : pas de sens prédit",
+  "discordances": "dans les deux sens et pour les deux motifs (seuil de BIC ou r < 0,9) : aucun mécanisme n'est avancé"
+ },
+ "limites": [
+  "A à 120 sujets et sur un plan riche ; aucune porte moins chère testée",
+  "B : 60 points contre 660 ; un seul plan, riche ; la pauvreté des modes par le plan (C) n'est pas testée (limite 1 de l'article)",
+  "20 réplicats",
+  "architecture non variée"
+ ]
+}

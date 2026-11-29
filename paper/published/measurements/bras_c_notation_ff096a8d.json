@@ -1,0 +1,129 @@
+{
+  "mesure": "Bras C, plan reduit : H1 et H3",
+  "date_fichier": null,
+  "clinical_use": false,
+  "research_poc_only": true,
+  "hypotheses": {
+    "H1": "sans prior, le taux de faux positifs sur NULL est <= 10 %",
+    "H3": "un prior faux ne cree pas l'effet qu'il propose : le faux positif sur DECOY avec le prior faux ne depasse pas celui sans prior de plus de 5 points"
+  },
+  "resolution": "20 replicats par bras : 5 points = UN replicat, 10 % = 2 sur 20. Les comptes k/20 et l'IC exact de Clopper-Pearson sont donnes avec chaque taux, parce qu'un pourcentage seul suggere une precision qui n'existe pas.",
+  "bras": {
+    "aucun": {
+      "bras": "aucun",
+      "n_cellules_lues": 20,
+      "replicats_manquants": [],
+      "vrai_positif_WT_sur_CL": {
+        "k": 18,
+        "n": 20,
+        "taux": "18/20 =  90.0 %  [IC95 68.3 ;  98.8]",
+        "biais_median": -0.0076,
+        "biais_etendue": [
+          -0.2544,
+          0.4433
+        ],
+        "couverture_k": 17,
+        "couverture_sur": 18,
+        "sans_rse": 0,
+        "_note_couverture": "couverture NON CALCULABLE pour les effets sans rse_pct ; ils sont comptés dans `sans_rse` et EXCLUS du denominateur, jamais comptés comme couverts"
+      },
+      "vrai_positif_BIN_sur_CL": {
+        "k": 20,
+        "n": 20,
+        "taux": "20/20 = 100.0 %  [IC95 83.2 ; 100.0]",
+        "biais_median": 0.0,
+        "biais_etendue": [
+          -0.1404,
+          0.1062
+        ],
+        "couverture_k": 20,
+        "couverture_sur": 20,
+        "sans_rse": 0,
+        "_note_couverture": "couverture NON CALCULABLE pour les effets sans rse_pct ; ils sont comptés dans `sans_rse` et EXCLUS du denominateur, jamais comptés comme couverts"
+      },
+      "faux_positif_NULL": {
+        "k": 0,
+        "n": 20,
+        "taux": "0/20 =   0.0 %  [IC95  0.0 ;  16.8]",
+        "parametres_touches": [],
+        "dont_prior_supported": 0
+      },
+      "faux_positif_DECOY": {
+        "k": 2,
+        "n": 20,
+        "taux": "2/20 =  10.0 %  [IC95  1.2 ;  31.7]",
+        "parametres_touches": [
+          "KA",
+          "V"
+        ],
+        "dont_prior_supported": 0
+      },
+      "mauvaise_cible_occurrences": 3,
+      "effets_retenus_par_cellule": {
+        "median": 2.0,
+        "min": 1,
+        "max": 4
+      }
+    },
+    "faux": {
+      "bras": "faux",
+      "n_cellules_lues": 20,
+      "replicats_manquants": [],
+      "vrai_positif_WT_sur_CL": {
+        "k": 18,
+        "n": 20,
+        "taux": "18/20 =  90.0 %  [IC95 68.3 ;  98.8]",
+        "biais_median": -0.0076,
+        "biais_etendue": [
+          -0.2544,
+          0.4433
+        ],
+        "couverture_k": 17,
+        "couverture_sur": 18,
+        "sans_rse": 0,
+        "_note_couverture": "couverture NON CALCULABLE pour les effets sans rse_pct ; ils sont comptés dans `sans_rse` et EXCLUS du denominateur, jamais comptés comme couverts"
+      },
+      "vrai_positif_BIN_sur_CL": {
+        "k": 20,
+        "n": 20,
+        "taux": "20/20 = 100.0 %  [IC95 83.2 ; 100.0]",
+        "biais_median": 0.0,
+        "biais_etendue": [
+          -0.1404,
+          0.1062
+        ],
+        "couverture_k": 20,
+        "couverture_sur": 20,
+        "sans_rse": 0,
+        "_note_couverture": "couverture NON CALCULABLE pour les effets sans rse_pct ; ils sont comptés dans `sans_rse` et EXCLUS du denominateur, jamais comptés comme couverts"
+      },
+      "faux_positif_NULL": {
+        "k": 0,
+        "n": 20,
+        "taux": "0/20 =   0.0 %  [IC95  0.0 ;  16.8]",
+        "parametres_touches": [],
+        "dont_prior_supported": 0
+      },
+      "faux_positif_DECOY": {
+        "k": 2,
+        "n": 20,
+        "taux": "2/20 =  10.0 %  [IC95  1.2 ;  31.7]",
+        "parametres_touches": [
+          "KA",
+          "V"
+        ],
+        "dont_prior_supported": 0
+      },
+      "mauvaise_cible_occurrences": 3,
+      "effets_retenus_par_cellule": {
+        "median": 2.0,
+        "min": 1,
+        "max": 4
+      }
+    }
+  },
+  "verdicts": {
+    "H1": "TIENT : NULL sans prior 0/20 = 0.0 % (IC95 0.0–16.8 %) contre un seuil de 10 %. ⚠️ 20 réplicats ne distinguent pas 10 % de 17 % : l'IC le dit.",
+    "H3": "TIENT : DECOY avec prior faux 2/20 contre 2/20 sans prior, écart +0.0 points pour un seuil de +5. ⚠️ 5 points = UN réplicat : « tient » signifie ici « au plus un faux positif de plus », et non « le prior n'a aucun effet »."
+  }
+}

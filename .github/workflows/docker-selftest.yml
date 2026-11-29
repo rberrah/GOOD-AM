@@ -1,0 +1,21 @@
+# Builds the GOOD AM Docker image and runs the installer's self-test inside it.
+# UNTESTED: this workflow has never run (it was written on a cluster without Docker).
+# The model files are not in the image, so the installer reports them MISSING; that is expected and
+# does not fail the job. The self-test is the SAEM kernel's own test suite.
+name: docker-selftest
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build-and-selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t goodam:ci .
+      - name: install.sh --selftest inside the image
+        run: docker run --rm goodam:ci ./install.sh --selftest
+      - name: Translation-table checks
+        run: docker run --rm goodam:ci .venv/bin/python tests/test_engine_messages.py

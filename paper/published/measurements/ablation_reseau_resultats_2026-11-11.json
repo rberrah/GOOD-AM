@@ -1,0 +1,1043 @@
+{
+ "titre": "Ablation du réseau de la couche de découverte : résultats, lus par la règle pré-enregistrée",
+ "date": "2026-11-11",
+ "clinical_use": false,
+ "research_poc_only": true,
+ "preenregistrement": "docs/pillar_b_measurements/PREENREGISTREMENT_ablation_reseau_2026-11-11.json (3429f363)",
+ "code": "cfb49c19 (worktree /nfs/scratch/berrap03/_chk/wt_ablation_surface), poussé sur la branche partagée comme 4a7abfc9",
+ "materiel": "gold-umr1248-rtx6000, --constraint=cpu_intel_4214r, garde garde_env_pysr.sh ; bras 1751350 (ridge F1), 1751352 (modes F1), 1751354 (ridge F4), 1751356 (modes F4) ; notation 1751351, 1752171 (reprise modes F1), 1751355, 1751357",
+ "notations": {
+  "ridge_f1": "docs/pillar_b_measurements/ablation_ridge_f1_notation_seuil6_cfb49c19.json",
+  "ridge_f4": "docs/pillar_b_measurements/ablation_ridge_f4_notation_seuil6_cfb49c19.json",
+  "modes_f1": "docs/pillar_b_measurements/ablation_modes_f1_notation_seuil6_cfb49c19.json",
+  "modes_f4": "docs/pillar_b_measurements/ablation_modes_f4_notation_seuil6_cfb49c19.json"
+ },
+ "bras_publie": {
+  "f1": "docs/pillar_b_measurements/f1_n120_notation_seuil6_ff096a8d.json",
+  "f4": "docs/pillar_b_measurements/f4_n120_notation_seuil6_d180ebc1.json"
+ },
+ "lecture_script": "/nfs/scratch/berrap03/_chk/paper_b/ablation/lecture_ablation.py (bootstrap de la médiane, 10 000 tirages, graine 2026, IC percentile ; McNemar exact bilatéral)",
+ "temoins": {
+  "T1": "F1b_r01 au défaut, code cfb49c19, Intel 4214R : 11/11 équations et nn_cv_r2 au bit (témoin 2, après l'incident juliapkg du 11/11)",
+  "T2": "nn_cv_r2 et stopped égaux au bit au bras publié dans les 258 fichiers de candidates écrits (F1 ridge 140, F1 modes 138, F4 ridge 40, F4 modes 40)",
+  "T3": "sha256 vérifié dans chaque tâche (refus exit 27) : aucun refus",
+  "T4": "320/320 tâches : nn_pysr_covariates importé de wt_ablation_surface/src",
+  "garde_manifest": "aucune tâche en exit 31"
+ },
+ "ecart_au_preenregistrement": {
+  "fait": "2 tâches sur 120 du bras modes F1 ont planté dans l'export sympy de PySR 1.5.10 : F1bp_r02 (RecursionError), F1e_r13 (TypeError : comparaison d'un non-réel dans max). Aucun fichier de candidates écrit. Le bras publié et le bras ridge n'ont aucun plantage.",
+  "consequence": "make_f1_transfers.py s'arrêtait sur la source absente (apres 1751353, exit 3) ; la notation a été refaite (1752171) par /nfs/scratch/berrap03/_chk/paper_b/ablation/transferts_source_absente.py, qui appelle le script du moteur INCHANGÉ en comptant la source plantée sans candidate. Le transfert de ces deux sources n'est pas fait (19/20).",
+  "lecture": "la pré-inscription ne dit pas comment compter un plantage : les deux lectures sont publiées (plantage = échec du bras ; plantage exclu de la paire). Le verdict de la règle est le même dans les deux."
+ },
+ "resultats": {
+  "ridge_f1": {
+   "echec": {
+    "F1a": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "ridge": 20
+     },
+     "discordantes": {
+      "ridge_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       3.304768755710292,
+       2.2025137384052584,
+       5.79396640862462,
+       20
+      ],
+      "ridge": [
+       3.476880864723917,
+       2.4644929005333935,
+       5.240377441389214,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.8584074723548838e-08,
+      -1.4106083501324775,
+      0.565642826257033,
+      20
+     ],
+     "verdict_score_f1": {
+      "ridge": "PASS",
+      "reseau": "PASS"
+     }
+    },
+    "F1b": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "ridge": 20
+     },
+     "discordantes": {
+      "ridge_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -48.665554623057695,
+       -55.736733669737745,
+       -38.314229793800294,
+       20
+      ],
+      "ridge": [
+       -48.83719083876421,
+       -57.26638311733353,
+       -38.24683508023482,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -0.9011348548901763,
+      -1.7074405347759551,
+      2.49177453725909,
+      20
+     ],
+     "transferts": {
+      "ridge": [
+       20,
+       20
+      ],
+      "reseau": [
+       19,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "ridge": "PASS (réinsertion 20/20, transfert 20/20)",
+      "reseau": "PASS (réinsertion 20/20, transfert 19/20)"
+     }
+    },
+    "F1bp": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "ridge": 15
+     },
+     "discordantes": {
+      "ridge_seul": 0,
+      "reseau_seul": 5
+     },
+     "mcnemar_p": 0.0625,
+     "regle": "NON TRANCHÉ à 20 réplicats",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -32.139181058079174,
+       -35.1457919969453,
+       -28.137234585864505,
+       20
+      ],
+      "ridge": [
+       -23.5436295645,
+       -26.41555666860095,
+       -20.551092297716416,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      8.910283756761572,
+      5.516181160720727,
+      12.940222343665937,
+      20
+     ],
+     "transferts": {
+      "ridge": [
+       15,
+       20
+      ],
+      "reseau": [
+       17,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "ridge": "PASS (réinsertion 15/20, transfert 15/20)",
+      "reseau": "PASS (réinsertion 20/20, transfert 17/20)"
+     }
+    },
+    "F1c": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "ridge": 20
+     },
+     "discordantes": {
+      "ridge_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "faux_positifs_cibles": {
+      "reseau": 0,
+      "ridge": 0
+     },
+     "verdict_score_f1": {
+      "ridge": "PASS",
+      "reseau": "PASS"
+     }
+    },
+    "F1d": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 19,
+      "ridge": 19
+     },
+     "discordantes": {
+      "ridge_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -17.57185856570875,
+       -24.141092752210255,
+       -15.188546752419967,
+       20
+      ],
+      "ridge": [
+       -19.181346761480803,
+       -22.871367132262023,
+       -12.768900857979212,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      0.47779264148510947,
+      -0.7157392675954419,
+      2.729441568637732,
+      20
+     ],
+     "transferts": {
+      "ridge": [
+       16,
+       20
+      ],
+      "reseau": [
+       14,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "ridge": "PASS (réinsertion 19/20, transfert 16/20)",
+      "reseau": "PASS (réinsertion 19/20, transfert 14/20)"
+     }
+    },
+    "F1e": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "ridge": 20
+     },
+     "discordantes": {
+      "ridge_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -24.481296576978465,
+       -30.39533714373931,
+       -22.391657512641544,
+       20
+      ],
+      "ridge": [
+       -22.106501167354665,
+       -26.222765568139835,
+       -18.272786208790798,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      1.9504534236481064,
+      -0.6468113450394455,
+      4.856626555788322,
+      20
+     ],
+     "transferts": {
+      "ridge": [
+       16,
+       20
+      ],
+      "reseau": [
+       17,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "ridge": "PASS (réinsertion 20/20, transfert 16/20)",
+      "reseau": "PASS (réinsertion 20/20, transfert 17/20)"
+     }
+    }
+   }
+  },
+  "ridge_f4": {
+   "echec": {
+    "F4a": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 19,
+      "ridge": 20
+     },
+     "discordantes": {
+      "ridge_seul": 1,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "NON TRANCHÉ à 20 réplicats",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -25.885696527175625,
+       -33.74728334665713,
+       -17.229253944412207,
+       20
+      ],
+      "ridge": [
+       -31.33462576343912,
+       -38.65953214840604,
+       -24.083937823664385,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -4.104981271120295,
+      -10.186243866157128,
+      -0.9858318519029439,
+      20
+     ],
+     "transferts": {
+      "ridge": [
+       19,
+       20
+      ],
+      "reseau": [
+       14,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "ridge": "PASS (réinsertion 20/20, transfert 19/20)",
+      "reseau": "PASS (réinsertion 19/20, transfert 14/20)"
+     }
+    },
+    "F4b": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 9,
+      "ridge": 11
+     },
+     "discordantes": {
+      "ridge_seul": 2,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 0.5,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -5.81566472672192,
+       -10.839569954056245,
+       -0.6561056001234462,
+       20
+      ],
+      "ridge": [
+       -6.3541054832368005,
+       -14.75625661431458,
+       1.8284295658672214,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      0.5564548863154286,
+      -2.9994788584983922,
+      1.7383962823414159,
+      20
+     ],
+     "transferts": {
+      "ridge": [
+       7,
+       20
+      ],
+      "reseau": [
+       2,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "ridge": "FAIL (réinsertion 11/20, transfert 7/20)",
+      "reseau": "FAIL (réinsertion 9/20, transfert 2/20)"
+     }
+    }
+   }
+  },
+  "modes_f1": {
+   "echec": {
+    "F1a": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       3.304768755710292,
+       2.2025137384052584,
+       5.79396640862462,
+       20
+      ],
+      "modes": [
+       3.6781839335239255,
+       1.5528597076940969,
+       4.918513679300709,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.322916887147585e-09,
+      -1.4723067070276699,
+      0.43055883735364375,
+      20
+     ],
+     "verdict_score_f1": {
+      "modes": "PASS",
+      "reseau": "PASS"
+     }
+    },
+    "F1b": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -48.665554623057695,
+       -55.736733669737745,
+       -38.314229793800294,
+       20
+      ],
+      "modes": [
+       -52.06516427786038,
+       -58.282674581418746,
+       -41.27069763175287,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.155417398809604,
+      -4.763163936118254,
+      0.6056978797646551,
+      20
+     ],
+     "transferts": {
+      "modes": [
+       20,
+       20
+      ],
+      "reseau": [
+       19,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "PASS (réinsertion 20/20, transfert 20/20)",
+      "reseau": "PASS (réinsertion 20/20, transfert 19/20)"
+     }
+    },
+    "F1bp": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 1
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [
+      "F1bp_r02"
+     ],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -32.139181058079174,
+       -35.1457919969453,
+       -28.137234585864505,
+       20
+      ],
+      "modes": [
+       -33.32462559148837,
+       -35.216138629672685,
+       -29.54997449306913,
+       19
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -0.5934802100185266,
+      -3.296628978218493,
+      1.360930132473527,
+      19
+     ],
+     "transferts": {
+      "modes": [
+       17,
+       19
+      ],
+      "reseau": [
+       17,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "INCOMPLET",
+      "reseau": "PASS (réinsertion 20/20, transfert 17/20)"
+     }
+    },
+    "F1c": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "faux_positifs_cibles": {
+      "reseau": 0,
+      "modes": 0
+     },
+     "verdict_score_f1": {
+      "modes": "PASS",
+      "reseau": "PASS"
+     }
+    },
+    "F1d": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 19,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -17.57185856570875,
+       -24.141092752210255,
+       -15.188546752419967,
+       20
+      ],
+      "modes": [
+       -20.492006398559532,
+       -25.897623455297584,
+       -17.19621462415006,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.7763427370966411,
+      -4.191310997411037,
+      0.037178946028461723,
+      20
+     ],
+     "transferts": {
+      "modes": [
+       13,
+       20
+      ],
+      "reseau": [
+       14,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "PASS (réinsertion 19/20, transfert 13/20)",
+      "reseau": "PASS (réinsertion 19/20, transfert 14/20)"
+     }
+    },
+    "F1e": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 1
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [
+      "F1e_r13"
+     ],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -24.481296576978465,
+       -30.39533714373931,
+       -22.391657512641544,
+       20
+      ],
+      "modes": [
+       -27.109659872479014,
+       -30.459459724252874,
+       -22.378063177358584,
+       19
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -2.0640277545521997,
+      -3.5609544236874484,
+      3.4858379926972756,
+      19
+     ],
+     "transferts": {
+      "modes": [
+       17,
+       19
+      ],
+      "reseau": [
+       17,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "INCOMPLET",
+      "reseau": "PASS (réinsertion 20/20, transfert 17/20)"
+     }
+    }
+   },
+   "exclus": {
+    "F1a": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       3.304768755710292,
+       2.2025137384052584,
+       5.79396640862462,
+       20
+      ],
+      "modes": [
+       3.6781839335239255,
+       1.5528597076940969,
+       4.918513679300709,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.322916887147585e-09,
+      -1.4723067070276699,
+      0.43055883735364375,
+      20
+     ],
+     "verdict_score_f1": {
+      "modes": "PASS",
+      "reseau": "PASS"
+     }
+    },
+    "F1b": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -48.665554623057695,
+       -55.736733669737745,
+       -38.314229793800294,
+       20
+      ],
+      "modes": [
+       -52.06516427786038,
+       -58.282674581418746,
+       -41.27069763175287,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.155417398809604,
+      -4.763163936118254,
+      0.6056978797646551,
+      20
+     ],
+     "transferts": {
+      "modes": [
+       20,
+       20
+      ],
+      "reseau": [
+       19,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "PASS (réinsertion 20/20, transfert 20/20)",
+      "reseau": "PASS (réinsertion 20/20, transfert 19/20)"
+     }
+    },
+    "F1bp": {
+     "n_paires": 19,
+     "succes": {
+      "reseau": 19,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [
+      "F1bp_r02"
+     ],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -32.95212178612752,
+       -35.1511740776218,
+       -28.104268237733606,
+       19
+      ],
+      "modes": [
+       -33.32462559148837,
+       -35.216138629672685,
+       -29.54997449306913,
+       19
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -0.5934802100185266,
+      -3.296628978218493,
+      1.360930132473527,
+      19
+     ],
+     "transferts": {
+      "modes": [
+       17,
+       19
+      ],
+      "reseau": [
+       17,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "INCOMPLET",
+      "reseau": "PASS (réinsertion 20/20, transfert 17/20)"
+     }
+    },
+    "F1c": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 20,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "faux_positifs_cibles": {
+      "reseau": 0,
+      "modes": 0
+     },
+     "verdict_score_f1": {
+      "modes": "PASS",
+      "reseau": "PASS"
+     }
+    },
+    "F1d": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 19,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -17.57185856570875,
+       -24.141092752210255,
+       -15.188546752419967,
+       20
+      ],
+      "modes": [
+       -20.492006398559532,
+       -25.897623455297584,
+       -17.19621462415006,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -1.7763427370966411,
+      -4.191310997411037,
+      0.037178946028461723,
+      20
+     ],
+     "transferts": {
+      "modes": [
+       13,
+       20
+      ],
+      "reseau": [
+       14,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "PASS (réinsertion 19/20, transfert 13/20)",
+      "reseau": "PASS (réinsertion 19/20, transfert 14/20)"
+     }
+    },
+    "F1e": {
+     "n_paires": 19,
+     "succes": {
+      "reseau": 19,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 0,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "BRAS ÉGALE LE RÉSEAU",
+     "plantages": [
+      "F1e_r13"
+     ],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -24.42468969134083,
+       -30.134705299432966,
+       -21.9897912594393,
+       19
+      ],
+      "modes": [
+       -27.109659872479014,
+       -30.459459724252874,
+       -22.378063177358584,
+       19
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -2.0640277545521997,
+      -3.5609544236874484,
+      3.4858379926972756,
+      19
+     ],
+     "transferts": {
+      "modes": [
+       17,
+       19
+      ],
+      "reseau": [
+       17,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "INCOMPLET",
+      "reseau": "PASS (réinsertion 20/20, transfert 17/20)"
+     }
+    }
+   }
+  },
+  "modes_f4": {
+   "echec": {
+    "F4a": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 19,
+      "modes": 20
+     },
+     "discordantes": {
+      "modes_seul": 1,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 1.0,
+     "regle": "NON TRANCHÉ à 20 réplicats",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -25.885696527175625,
+       -33.74728334665713,
+       -17.229253944412207,
+       20
+      ],
+      "modes": [
+       -43.96343251262489,
+       -50.1721817591882,
+       -34.687413048649304,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -15.862225890991368,
+      -21.09871846194619,
+      -11.168366877769543,
+      20
+     ],
+     "transferts": {
+      "modes": [
+       20,
+       20
+      ],
+      "reseau": [
+       14,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "PASS (réinsertion 20/20, transfert 20/20)",
+      "reseau": "PASS (réinsertion 19/20, transfert 14/20)"
+     }
+    },
+    "F4b": {
+     "n_paires": 20,
+     "succes": {
+      "reseau": 9,
+      "modes": 19
+     },
+     "discordantes": {
+      "modes_seul": 10,
+      "reseau_seul": 0
+     },
+     "mcnemar_p": 0.001953125,
+     "regle": "BRAS MIEUX",
+     "plantages": [],
+     "dBIC_median_IC95": {
+      "reseau": [
+       -5.81566472672192,
+       -10.839569954056245,
+       -0.6561056001234462,
+       20
+      ],
+      "modes": [
+       -15.871429281443469,
+       -22.67445660052909,
+       -14.76307183753859,
+       20
+      ]
+     },
+     "diff_appariee_bic_retenue_IC95": [
+      -12.293394593329651,
+      -16.18184186784665,
+      -10.196752666933847,
+      20
+     ],
+     "transferts": {
+      "modes": [
+       9,
+       20
+      ],
+      "reseau": [
+       2,
+       20
+      ]
+     },
+     "verdict_score_f1": {
+      "modes": "FAIL (réinsertion 19/20, transfert 9/20)",
+      "reseau": "FAIL (réinsertion 9/20, transfert 2/20)"
+     }
+    }
+   }
+  }
+ },
+ "synthese_par_la_regle": {
+  "ridge": {
+   "F1a": "ÉGALE",
+   "F1b": "ÉGALE",
+   "F1bp": "NON TRANCHÉ (réseau 20/20, ridge 15/20, 5 paires discordantes toutes pour le réseau, p = 0,0625 ; différence appariée +8,9 [5,5 ; 12,9] pour le réseau)",
+   "F1c": "ÉGALE (0 faux positif dans les deux)",
+   "F1d": "ÉGALE",
+   "F1e": "ÉGALE",
+   "F4a": "NON TRANCHÉ (ridge 20/20, réseau 19/20, 1 paire ; différence appariée −4,1 [−10,2 ; −1,0] pour la ridge)",
+   "F4b": "ÉGALE (11/20 contre 9/20, 2 paires ; +0,6 [−3,0 ; 1,7])"
+  },
+  "modes": {
+   "F1a": "ÉGALE",
+   "F1b": "ÉGALE",
+   "F1bp": "ÉGALE (le plantage est la seule paire discordante)",
+   "F1c": "ÉGALE (0 faux positif)",
+   "F1d": "ÉGALE",
+   "F1e": "ÉGALE (idem F1bp)",
+   "F4a": "NON TRANCHÉ (modes 20/20, réseau 19/20, 1 paire ; différence appariée −15,9 [−21,1 ; −11,2] pour les modes)",
+   "F4b": "MODES MIEUX (19/20 contre 9/20, 10 paires toutes pour les modes, p = 0,002 ; −12,3 [−16,2 ; −10,2])"
+  },
+  "reseau_necessaire": "dans AUCUN des 16 couples bras × scénario"
+ },
+ "predictions_contre_resultats": {
+  "ridge": "ÉGALE prédit sur F1b, F1d, F1e, F4a, F4b : tenu sur 4 ; F4a NON TRANCHÉ, la ridge y fait mieux en BIC. F1bp, réseau NÉCESSAIRE ou meilleur : le sens est tenu (+8,9 [5,5 ; 12,9]), pas le seuil de NÉCESSAIRE (p = 0,0625)",
+  "modes": "ÉGALE prédit sur F1b : tenu. Moins de découvertes prédites sur F1bp, F1d, F1e : RÉFUTÉ (égal, plantages compris ou non). F4 non prédit : mieux que le réseau sur F4b, non tranché mais meilleur en BIC sur F4a",
+  "F1a_F1c": "inchangés dans tous les bras : tenu"
+ },
+ "transferts_r_vers_r_plus_1": "hors règle appariée, publiés dans resultats.*.transferts ; F4a : réseau 14/20, ridge 19/20, modes 20/20 ; F4b : réseau 2/20, ridge 7/20, modes 9/20",
+ "limites": [
+  "la porte du réseau (R² hors pli > 0) reste en place dans tous les bras : l'ablation mesure ce que PySR distille, la porte étant franchie",
+  "le bras modes donne à PySR environ 11 fois moins de points, à budget d'itérations égal",
+  "20 réplicats : F1bp (ridge) et F4a (deux bras) restent non tranchés",
+  "la sensibilité à l'architecture du réseau n'est pas couverte (V17-9)"
+ ]
+}

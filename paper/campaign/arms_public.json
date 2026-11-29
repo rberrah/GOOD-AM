@@ -1,0 +1,1188 @@
+{
+ "source": "docs/pillar_b_measurements/CAMPAGNE_v16_REFERENCES.json at 59bed89c (tag pillar-b-paper-v1.6.8)",
+ "kept": "the arms whose definition names no private data set",
+ "n_arms_total": 41,
+ "bras": [
+  {
+   "cle": "monolix_tobramycin",
+   "jeu": "pillars/pillar_B_appjp/data/monolix_bench/tobramycin.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_bolus --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "2-compartment model, IV bolus administration, linear (first-order) elimination. The Monolix demo/case-study parameterizes it in micro-rate constants: elimination rate k, central volume V, and inter-compartmental rate constants k12/k21 (equivalent to a Cl/V1/Q/V2 2-cmt model). No IIV on the peripheral parameters (k12/k21) due to sparse data.",
+    "parametres": {
+     "k_pop (elimination rate constant)": 0.21,
+     "V_pop (central volume)": 19.8,
+     "k12_pop": 0.041,
+     "k21_pop": 0.12,
+     "beta_k_CLCR (power exponent, CLCR ref 67.8 mL/min)": 0.89,
+     "beta_k_WT (power exponent, WT ref 66.4 kg)": -1.09,
+     "beta_V_WT (power exponent, WT ref 66.4 kg)": 0.8,
+     "omega_k (IIV on k, as %CV)": 29,
+     "omega_V (IIV on V, as %CV)": 11,
+     "CLCR_reference (covariate centering)": 67.8,
+     "WT_reference (covariate centering)": 66.4
+    },
+    "covariables_attendues": [
+     "k (elimination rate) ~ CLCR : power model, exponent 0.89, reference 67.8 mL/min",
+     "k (elimination rate) ~ WT : power model, exponent -1.09, reference 66.4 kg",
+     "V (central volume) ~ WT : power model, exponent 0.80, reference 66.4 kg",
+     "Net clearance CL=k*V therefore scales as CLCR^0.89 * WT^(-0.29); the 2024R1 tutorial variant instead reports Cl/V1/Q/V2 with CLCR on Cl, WT+SEX on V1, and SEX on Q"
+    ],
+    "source": "https://www.page-meeting.org/pdf_assets/1954-2017_05_01_poster_Tobramycin.pdf",
+    "convention_bic_de_la_reference": "non rapporte dans l'affiche"
+   },
+   "comparaison": "La reference est parametree en constantes de vitesse (k, V, k12, k21) et nous en CL/V1/Q/V2 : la comparaison se fait sur CL = k*V et sur la structure (2 cmt IV lineaire), pas terme a terme.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 2053,
+    "n_sujets_ou_profils": 97,
+    "n_observations": 322,
+    "n_patients": 97
+   },
+   "sha256_a_la_soumission": "ba062e7be3aa221080fb0a1f961d209907beeabf2b49ea798630ad9d1a1bb9b5",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "2cmt_iv",
+    "source": "reference.modele_publie : 2-compartment, IV bolus, lineaire, parametree en k/V/k12/k21 — notre 2cmt_iv porte [CL, Q, V1, V2] (pk_engine.jl:559), transposition declaree dans le champ `comparaison` du bras"
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. Sa propre sonde 2cmt MM est MESUREE a 119.3 s."
+  },
+  {
+   "cle": "apod_drug_01",
+   "jeu": "artifacts/apod_bench/data/drug_01.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 1 cmt IV lineaire (fichier generateur models/1cmt_iv_linear.txt, voie iv)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      100
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.01,
+    "n_sous_lloq_positifs": 50,
+    "debit_perfusion": [
+     175.0
+    ],
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "bbab89535aaa95bdd67631ff7dab0693ea314565f59c1efd946424bf9b724984",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_iv",
+    "source": "APOD_PREPARATION.json jeux.drug_01.modele_generateur = models/1cmt_iv_linear.txt ; notre 1cmt_iv porte [CL, V] (pk_engine.jl:558)"
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. ⚠️ Sa sonde 2cmt MM n'a JAMAIS tourne avec la sonde reparee : la valeur lui est EXTRAPOLEE depuis les six durees mesurees ailleurs, elle n'est pas mesuree sur lui."
+  },
+  {
+   "cle": "apod_drug_02",
+   "jeu": "artifacts/apod_bench/data/drug_02.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 2 cmt IV Michaelis-Menten (fichier generateur models/2cmt_iv_mm.txt, voie iv)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      80,
+      10
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.1,
+    "n_sous_lloq_positifs": 3,
+    "debit_perfusion": [
+     3000.0
+    ],
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 660,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 600
+   },
+   "sha256_a_la_soumission": "ea4bec239e9c164a4a8aa376a4d8a307dc25199729b19ab8def7b29e9ed949d0",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "2cmt_iv_mm",
+    "source": "APOD jeux.drug_02.modele_generateur = models/2cmt_iv_mm.txt ; notre 2cmt_iv_mm porte [Vmax, Km, Q, V1, V2] (pk_engine.jl:591)"
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. Sa propre sonde 2cmt MM est MESUREE a 20.0 s."
+  },
+  {
+   "cle": "apod_drug_03",
+   "jeu": "artifacts/apod_bench/data/drug_03.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 2 cmt IV lineaire (fichier generateur models/2cmt_iv_linear.txt, voie iv)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      100
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.01,
+    "n_sous_lloq_positifs": 27,
+    "debit_perfusion": [
+     500.0
+    ],
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "b7f0061346e770d90407bf478630c34a4566405b1516b26f019633b4e8e276ca",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "2cmt_iv",
+    "source": "APOD jeux.drug_03.modele_generateur = models/2cmt_iv_linear.txt ; notre 2cmt_iv porte [CL, Q, V1, V2] (pk_engine.jl:559)"
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. ⚠️ Sa sonde 2cmt MM n'a JAMAIS tourne avec la sonde reparee : la valeur lui est EXTRAPOLEE depuis les six durees mesurees ailleurs, elle n'est pas mesuree sur lui."
+  },
+  {
+   "cle": "apod_drug_04",
+   "jeu": "artifacts/apod_bench/data/drug_04.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie oral",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 1 cmt oral 1er ordre (fichier generateur models/1cmt_oral_ka.txt, voie oral)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      100
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.1,
+    "n_sous_lloq_positifs": 0,
+    "debit_perfusion": null,
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "54ddff5305318cb03579970efa4b63285a8add67fd1068572108d064358534d3",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_oral_Ffix",
+    "source": "APOD jeux.drug_04.modele_generateur = models/1cmt_oral_ka.txt ; notre 1cmt_oral_Ffix porte [KA, CL, V] (pk_engine.jl:547), donc absorption d'ordre 1 sans latence"
+   }
+  },
+  {
+   "cle": "apod_drug_05",
+   "jeu": "artifacts/apod_bench/data/drug_05.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie oral",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 1 cmt oral + lag (fichier generateur models/1cmt_oral_lag.txt, voie oral)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      100
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.01,
+    "n_sous_lloq_positifs": 1,
+    "debit_perfusion": null,
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 660,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 600
+   },
+   "sha256_a_la_soumission": "c190fa386513a1ccf558a56e5359c22bbc8d3633fbe4a8eb93f186abdb9689a6",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_lag_Ffix",
+    "source": "APOD jeux.drug_05.modele_generateur = models/1cmt_oral_lag.txt ; notre 1cmt_lag_Ffix porte [KA, TLAG, CL, V] (pk_engine.jl:567)"
+   }
+  },
+  {
+   "cle": "apod_drug_06",
+   "jeu": "artifacts/apod_bench/data/drug_06.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie oral",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 2 cmt oral + lag (Ka, Tlag sans IIV) (fichier generateur models/2cmt_oral_ka_lag.txt, voie oral)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      30
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.0005,
+    "n_sous_lloq_positifs": 76,
+    "debit_perfusion": null,
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 720,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 660
+   },
+   "sha256_a_la_soumission": "ccb98acbadbba6c48107a5bf6062ab9a3133c2f160daf4f039a22f7fe4b01981",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "2cmt_lag_Ffix",
+    "source": "APOD jeux.drug_06.modele_generateur = models/2cmt_oral_ka_lag.txt ; notre 2cmt_lag_Ffix porte [KA, TLAG, CL, Q, V1, V2] (pk_engine.jl:569)"
+   }
+  },
+  {
+   "cle": "apod_drug_07",
+   "jeu": "artifacts/apod_bench/data/drug_07.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie oral",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 2 cmt oral lineaire (Ka sans IIV) (fichier generateur models/2cmt_oral_linear.txt, voie oral)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      10
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.001,
+    "n_sous_lloq_positifs": 0,
+    "debit_perfusion": null,
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 660,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 600
+   },
+   "sha256_a_la_soumission": "36836c41f66547fd8fb9e89dbb61e8543f47cdc4c39422b3e6e740622ae8f049",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "2cmt_oral_Ffix",
+    "source": "APOD jeux.drug_07.modele_generateur = models/2cmt_oral_linear.txt ; notre 2cmt_oral_Ffix porte [KA, CL, Q, V1, V2] (pk_engine.jl:549)"
+   }
+  },
+  {
+   "cle": "apod_drug_08",
+   "jeu": "artifacts/apod_bench/data/drug_08.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 1 cmt IV Michaelis-Menten (fichier generateur models/1cmt_iv_mm.txt, voie iv)",
+    "erreur_simulee": "proportionnelle 0.15",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      80,
+      50
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.1,
+    "n_sous_lloq_positifs": 88,
+    "debit_perfusion": [
+     1000.0
+    ],
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "894ff78823b32a5d87b369021f4b6bbcc7d0f5d4863a41346fed90bcb19f6296",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_iv_mm",
+    "source": "APOD jeux.drug_08.modele_generateur = models/1cmt_iv_mm.txt ; notre 1cmt_iv_mm porte [Vmax, Km, V] (pk_engine.jl:589)"
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. Sa propre sonde 2cmt MM est MESUREE a 1593.4 s."
+  },
+  {
+   "cle": "apod_drug_09",
+   "jeu": "artifacts/apod_bench/data/drug_09.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 3 cmt IV lineaire (fichier generateur models/3cmt_iv_linear.txt, voie iv)",
+    "erreur_simulee": "combinee",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      100,
+      100
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.005,
+    "n_sous_lloq_positifs": 44,
+    "debit_perfusion": [
+     130.0
+    ],
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 600,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 540
+   },
+   "sha256_a_la_soumission": "975a439b3fb0f9abaf94e86325e2467cd790c510c6686a411f46bb24007e42f4",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": null,
+    "source": "APOD jeux.drug_09.modele_generateur = models/3cmt_iv_linear.txt",
+    "pourquoi": "TROIS compartiments : aucune structure des deux treillis (LATTICE_16, LATTICE_IV) n'a cet axe de distribution. Le rang de la reference n'existe pas et ne se fabrique pas — c'est deja ce que `ou_le_rang_ne_s_applique_pas` declare pour ce bras."
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. ⚠️ Sa sonde 2cmt MM n'a JAMAIS tourne avec la sonde reparee : la valeur lui est EXTRAPOLEE depuis les six durees mesurees ailleurs, elle n'est pas mesuree sur lui."
+  },
+  {
+   "cle": "apod_drug_10",
+   "jeu": "artifacts/apod_bench/data/drug_10.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion --fit-budget-s 3600",
+   "reference": {
+    "modele_publie": "VERITE SIMULEE, pas un modele ajuste : 3 cmt IV Michaelis-Menten (fichier generateur models/3cmt_iv_mm.txt, voie iv)",
+    "erreur_simulee": "proportionnelle 0.20",
+    "taux_de_recuperation_publies_pct": {
+     "APOD_struct_IIV": [
+      80,
+      60
+     ],
+     "mlxModelFinder": null,
+     "ablation_BICc": null,
+     "note": "Table 2 d'APOD (arXiv:2610.06227) ; les colonnes mlxModelFinder et ablation sont dans docs/PILLAR_B_PAPER_PROTOCOL.md"
+    },
+    "lloq_declaree": 0.005,
+    "n_sous_lloq_positifs": 174,
+    "debit_perfusion": [
+     175.0
+    ],
+    "source": "arXiv:2610.06227 ; correspondance jeu<->structure lue dans simulation_configs_PK.yaml ; preparation artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc (corrige) dans la colonne d'ablation de l'article — PAS notre convention"
+   },
+   "comparaison": "Le critere est BINAIRE : la structure retenue est-elle la structure generatrice ? Un pourcentage d'APOD porte sur 10 replicats de leur cote ; nous n'avons qu'UN jeu par structure, donc notre resultat est un OUI/NON par jeu, pas un taux.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 720,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 660
+   },
+   "sha256_a_la_soumission": "28b0cd1726e8483e2d49ff81403d03518b4dbd245ae009c96dbbcb2893d41784",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": null,
+    "source": "APOD jeux.drug_10.modele_generateur = models/3cmt_iv_mm.txt",
+    "pourquoi": "TROIS compartiments : hors des deux treillis, comme drug_09."
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. ⚠️ Sa sonde 2cmt MM n'a JAMAIS tourne avec la sonde reparee : la valeur lui est EXTRAPOLEE depuis les six durees mesurees ailleurs, elle n'est pas mesuree sur lui."
+  },
+  {
+   "cle": "monolix_warfarin",
+   "jeu": "pillars/pillar_B_appjp/data/monolix_bench/warfarin.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "",
+   "reference": {
+    "modele_publie": "1-compartment, first-order oral absorption with absorption lag time, linear elimination (Monolix model library file: lib:oral1_1cpt_TlagkaVCl.txt; parameters Tlag, ka, V, Cl). Single oral loading dose of warfarin sodium 1.5 mg/kg; PK \"cp\"/concentration rows only, PD \"pca\" rows dropped. All four PK parameters log-normally distributed.",
+    "parametres": {
+     "Tlag_pop": 0.810109432,
+     "ka_pop": 1.395241276,
+     "V_pop": 7.993557647,
+     "Cl_pop": 0.100014873
+    },
+    "covariables_attendues": [
+     "V ~ logtWT (log-transformed body weight, positive)",
+     "CL ~ logtWT (log-transformed body weight, positive)",
+     "CL ~ logtAGE (log-transformed age)",
+     "SEX on V/CL initially significant but dropped as confounded by weight"
+    ],
+    "source": "http://rsmlx.webpopix.org/Rsmlx/userGuide/warfarin.html",
+    "convention_bic_de_la_reference": "Rsmlx rapporte un BIC sur log(N_sujets) — non comparable au notre"
+   },
+   "comparaison": "Doses ABSOLUES (mediane 107.5 mg) : V_pop 7.99 est en L, la comparaison est directe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 283,
+    "n_sujets_ou_profils": 32,
+    "n_observations": 251,
+    "n_patients": 32,
+    "perime_depuis_2026-11-03": "Le jeu a change le 2026-11-03 : les 4 doublons du sujet 9 ont ete retires, donc 247 lignes d'observation et 243 ajustees. 251 est ce que le fichier portait LE 2026-10-27 et reste juste a cette date. Voir `pourquoi_l_empreinte_a_change` de ce bras."
+   },
+   "sha256_a_la_soumission": "0d5b7b9b9ca8050ddcd5a527585318a58719ead942364b25a135a0c843264a06",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_lag_Ffix",
+    "source": "reference.modele_publie : lib:oral1_1cpt_TlagkaVCl.txt, parametres Tlag/ka/V/Cl ; notre 1cmt_lag_Ffix porte [KA, TLAG, CL, V] (pk_engine.jl:567). ⚠️ le modele d'ERREUR n'est pas specifie par la reference et reste DECOUVERT — le rang porte sur la seule structure"
+   },
+   "empreinte_changee_le": "2026-11-03",
+   "pourquoi_l_empreinte_a_change": "Doublons d'observation du sujet 9 retires (temps 3, 6, 9, 12 h : la PREMIERE valeur de chaque paire, 12,7 / 12,7 / 12,9 / 11,4 ; le jeu de demonstration Monolix garde la SECONDE). 251 -> 247 lignes d'observation, 247 -> 243 ajustees. Decision du proprietaire du 2026-11-03. Regle, source, copie de l'original et comptes : docs/pillar_b_measurements/warfarine_doublons_retires_2026-11-03.json. sha256 precedent 7943ce55ce9c631c84113b79da1d51b1387bc35171723883d79b2d5328f956cb. ⚠️ Les resultats v1.6 de ces deux bras, et les deux -2LL de fidelite_monolix_warfarine_2026-11-03.json, portent sur l'ANCIEN fichier."
+  },
+  {
+   "cle": "monolix_theophylline_csv",
+   "jeu": "pillars/pillar_B_appjp/data/monolix_bench/theophylline.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "",
+   "reference": {
+    "modele_publie": "1-compartment, first-order oral absorption, linear elimination (Monolix PK library model oral1_1cpt_kaVCl, Cc = pkmodel(ka, V, Cl)). Parameters ka, V, Cl with log-normal inter-individual variability. No lag, no peripheral compartment. 12 subjects, single oral dose (dose weight-normalized in mg/kg, so V is L/kg and Cl is L/h/kg).",
+    "parametres": {
+     "ka_pop": 1.57,
+     "V_pop": 0.454,
+     "Cl_pop": 0.0399,
+     "omega_ka": 0.641,
+     "omega_V": 0.113,
+     "omega_Cl": 0.272,
+     "a": 0.735
+    },
+    "covariables_attendues": [
+     "Base demo model has NO retained covariates.",
+     "An optional weight-on-V covariate (V ~ WEIGHT) was tested: beta_V_WEIGHT = -0.471 (SE 0.3), non-significant (p=0.11), and is NOT in the base model."
+    ],
+    "source": "https://monolix2016.lixoft.com/tasks/standard-error-using-the-fisher-information-matrix/",
+    "convention_bic_de_la_reference": "le tutoriel ne publie pas de BIC"
+   },
+   "comparaison": "DEUX ecarts a declarer sur CE fichier. (1) Les doses y sont ABSOLUES (mediane 320 mg) alors que la demo de Monolix dose par kilo : V_pop = 0.454 est en L/kg, et la quantite comparable est notre V divise par le poids, pas notre V. (2) Il porte 3 observations PRE-DOSE non nulles (sujets 1, 7, 10) que le .txt de Monolix n'a pas — la scission de la ligne t=0 en dose + observation les a creees. Elles rendent l'erreur PROPORTIONNELLE inadmissible (3 observations a vraisemblance indefinie), ce que le bras suivant n'a pas. C'est pour cela que les deux bras existent.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 144,
+    "n_sujets_ou_profils": 12,
+    "n_observations": 132,
+    "n_patients": 12
+   },
+   "sha256_a_la_soumission": "5aa02dde79bc65af8d40bce8f7bbe2d726f4cd049c2743048c4ac78429698666",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_oral_Ffix",
+    "source": "reference.modele_publie : oral1_1cpt_kaVCl, parametres ka/V/Cl, sans latence ni compartiment peripherique ; notre 1cmt_oral_Ffix porte [KA, CL, V] (pk_engine.jl:547)"
+   },
+   "⚠️_unite_de_dose_vs_le_bras_jumeau": "⚠️ MEME MODELE PUBLIE, UNITE DE DOSE DIFFERENTE — leurs theta NE SE COMPARENT PAS terme a terme. Mesure du 2026-10-31 (couloir A, confirmee ici) : AMT(theophylline.csv) = AMT(theophylline_demo.csv) x WT, ecart |median| 0,00 % et max 0,00 % sur les 12 sujets communs. Donc `theophylline.csv` dose en mg (AMT 267,8-320,7) et `theophylline_demo.csv` en mg/kg (AMT 3,10-5,86), ce que `dose_unit` declare correctement des DEUX cotes. Consequence sur les parametres : V implicite median 37,719 contre 0,541, un rapport de 69,7 — le second est en L/kg et vaut la valeur de manuel de la theophylline. La note « idem bras 14 (meme modele publie) » porte sur la STRUCTURE et sur les covariables, PAS sur l'echelle des parametres : un CL du bras 15 est en L/h/kg."
+  },
+  {
+   "cle": "monolix_theophylline_demo",
+   "jeu": "artifacts/pillar_b_campagne_v16/jeux/theophylline_demo.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg/kg",
+   "iov": false,
+   "args_sup": "",
+   "reference": {
+    "modele_publie": "1-compartment, first-order oral absorption, linear elimination (Monolix PK library model oral1_1cpt_kaVCl, Cc = pkmodel(ka, V, Cl)). Parameters ka, V, Cl with log-normal inter-individual variability. No lag, no peripheral compartment. 12 subjects, single oral dose (dose weight-normalized in mg/kg, so V is L/kg and Cl is L/h/kg).",
+    "parametres": {
+     "ka_pop": 1.57,
+     "V_pop": 0.454,
+     "Cl_pop": 0.0399,
+     "omega_ka": 0.641,
+     "omega_V": 0.113,
+     "omega_Cl": 0.272,
+     "a": 0.735
+    },
+    "covariables_attendues": [
+     "Base demo model has NO retained covariates.",
+     "An optional weight-on-V covariate (V ~ WEIGHT) was tested: beta_V_WEIGHT = -0.471 (SE 0.3), non-significant (p=0.11), and is NOT in the base model."
+    ],
+    "source": "https://monolix2016.lixoft.com/tasks/standard-error-using-the-fisher-information-matrix/",
+    "convention_bic_de_la_reference": "le tutoriel ne publie pas de BIC"
+   },
+   "comparaison": "LE bras de comparaison a Monolix : doses par kilo conservees, donc notre V sort en L/kg et se lit directement contre V_pop = 0.454. Aucune observation pre-dose.",
+   "jeu_origine": {
+    "producteur": "scripts/pillar_b/convertir_monolix_vers_m0.py",
+    "entree": "pillars/pillar_B_appjp/data/monolix_bench/theophylline_monolix_demo.txt",
+    "arguments": "SANS --dose-absolue (la dose reste en mg/kg)",
+    "garde": "le convertisseur a deja ecrit CMT=1 sur les observations comme sur les doses, ce qui faisait lire un BOLUS IV par looks_iv_bolus et ajuster un modele sans absorption : le lanceur VERIFIE que les compartiments de dose et d'observation sont disjoints avant de soumettre."
+   },
+   "agregats_mesures_2026-10-27": {
+    "lignes": 132,
+    "n_sujets_ou_profils": 12,
+    "n_observations": 120,
+    "n_observations_au_temps_0": 0
+   },
+   "sha256_a_la_soumission": "f7235a234b76ef844108b8a27794e5d05bc62404d86e098fa9cc643990e7c89a",
+   "controle_gratuit_entre_les_deux_bras_theophylline": "120 observations ici contre 123 retenues sur theophylline.csv (144 lignes, 9 DV = 0 ecartees, 132 lues, 123 utilisables) : l'ecart est EXACTEMENT les 3 observations pre-dose non nulles que la scission de la ligne t=0 a creees dans le CSV. Les deux comptes se verifient l'un l'autre sans rien ajuster — et c'est le meme 3 que le noyau compte en observations a vraisemblance indefinie sous erreur proportionnelle.",
+   "diagnostic_exhaustif": true,
+   "structure_de_reference": {
+    "structure": "1cmt_oral_Ffix",
+    "source": "reference.modele_publie : oral1_1cpt_kaVCl, idem bras 14 (meme modele publie, jeu derive de la demo de Monolix)"
+   },
+   "⚠️_unite_de_dose_vs_le_bras_jumeau": "⚠️ MEME MODELE PUBLIE, UNITE DE DOSE DIFFERENTE — leurs theta NE SE COMPARENT PAS terme a terme. Mesure du 2026-10-31 (couloir A, confirmee ici) : AMT(theophylline.csv) = AMT(theophylline_demo.csv) x WT, ecart |median| 0,00 % et max 0,00 % sur les 12 sujets communs. Donc `theophylline.csv` dose en mg (AMT 267,8-320,7) et `theophylline_demo.csv` en mg/kg (AMT 3,10-5,86), ce que `dose_unit` declare correctement des DEUX cotes. Consequence sur les parametres : V implicite median 37,719 contre 0,541, un rapport de 69,7 — le second est en L/kg et vaut la valeur de manuel de la theophylline. La note « idem bras 14 (meme modele publie) » porte sur la STRUCTURE et sur les covariables, PAS sur l'echelle des parametres : un CL du bras 15 est en L/h/kg."
+  },
+  {
+   "cle": "repl_monolix_theophylline_demo",
+   "jeu": "artifacts/pillar_b_campagne_v16/jeux/theophylline_demo.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg/kg",
+   "iov": false,
+   "args_sup": "--structure 1cmt_oral_Ffix --residual-error additive --covariates none",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "Monolix oral1_1cpt_kaVCl : ka 1,57, V 0,454 L/kg, Cl 0,0399 L/h/kg ; omega 0,641 / 0,113 / 0,272 ; erreur additive a = 0,735 ; AUCUNE covariable retenue",
+    "source": "https://monolix2016.lixoft.com/tasks/standard-error-using-the-fisher-information-matrix/",
+    "convention_bic_de_la_reference": "le tutoriel ne publie pas de BIC"
+   },
+   "comparaison": "`--covariates none` impose le modele COVARIATE-FREE de la reference : le WT -> V y a ete teste et ecarte (beta -0,471, p = 0,11). Sans ce sentinelle, M3 criblerait et le BIC compare ne serait plus celui de la specification.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 132,
+    "n_sujets_ou_profils": 12,
+    "n_observations": 120
+   },
+   "sha256_a_la_soumission": "f7235a234b76ef844108b8a27794e5d05bc62404d86e098fa9cc643990e7c89a",
+   "⚠️_unite_de_dose_vs_le_bras_jumeau": "⚠️ MEME MODELE PUBLIE, UNITE DE DOSE DIFFERENTE — leurs theta NE SE COMPARENT PAS terme a terme. Mesure du 2026-10-31 (couloir A, confirmee ici) : AMT(theophylline.csv) = AMT(theophylline_demo.csv) x WT, ecart |median| 0,00 % et max 0,00 % sur les 12 sujets communs. Donc `theophylline.csv` dose en mg (AMT 267,8-320,7) et `theophylline_demo.csv` en mg/kg (AMT 3,10-5,86), ce que `dose_unit` declare correctement des DEUX cotes. Consequence sur les parametres : V implicite median 37,719 contre 0,541, un rapport de 69,7 — le second est en L/kg et vaut la valeur de manuel de la theophylline. La note « idem bras 14 (meme modele publie) » porte sur la STRUCTURE et sur les covariables, PAS sur l'echelle des parametres : un CL du bras 15 est en L/h/kg.",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "ka",
+     "V",
+     "Cl"
+    ],
+    "params_du_modele_generateur": [
+     "ka",
+     "V",
+     "Cl"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "KA",
+     "V",
+     "CL"
+    ],
+    "source": "bras `monolix_theophylline_demo`, champ reference.modele_publie de ce meme fichier",
+    "chaine_source": "omega 0,641 / 0,113 / 0,272",
+    "pourquoi_etabli": "TROIS magnitudes pour TROIS parametres : le masque est plein et chaque effet porte une valeur non nulle."
+   }
+  },
+  {
+   "cle": "repl_monolix_warfarin",
+   "jeu": "pillars/pillar_B_appjp/data/monolix_bench/warfarin.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 1cmt_lag_Ffix --covariates WT->V:log_ratio,WT->CL:log_ratio,AGE->CL:log_ratio",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "Monolix lib:oral1_1cpt_TlagkaVCl : Tlag 0,810, ka 1,395, V 7,994, Cl 0,100 ; V ~ logtWT, CL ~ logtWT, CL ~ logtAGE (SEX ecarte, confondu avec le poids)",
+    "source": "http://rsmlx.webpopix.org/Rsmlx/userGuide/warfarin.html",
+    "convention_bic_de_la_reference": "Rsmlx penalise sur log(N_sujets) -- non comparable au notre"
+   },
+   "comparaison": "L'ERREUR N'EST PAS IMPOSEE ici : la reference ne la specifie pas. Elle reste donc DECOUVERTE, et le verdict de rang porte sur un modele dont une piece n'est pas contrainte -- dit ici plutot que de choisir une erreur a sa place. Les covariables publiees sont en log du poids et de l'age ; notre forme `log_ratio` est la transposition la plus proche et c'est elle qui est imposee.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 283,
+    "n_sujets_ou_profils": 32,
+    "n_observations": 251,
+    "n_patients": 32,
+    "perime_depuis_2026-11-03": "Le jeu a change le 2026-11-03 : les 4 doublons du sujet 9 ont ete retires, donc 247 lignes d'observation et 243 ajustees. 251 est ce que le fichier portait LE 2026-10-27 et reste juste a cette date. Voir `pourquoi_l_empreinte_a_change` de ce bras."
+   },
+   "sha256_a_la_soumission": "0d5b7b9b9ca8050ddcd5a527585318a58719ead942364b25a135a0c843264a06",
+   "correction_2026-10-27_covariables": "CORRIGE le 2026-10-27 apres l'echec du job 1702413_21, qui a paye M0, M1, M2 et un SAEM complet (113 s) pour mourir en M3. Avant : '--structure 1cmt_lag_Ffix --covariates WT->V1,WT->CL,AGE->CL'. DEUX fautes. (1) « WT->V1 » nommait un parametre que « 1cmt_lag_Ffix » n'a pas : ses parametres sont KA, TLAG, CL, V, et la garde de M3 refuse de rabattre un effet sur un parametre voisin (en v15, ST s'est posee sur CL, Q et KA faute de KTR, et le modele compare n'etait plus celui qu'on croyait). (2) la `comparaison` annonçait « notre forme log_ratio ... c'est elle qui est imposee » et les arguments n'imposaient AUCUNE forme : le verdict de rang aurait porte sur un modele a effets lineaires, pas sur la transposition annoncee. Les deux sont desormais refusees avant soumission par scripts/pillar_b/campagne_preflight_covariables.py.",
+   "iiv": {
+    "etabli": false,
+    "params_du_modele_generateur": [
+     "Tlag",
+     "ka",
+     "V",
+     "Cl"
+    ],
+    "source": "bras `monolix_warfarin` de ce fichier ; source amont http://rsmlx.webpopix.org/Rsmlx/userGuide/warfarin.html, non transcrite au-dela des theta",
+    "chaine_source": "« All four PK parameters log-normally distributed »",
+    "pourquoi_non_etabli": "Cette chaine declare la TRANSFORMEE, pas le masque. Le generateur APOD prouve que les deux se separent : `Ka = {distribution=lognormal, typical=Ka_pop, sd=0}` est log-normalement distribue ET sans IIV. Et reference.parametres de ce bras ne liste que les quatre theta (Tlag_pop, ka_pop, V_pop, Cl_pop) : AUCUNE magnitude d'omega. Conclure « 4 effets » serait une INFERENCE depuis le mot « distributed », que le fichier APOD falsifie.",
+    "consequence": "`masque_publie` reste ABSENT et le bras garde l'echelle d'IIV (`fit_with_iiv_ladder`), ce qui se declare ici.",
+    "ce_que_l_echelle_a_choisi_sur_ce_bras": "docs/ROADMAP_PILLAR_B.md ligne 2322 : IIV `full_pruned`, eta_TLAG retire, BIC 805,7 < 812,3, retenu par le BIC seul. Imposer un masque plein ici ECRASERAIT un elagage que le BIC a choisi."
+   },
+   "empreinte_changee_le": "2026-11-03",
+   "pourquoi_l_empreinte_a_change": "Doublons d'observation du sujet 9 retires (temps 3, 6, 9, 12 h : la PREMIERE valeur de chaque paire, 12,7 / 12,7 / 12,9 / 11,4 ; le jeu de demonstration Monolix garde la SECONDE). 251 -> 247 lignes d'observation, 247 -> 243 ajustees. Decision du proprietaire du 2026-11-03. Regle, source, copie de l'original et comptes : docs/pillar_b_measurements/warfarine_doublons_retires_2026-11-03.json. sha256 precedent 7943ce55ce9c631c84113b79da1d51b1387bc35171723883d79b2d5328f956cb. ⚠️ Les resultats v1.6 de ces deux bras, et les deux -2LL de fidelite_monolix_warfarine_2026-11-03.json, portent sur l'ANCIEN fichier."
+  },
+  {
+   "cle": "repl_monolix_tobramycin",
+   "jeu": "pillars/pillar_B_appjp/data/monolix_bench/tobramycin.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 2cmt_iv --covariates CRCL->CL,WT->CL,WT->V1 --voie iv_bolus",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "2 cmt IV lineaire, parametre en constantes de vitesse : k 0,21, V 19,8, k12 0,041, k21 0,12 ; k ~ CLCR^0,89, k ~ WT^-1,09, V ~ WT^0,80",
+    "source": "https://www.page-meeting.org/pdf_assets/1954-2017_05_01_poster_Tobramycin.pdf",
+    "convention_bic_de_la_reference": "non rapporte dans l'affiche"
+   },
+   "comparaison": "TRANSPOSITION DECLAREE : la reference porte les covariables sur k, nous sur CL = k*V. La clairance publiee varie donc en CLCR^0,89 * WT^(-0,29), et les trois effets imposes (CRCL->CL, WT->CL, WT->V1) sont la transposition la plus proche dans notre parametrage -- pas le meme modele terme a terme. L'erreur n'est pas imposee, la reference ne la specifiant pas.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 2053,
+    "n_sujets_ou_profils": 97,
+    "n_observations": 322,
+    "n_patients": 97
+   },
+   "sha256_a_la_soumission": "ba062e7be3aa221080fb0a1f961d209907beeabf2b49ea798630ad9d1a1bb9b5",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "k",
+     "V"
+    ],
+    "params_du_modele_generateur": [
+     "k",
+     "V",
+     "k12",
+     "k21"
+    ],
+    "inertes_sd_zero": [
+     "k12",
+     "k21"
+    ],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V1"
+    ],
+    "source": "bras `monolix_tobramycin` de ce fichier (le bras `repl_` ne porte pas la chaine : il renvoie a son origine)",
+    "chaine_source": "omega_k (IIV on k, as %CV) = 29 ; omega_V (IIV on V, as %CV) = 11 ; « No IIV on the peripheral parameters (k12/k21) due to sparse data »",
+    "pourquoi_etabli": "la source nomme les DEUX effets presents ET declare explicitement l'ABSENCE sur les deux autres : c'est la seule des douze sources qui ecrit l'absence.",
+    "reserve_de_parametrisation": "La publication parametrise en constantes micro (k, V, k12, k21), nous en (CL, Q, V1, V2). La traduction k->CL, V->V1 conserve « deux effets sur quatre parametres » mais n'est PAS une identite : Q = k12 * V1 herite de l'effet aleatoire de V1 meme si k12 n'en porte pas. Imposer {CL, V1} n'est donc pas exactement imposer {k, V} ; c'est le masque le plus proche dans notre parametrisation, et l'ecart se declare."
+   }
+  },
+  {
+   "cle": "repl_monolix_tobramycin_tuto2024",
+   "jeu": "pillars/pillar_B_appjp/data/monolix_bench/tobramycin.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 2cmt_iv --voie iv_bolus --residual-error proportional --covariates CRCL->CL:log_ratio,WT->V1:log_ratio,SEX->V1:binary,SEX->Q:binary",
+   "pourquoi_ce_bras": "SECONDE reference du compose, demandee par O le 2026-11-02 : le modele du TUTORIEL Monolix 2024R1, ajuste dans Monolix par le proprietaire le meme jour sur LES MEMES donnees (97 sujets, 322 observations, 1 731 doses). Il donne le chiffre « fidelite contre Monolix » du resume de l'article, et il porte SEX, que notre decouverte avait trouve (SEX->V) et que le registre comptait comme un ECART. L'affiche PAGE 2017 reste la PREMIERE reference.",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "Cl",
+     "V1"
+    ],
+    "params_du_modele_generateur": [
+     "Cl",
+     "V1",
+     "Q",
+     "V2"
+    ],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V1"
+    ],
+    "source": "tobramycin.mlxtran du projet Monolix du proprietaire (data/Tobra_monolix.zip)",
+    "chaine_source": "omega_Cl 0.30 (RSE 8.15 %) et omega_V1 0.13 (55.1 %) ; Q et V2 sans IIV"
+   },
+   "reference": {
+    "modele_publie": "Tutoriel Monolix 2024R1, tobramycine : 2cmt IV bolus parametre Cl/V1/Q/V2 ; Cl ~ CLCR (log_ratio, centre a 65) ; V1 ~ WT (log_ratio, centre a 65.6121) + SEX (binaire, reference 0) ; Q ~ SEX (binaire, reference 0) ; IIV sur Cl et V1 seulement ; erreur proportionnelle.",
+    "source": "tutoriel Monolix 2024R1, reajuste par le proprietaire le 2026-11-02 (Monolix 2024R1, SAEM, importance sampling pour la vraisemblance)",
+    "parametres": {
+     "Cl_pop": "3.83 (RSE 3.36 %)",
+     "beta_Cl_logtCLCR": "0.87 (7.10 %)",
+     "V1_pop": "11.25 (9.29 %)",
+     "beta_V1_SEX_1": "0.64 (24.0 %)",
+     "beta_V1_logtWT": "1.11 (27.4 %)",
+     "Q_pop": "3.27 (14.2 %)",
+     "beta_Q_SEX_1": "-2.56 (13.9 %)",
+     "V2_pop": "7.62 (13.4 %)",
+     "omega_Cl": "0.30 (8.15 %)",
+     "omega_V1": "0.13 (55.1 %)",
+     "b": "0.19 (5.02 %)",
+     "OFV": 502.67,
+     "AIC": 524.67,
+     "BIC": 552.99,
+     "BICc": 560.19
+    },
+    "conventions_mesurees_2026-11-02": {
+     "_pourquoi": "O : « seule l'OFV se compare entre moteurs, et seulement si nos deux -2LL portent la meme constante n*ln(2pi) : dis lequel c'est, MESURE et pas suppose ».",
+     "la_constante_2pi_est_DANS_les_deux": "Deux preuves independantes. (1) LE CODE : notre log-densite par observation est `-0.5*(log(2pi*var) + (dv-pred)^2/var)` (SaemUDE.jl:4281) et la contribution de Laplace y ajoute `(na/2)*log(2pi) - 0.5*log|H|` (:5046) : notre -2LL porte donc n_obs*log(2pi). (2) LA MAGNITUDE : 322*ln(2pi) = 591.8, et nos OFV sur CE jeu valent 545.03 (2cmt PAGE, v162) et 557.69 (decouverte 1cmt) contre 502.67 chez Monolix. Si l'un des deux omettait la constante, l'ecart serait de ~592 points, pas de 40 a 55.",
+     "BIC": "Monolix penalise CHAQUE parametre par ln(N_sujets) : 502.67 + 11*ln(97) = 552.99, reproduit a 0.01. Le notre penalise par ln(n_obs) : sur la MEME OFV il vaudrait 502.67 + 11*ln(322) = 566.19. ECART DE CONVENTION +13.20 sur ce modele — les deux BIC ne se comparent pas, et c'est pourquoi le notre est publie AUSSI a la convention Monolix.",
+     "BICc": "Monolix : 502.67 + 5*ln(97) + 6*ln(322) = 560.19, reproduit a 0.01 — donc CINQ parametres a l'echelle des sujets et SIX a celle des observations. La lecture la plus plausible du decoupage est {Cl_pop, V1_pop, omega_Cl, omega_V1, b}, c'est a dire les parametres de la loi des effets aleatoires des deux parametres qui portent une IIV, PLUS l'erreur residuelle — INFERENCE depuis l'arithmetique, pas depuis la documentation. Le NOTRE met sigma avec les effets FIXES : 9*ln(322) + 2*ln(97) = 61.12, soit 563.79 sur la meme OFV. NOS DEUX BICc NE SONT PAS LA MEME STATISTIQUE."
+    },
+    "trois_ecarts_de_convention_a_porter_dans_toute_comparaison": [
+     "LA COLONNE : notre jeu nomme la clairance de la creatinine `CRCL`, le mlxtran `CLCR`. Meme quantite, et c'est `CRCL` qui est imposee ici.",
+     "LE CENTRAGE : nos formes `log_ratio` sont centrees sur la MEDIANE PAR SUJET, et le tutoriel divise aussi par la mediane (precision du proprietaire relayee par O). Mesure sur le jeu : CRCL mediane/sujet = 65.0, soit EXACTEMENT le centrage du mlxtran (CLCR/65) — les Cl_pop se comparent directement. WT mediane/sujet = 66.8, et le mlxtran ecrit 65.6121, qui n'est AUCUNE statistique de notre fichier : ni la mediane par sujet (66.8), ni la moyenne (66.4763), ni la moyenne geometrique (65.3893), ni aucune des huit variantes toutes-lignes / lignes-de-dose / valeurs-uniques que j'ai calculees (63.5, 66.5662, 65.3867, 66.5481, 65.3448, 67.1, 66.9723, 65.5722). Son origine n'est donc pas reproductible ici, et c'est un fait a porter : soit le tutoriel part d'un fichier dont la colonne WT ou le lot de sujets differe du notre, soit la constante a ete saisie. On NE FORCE RIEN : notre regle reste la mediane. Pour comparer, c'est le V1_pop de Monolix qu'on ramene : 11.25 x (66.8/65.6121)^1.11 = 11.476, soit 11.48. Les beta sont des EXPOSANTS, que le centrage ne touche pas, et il ne touche pas la vraisemblance non plus (reparametrisation).",
+     "LA REFERENCE BINAIRE EST 0 DES DEUX COTES, et j'avais annonce l'inverse. J'avais lu `\"binary\" => \"mode\"` dans m3 et conclu que notre reference serait le MODE de SEX, qui vaut 1 par sujet, donc que nos beta seraient de signe oppose. FAUX : cette regle est celle de l'IMPUTATION DES VALEURS MANQUANTES (mode pour les categorielles, mediane pour les continues), pas celle du codage. Le codage, lui, prend la colonne TELLE QUELLE quand elle ne vaut que 0 ou 1 (`transform_covariate_full`, base_utils.jl:508-520), donc z = (SEX == 1) et la reference est 0. La fumee le CONFIRME sur deux effets : beta_V1_SEX = +0.797 contre +0.64 chez Monolix et beta_Q_SEX = -1.129 contre -2.56 — memes signes. Une regle lue hors de son contexte donne un avertissement faux, et celui-la serait parti dans l'article."
+    ],
+    "convention_bic_de_la_reference": "Monolix penalise CHAQUE parametre par ln(N_SUJETS) : 502,67 + 11*ln(97) = 552,99, reproduit a 0,01. Le notre penalise par ln(n_OBSERVATIONS) : sur la meme OFV il vaudrait 502,67 + 11*ln(322) = 566,19, soit +13,20 d'ECART DE CONVENTION sur ce modele. Les deux BIC ne se comparent donc PAS directement, et c'est pourquoi notre BIC est publie AUSSI a la convention Monolix. Le BICc non plus : Monolix reproduit 560,19 avec 5*ln(97) + 6*ln(322), ce qui place l'erreur residuelle du cote des SUJETS, quand le notre la met avec les effets FIXES (9*ln(322) + 2*ln(97) = 563,79). Seule l'OFV se compare entre moteurs, et elle le peut parce que la constante n*ln(2pi) est dans les DEUX -2LL (verifie sur le code ET sur la magnitude : 322*ln(2pi) = 591,8, un oubli se verrait). Detail complet dans conventions_mesurees_2026-11-02 de ce meme bloc."
+   },
+   "diagnostic_exhaustif": false,
+   "sha256_a_la_soumission": "ba062e7be3aa221080fb0a1f961d209907beeabf2b49ea798630ad9d1a1bb9b5",
+   "agregats_mesures_2026-10-27": null,
+   "mode": "imposed_replication"
+  },
+  {
+   "cle": "repl_apod_drug_01",
+   "jeu": "artifacts/apod_bench/data/drug_01.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 1cmt_iv --residual-error proportional --covariates none --voie iv_perfusion",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 1cmt_iv imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "bbab89535aaa95bdd67631ff7dab0693ea314565f59c1efd946424bf9b724984",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "CL",
+     "V"
+    ],
+    "params_du_modele_generateur": [
+     "CL",
+     "V"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/1cmt_iv_linear.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_02",
+   "jeu": "artifacts/apod_bench/data/drug_02.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 2cmt_iv_mm --residual-error proportional --covariates none --voie iv_perfusion --fit-budget-s 3600",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 2cmt_iv_mm imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 660,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 600
+   },
+   "sha256_a_la_soumission": "ea4bec239e9c164a4a8aa376a4d8a307dc25199729b19ab8def7b29e9ed949d0",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "V1",
+     "V2",
+     "Q",
+     "Vm",
+     "Km"
+    ],
+    "params_du_modele_generateur": [
+     "V1",
+     "V2",
+     "Q",
+     "Vm",
+     "Km"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "V1",
+     "V2",
+     "Q",
+     "VMAX",
+     "KM"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/2cmt_iv_mm.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml.",
+    "note_de_parametrisation": "APOD nomme V1 le central et V2 le peripherique, comme nous : traduction par identite."
+   },
+   "budget_par_candidat_source": "3600 s DECLARE le 2026-11-04 (regle et valeur : docs/pillar_b_measurements/sonde_budget_drug08_2026-11-03.json, decision d'O). Ce bras etait au DEFAUT de 900 s du sbatch, et il porte un candidat 2cmt MM : c'est la configuration ou la sonde eta_Km peut etre COUPEE sur un candidat et aboutir sur un autre, ce qui rend l'arbitrage du BIC asymetrique. ⚠️ Sa sonde 2cmt MM n'a JAMAIS tourne avec la sonde reparee : la valeur lui est EXTRAPOLEE depuis les six durees mesurees ailleurs, elle n'est pas mesuree sur lui."
+  },
+  {
+   "cle": "repl_apod_drug_03",
+   "jeu": "artifacts/apod_bench/data/drug_03.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 2cmt_iv --residual-error proportional --covariates none --voie iv_perfusion",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 2cmt_iv imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "b7f0061346e770d90407bf478630c34a4566405b1516b26f019633b4e8e276ca",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "CL",
+     "V1",
+     "V2",
+     "Q"
+    ],
+    "params_du_modele_generateur": [
+     "CL",
+     "V1",
+     "V2",
+     "Q"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V1",
+     "V2",
+     "Q"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/2cmt_iv_linear.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml.",
+    "note_de_parametrisation": "APOD nomme V1 le central et V2 le peripherique, comme nous : traduction par identite."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_04",
+   "jeu": "artifacts/apod_bench/data/drug_04.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 1cmt_oral_Ffix --residual-error proportional --covariates none --voie oral",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 1cmt_oral_Ffix imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "54ddff5305318cb03579970efa4b63285a8add67fd1068572108d064358534d3",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "CL",
+     "V",
+     "Ka"
+    ],
+    "params_du_modele_generateur": [
+     "CL",
+     "V",
+     "Ka"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V",
+     "KA"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/1cmt_oral_ka.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_05",
+   "jeu": "artifacts/apod_bench/data/drug_05.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 1cmt_lag_Ffix --residual-error proportional --covariates none --voie oral",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 1cmt_lag_Ffix imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 660,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 600
+   },
+   "sha256_a_la_soumission": "c190fa386513a1ccf558a56e5359c22bbc8d3633fbe4a8eb93f186abdb9689a6",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "CL",
+     "V",
+     "Ka",
+     "Tlag"
+    ],
+    "params_du_modele_generateur": [
+     "CL",
+     "V",
+     "Ka",
+     "Tlag"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V",
+     "KA",
+     "TLAG"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/1cmt_oral_lag.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_06",
+   "jeu": "artifacts/apod_bench/data/drug_06.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 2cmt_lag_Ffix --residual-error proportional --covariates none --voie oral",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 2cmt_lag_Ffix imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 720,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 660
+   },
+   "sha256_a_la_soumission": "ccb98acbadbba6c48107a5bf6062ab9a3133c2f160daf4f039a22f7fe4b01981",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "CL",
+     "V2",
+     "V3",
+     "Q"
+    ],
+    "params_du_modele_generateur": [
+     "CL",
+     "V2",
+     "V3",
+     "Q",
+     "Ka",
+     "Tlag"
+    ],
+    "inertes_sd_zero": [
+     "Ka",
+     "Tlag"
+    ],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V1",
+     "V2",
+     "Q"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/2cmt_oral_ka_lag.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml.",
+    "note_de_parametrisation": "APOD nomme V2 le compartiment CENTRAL et V3 le peripherique ; notre V1/V2. Le masque est traduit par POSITION (central, peripherique), pas par le nom."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_07",
+   "jeu": "artifacts/apod_bench/data/drug_07.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 2cmt_oral_Ffix --residual-error proportional --covariates none --voie oral",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 2cmt_oral_Ffix imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 660,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 600
+   },
+   "sha256_a_la_soumission": "36836c41f66547fd8fb9e89dbb61e8543f47cdc4c39422b3e6e740622ae8f049",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "CL",
+     "V2",
+     "V3",
+     "Q"
+    ],
+    "params_du_modele_generateur": [
+     "CL",
+     "V2",
+     "V3",
+     "Q",
+     "Ka"
+    ],
+    "inertes_sd_zero": [
+     "Ka"
+    ],
+    "masque_dans_notre_parametrisation": [
+     "CL",
+     "V1",
+     "V2",
+     "Q"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/2cmt_oral_linear.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml.",
+    "note_de_parametrisation": "APOD nomme V2 le compartiment CENTRAL et V3 le peripherique ; notre V1/V2. Le masque est traduit par POSITION (central, peripherique), pas par le nom."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_08",
+   "jeu": "artifacts/apod_bench/data/drug_08.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--structure 1cmt_iv_mm --residual-error proportional --covariates none --voie iv_perfusion",
+   "mode": "imposed_replication",
+   "reference": {
+    "modele_publie": "verite simulee, structure 1cmt_iv_mm imposee ; erreur proportional",
+    "source": "arXiv:2610.06227 ; artifacts/apod_bench/data/APOD_PREPARATION.json",
+    "convention_bic_de_la_reference": "BICc dans l'ablation de l'article -- non comparable au notre"
+   },
+   "comparaison": "Ici la reference est la VERITE, entierement specifiee : le verdict de rang dit si notre modele decouvert est meilleur, semblable ou pire que la verite ELLE-MEME ajustee par notre moteur sur les memes donnees. Un modele decouvert MEILLEUR que la verite est un sur-ajustement que le BIC n'a pas penalise assez, et c'est une mesure, pas un paradoxe.",
+   "agregats_mesures_2026-10-27": {
+    "lignes": 540,
+    "n_sujets_ou_profils": 60,
+    "n_observations": 480
+   },
+   "sha256_a_la_soumission": "894ff78823b32a5d87b369021f4b6bbcc7d0f5d4863a41346fed90bcb19f6296",
+   "iiv": {
+    "etabli": true,
+    "masque_publie": [
+     "V",
+     "Vm",
+     "Km"
+    ],
+    "params_du_modele_generateur": [
+     "V",
+     "Vm",
+     "Km"
+    ],
+    "inertes_sd_zero": [],
+    "masque_dans_notre_parametrisation": [
+     "V",
+     "VMAX",
+     "KM"
+    ],
+    "source": "/nfs/scratch/berrap03/_ext/APOD_paper/data/PK/synthetic/models/1cmt_iv_mm.txt",
+    "chaine_source": "`sd=omega_*` pour un effet actif, `sd=0` pour un effet inerte, lu ligne a ligne dans le fichier de modele generateur",
+    "pourquoi_pas_le_yaml": "simulation_configs_PK.yaml DECLARE un omega pour les parametres inertes (drug_06 : omega_Ka 0.3, omega_Tlag 0.15) : lu seul, il donne 6 effets au lieu de 4. Le masque est dans le FICHIER DE MODELE, pas dans le yaml."
+   }
+  },
+  {
+   "cle": "repl_apod_drug_09",
+   "jeu": "artifacts/apod_bench/data/drug_09.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion",
+   "mode": "non_replicable",
+   "sha256_a_la_soumission": "",
+   "non_soumis": true,
+   "reference": {
+    "modele_publie": "verite simulee : 3 cmt IV lineaire",
+    "source": "arXiv:2610.06227 ; simulation_configs_PK.yaml",
+    "convention_bic_de_la_reference": "BICc, non comparable au notre"
+   },
+   "comparaison": "PAS DE BRAS DE REPLICATION, ET C'EST UN RESULTAT A PUBLIER : notre treillis de 16 structures ne contient AUCUN modele a TROIS compartiments. La verite generatrice de ce jeu est donc hors de notre espace de modeles, et elle ne peut pas etre retrouvee par construction -- ni par la boucle sequentielle, ni par le balayage exhaustif. Deux des dix verites d'APOD sont dans ce cas (drug_09, drug_10). Un echec sur ces deux jeux n'est pas un echec de la METHODE de recherche, c'est une borne de l'espace, et les confondre ferait lire 8/10 comme 8/10 sur une tache realisable.",
+   "agregats_mesures_2026-10-27": null,
+   "non_soumis_pourquoi": "Aucun bras de replication possible, et c'est un RESULTAT a publier : le treillis de 16 structures ne contient AUCUN modele a TROIS compartiments, donc la verite generatrice de ce jeu est hors de l'espace de modeles du pilier et ne peut pas etre retrouvee par construction — ni par la boucle sequentielle, ni par le balayage exhaustif. Un echec ici est une BORNE DE L'ESPACE, pas un echec de la methode de recherche. (Transcrit du champ `comparaison` du meme bras, pour que le lanceur l'imprime au lieu d'un motif en dur.)"
+  },
+  {
+   "cle": "repl_apod_drug_10",
+   "jeu": "artifacts/apod_bench/data/drug_10.csv",
+   "dv_units": "mg/L",
+   "dose_unit": "mg",
+   "iov": false,
+   "args_sup": "--voie iv_perfusion",
+   "mode": "non_replicable",
+   "sha256_a_la_soumission": "",
+   "non_soumis": true,
+   "reference": {
+    "modele_publie": "verite simulee : 3 cmt IV Michaelis-Menten",
+    "source": "arXiv:2610.06227 ; simulation_configs_PK.yaml",
+    "convention_bic_de_la_reference": "BICc, non comparable au notre"
+   },
+   "comparaison": "PAS DE BRAS DE REPLICATION, ET C'EST UN RESULTAT A PUBLIER : notre treillis de 16 structures ne contient AUCUN modele a TROIS compartiments. La verite generatrice de ce jeu est donc hors de notre espace de modeles, et elle ne peut pas etre retrouvee par construction -- ni par la boucle sequentielle, ni par le balayage exhaustif. Deux des dix verites d'APOD sont dans ce cas (drug_09, drug_10). Un echec sur ces deux jeux n'est pas un echec de la METHODE de recherche, c'est une borne de l'espace, et les confondre ferait lire 8/10 comme 8/10 sur une tache realisable.",
+   "agregats_mesures_2026-10-27": null,
+   "non_soumis_pourquoi": "Aucun bras de replication possible, et c'est un RESULTAT a publier : le treillis de 16 structures ne contient AUCUN modele a TROIS compartiments, donc la verite generatrice de ce jeu est hors de l'espace de modeles du pilier et ne peut pas etre retrouvee par construction — ni par la boucle sequentielle, ni par le balayage exhaustif. Un echec ici est une BORNE DE L'ESPACE, pas un echec de la methode de recherche. (Transcrit du champ `comparaison` du meme bras, pour que le lanceur l'imprime au lieu d'un motif en dur.)"
+  }
+ ],
+ "clinical_use": false
+}

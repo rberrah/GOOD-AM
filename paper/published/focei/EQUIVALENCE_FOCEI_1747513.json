@@ -1,0 +1,74 @@
+{
+  "clinical_use": false,
+  "research_poc_only": true,
+  "job": "1747513",
+  "date": "2026-11-09",
+  "methode": "FOCEi (nlmixr2 5.0.0). Evaluation a parametres fixes : maxOuterIterations = 0, covMethod = '', calcTables = FALSE. `est = posthoc` ECARTE (rendait 3110 pour ~550).",
+  "cas": {
+    "monolix_tobramycin": {
+      "csv": "tobramycin.csv",
+      "structure": "2cmt_iv",
+      "erreur": "combinee",
+      "masque_iiv": "CL",
+      "niveau_iiv_construit": "cl",
+      "lignes": 2053,
+      "sujets": 97,
+      "echelle_dv": "DV declaree en mg/L, ramenee en mg/L par un facteur 1",
+      "notre_ofv": 524.138951543157,
+      "notre_bic": 574.910074886016,
+      "monolix_m2ll": null,
+      "monolix_source": "aucun projet Monolix pour ce modele de decouverte (v1.6.8)",
+      "parametres_poses": 9,
+      "temoin": {
+        "ok": true,
+        "secondes": 8.875816583633,
+        "m2ll_a_nos_parametres": 524.138686387087,
+        "ofv_nlmixr2_sans_constante": -67.657728996722,
+        "ecart_sur_notre_ofv": -0.0002651560700997
+      },
+      "departs": {
+        "nos_estimations": {
+          "ok": true,
+          "minutes": 2.324999765555,
+          "m2ll": 518.500374561578,
+          "ofv_nlmixr2_sans_constante": -73.296040822231,
+          "bic": 570.471338471478,
+          "rse_max_pct": 26.802779099955,
+          "theta": {
+            "b_crcl_cl": 0.8607551597012,
+            "b_wt_v1": 1.5851182563,
+            "tcl": 1.34642595265,
+            "tv": 2.641666966689,
+            "tq": 1.060633721175,
+            "tvp": 2.08681776969,
+            "add.sd": 0.05362399737273,
+            "prop.sd": 0.1952677659684
+          }
+        },
+        "neutre": {
+          "ok": true,
+          "minutes": 4.350945703189,
+          "m2ll": 1116.090517190976,
+          "ofv_nlmixr2_sans_constante": 524.294101807167,
+          "bic": 1168.061481100876,
+          "rse_max_pct": null,
+          "theta": {
+            "b_crcl_cl": 0.9442856623521,
+            "b_wt_v1": 2.525072339765,
+            "tcl": -0.3109906834101,
+            "tv": 3.760697243596,
+            "tq": -0.5153108166224,
+            "tvp": 6.285977720174,
+            "add.sd": 0.0001005961060524,
+            "prop.sd": 0.1331078866242
+          }
+        }
+      },
+      "dispersion_du_minimum": {
+        "valeur": 597.590142629398,
+        "n": 2,
+        "absente_car": ""
+      }
+    }
+  }
+}

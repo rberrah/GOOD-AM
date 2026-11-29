@@ -1,0 +1,283 @@
+{
+ "source_repository": "pk-digital-twin-thesis (private thesis repository, Pillar B only)",
+ "tag": "pillar-b-paper-v1.6.8",
+ "commit": "59bed89c0f7313a1a203b949748e4718318ac5a5",
+ "how": "git archive <tag> <paths> | tar -x ; files are byte-identical to the tag (git blob ids below). The tag's 'pillars/pillar_B_appjp/bridges' is a symlink to 'src/pkdt/pillar_b/bridges'; the five bridge files used by the chain are stored here as real files at the symlink's path.",
+ "not_modified": false,
+ "added_by_goodam": [
+  "pyproject.toml (root marker read by the bridges, no settings)",
+  "ENGINE_SOURCE.json (this file)"
+ ],
+ "files": [
+  {
+   "path": "engines/saem_ude_julia/Project.toml",
+   "tag_path": "engines/saem_ude_julia/Project.toml",
+   "git_blob": "935ef91b5832165cceb943c30c6bfcad1cfc2a24"
+  },
+  {
+   "path": "engines/saem_ude_julia/README.md",
+   "tag_path": "engines/saem_ude_julia/README.md",
+   "git_blob": "65adec451f68a62c609808d2acf92e07194d22f6"
+  },
+  {
+   "path": "engines/saem_ude_julia/src/SaemUDE.jl",
+   "tag_path": "engines/saem_ude_julia/src/SaemUDE.jl",
+   "git_blob": "368a407a15eb31483c4f50506ca98c4f3af3012a"
+  },
+  {
+   "path": "engines/saem_ude_julia/test/runtests.jl",
+   "tag_path": "engines/saem_ude_julia/test/runtests.jl",
+   "git_blob": "482b31d3744661f5c4bbeea87e212a81f74f3cbe"
+  },
+  {
+   "path": "engines/saem_ude_julia/xgb_features_schema.json",
+   "tag_path": "engines/saem_ude_julia/xgb_features_schema.json",
+   "git_blob": "9015bf2caa1b30c9c612dfd237469b2550c0cfa5"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/bridges/design_geometry.py",
+   "tag_path": "src/pkdt/pillar_b/bridges/design_geometry.py",
+   "git_blob": "7d17fca51021e00ee68fdb5765b4d181a0c5796f"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py",
+   "tag_path": "src/pkdt/pillar_b/bridges/xgb_adjudicator_bridge.py",
+   "git_blob": "5ab2861335003a99f4be5a6e2637c4356959830f"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/bridges/xgb_elimination_bridge.py",
+   "tag_path": "src/pkdt/pillar_b/bridges/xgb_elimination_bridge.py",
+   "git_blob": "677c0c73229e738cc2ac348fb7c80e4250654e0c"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/bridges/xgb_profile_structure_bridge.py",
+   "tag_path": "src/pkdt/pillar_b/bridges/xgb_profile_structure_bridge.py",
+   "git_blob": "9d48f791dfbfe56b35bced8e5c504807273d455e"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/bridges/xgb_repair_policy_bridge.py",
+   "tag_path": "src/pkdt/pillar_b/bridges/xgb_repair_policy_bridge.py",
+   "git_blob": "dda1921eac3296e132928e662a31e99a3764bed4"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/Manifest.toml",
+   "tag_path": "pillars/pillar_B_appjp/julia/Manifest.toml",
+   "git_blob": "9f5abdec9f2aa76f0c60a5da1452568df849f32e"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/Project.toml",
+   "tag_path": "pillars/pillar_B_appjp/julia/Project.toml",
+   "git_blob": "4846759aae136e4e81ccb3116da925d89c4cd973"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/README.md",
+   "tag_path": "pillars/pillar_B_appjp/julia/README.md",
+   "git_blob": "bbedef8eb60f8b93b1369c54c14ed1761183075e"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl",
+   "git_blob": "8d7c7e973dc0f6b258fc9c82d08069e40d0d6e39"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/scripts/stages/run_all.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/scripts/stages/run_all.jl",
+   "git_blob": "42b007a7402bb97bd883c257d074b0ad7f121d6a"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/scripts/stages/run_stage.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/scripts/stages/run_stage.jl",
+   "git_blob": "3291d9a408b908e6bb98cc2bafb2fb6150d6c5e5"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/admissibilite.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/admissibilite.jl",
+   "git_blob": "46339b441a0a58e7100d0f9bd3b4aacb49367c17"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/appu.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/appu.jl",
+   "git_blob": "02d106228de0634d323fc4c736c009332de9558a"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/base_utils.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/base_utils.jl",
+   "git_blob": "bc41d9b0a39d3b7af4a643000bcee8bbd2d1d00d"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/diagnostics_appliques.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/diagnostics_appliques.jl",
+   "git_blob": "f8464d0832764e376a34c0ab10dcfbbafa21d726"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/echeance_candidat.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/echeance_candidat.jl",
+   "git_blob": "b877f0714f57d3a8d8520983aafbcb0a62742d4a"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/em_scinde.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/em_scinde.jl",
+   "git_blob": "216d8d7a38504fd51fd17549eea97a096876921a"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/adapter.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/engine/adapter.jl",
+   "git_blob": "a8aff661d86b615b19c6469eee388c87c0ce0527"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/bootstrap.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/engine/bootstrap.jl",
+   "git_blob": "7add8051e6f72d241bb8e836b8ce3654d26ddb1b"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/iiv_ladder.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/engine/iiv_ladder.jl",
+   "git_blob": "91170d28eb94fe172fd581dac2eadbc0436a921a"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/nlmixr2.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/engine/nlmixr2.jl",
+   "git_blob": "d599f54a0fcc9e67e98f87c60a9916ec66a6c6f0"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/proposition_covariables.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/engine/proposition_covariables.jl",
+   "git_blob": "7a059f13976057db4f2f15e80d9b70dffcd5b472"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/traits_reference.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/engine/traits_reference.jl",
+   "git_blob": "e92e2da4856e9dc4d88ad4da5bf457aa91a42724"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/fit_diagnostics.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/fit_diagnostics.jl",
+   "git_blob": "bd7ad9250d3c1f356698719cb18320f6aee3443e"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/node_lasso.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/node_lasso.jl",
+   "git_blob": "5cdd063e3752ee352994e259670d23aa9584b52b"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/pillar_b.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/pillar_b.jl",
+   "git_blob": "70c36725917bd3794a8f15f6453f652f6b787c94"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/pipeline.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/pipeline.jl",
+   "git_blob": "fdddfdb9dca36cba3391a456f75b182004dc5b33"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/pk_engine.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/pk_engine.jl",
+   "git_blob": "90e393ea563e5e486ef6e2e31a34a253b4e3a712"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/provenance_git.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/provenance_git.jl",
+   "git_blob": "4749497c52c15d2ccddc35f75e9228750771da91"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/repli.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/repli.jl",
+   "git_blob": "50805727d1c585f45579194c55ad7c37325423f6"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages.jl",
+   "git_blob": "16ec848cc7a3220418db42dc8a8b4ae31fdd8f78"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m0_base.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m0_base.jl",
+   "git_blob": "b26e25d03de0383659fef7d1cebf1c40bd4aedeb"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m10_export.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m10_export.jl",
+   "git_blob": "b9a0a5f6f01f241b277f6e5077163abb94388589"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m1_propose.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m1_propose.jl",
+   "git_blob": "bdb5f8ab778948e713b5b9fc0b785c43f1f10c3b"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m2_structure.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m2_structure.jl",
+   "git_blob": "410e6db3634c88cb709bb66f85f40eb1515fd8cc"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m3_covariates.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m3_covariates.jl",
+   "git_blob": "eb74e51d25d915c905b76baec2e5ab68ac1bb3a4"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m4_iiv_iov.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m4_iiv_iov.jl",
+   "git_blob": "4ca4e8789c53376f46c013cd65e0e940f6ee6303"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m5_residual.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m5_residual.jl",
+   "git_blob": "4c01f078d3979873e2add01ad92aed24169d6eec"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m6_cov_shapes.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m6_cov_shapes.jl",
+   "git_blob": "6a3095bff13691564afa5ee0a8b8bf5a41b412b6"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m7_reloop.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m7_reloop.jl",
+   "git_blob": "0f712736143ef06950ee8ee4052e5e1f69cb1742"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m8_flux.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m8_flux.jl",
+   "git_blob": "ffb41f2fcadf187940aa817f4af37280b9f03a7b"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m9_verify.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m9_verify.jl",
+   "git_blob": "3779cdee4a4c6523f16411745e69885a0512b058"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/state/model_state.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/state/model_state.jl",
+   "git_blob": "d52a18bd41395b64dd4fd820fd7b98ebaa00ea85"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/voie_administration.jl",
+   "tag_path": "pillars/pillar_B_appjp/julia/src/voie_administration.jl",
+   "git_blob": "db6a7bb60463c8993b61f4d2d56b723503d83b31"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/structural_discovery/scripts/add_loglinear_profile_features_v078.py",
+   "tag_path": "pillars/pillar_B_appjp/structural_discovery/scripts/add_loglinear_profile_features_v078.py",
+   "git_blob": "0e5a482d257061a643964fa1de00b3abffbca7ea"
+  }
+ ],
+ "clinical_use": false,
+ "research_poc_only": true,
+ "modification": "COMMENTS ONLY. Four comment passages (seven lines) that named individual patients of real (private) datasets, with their doses or attributes, were rewritten without the individual details. No code line changed (every changed line is a '#' comment). All other files are byte-identical to the tag.",
+ "comment_redactions": [
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/base_utils.jl",
+   "tag_blob": "bc41d9b0a39d3b7af4a643000bcee8bbd2d1d00d",
+   "goodam_blob": "ed8a7aa315005b70d0eca47146aeaf6ce709b474"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/engine/adapter.jl",
+   "tag_blob": "a8aff661d86b615b19c6469eee388c87c0ce0527",
+   "goodam_blob": "9f0d88d59953c0187c838105d5911af250e46285"
+  },
+  {
+   "path": "pillars/pillar_B_appjp/julia/src/stages/m0_base.jl",
+   "tag_blob": "b26e25d03de0383659fef7d1cebf1c40bd4aedeb",
+   "goodam_blob": "482e7d47ef6324a769fabb2bdda18d1a5355b518"
+  }
+ ]
+}

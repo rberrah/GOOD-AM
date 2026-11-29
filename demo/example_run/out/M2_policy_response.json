@@ -1,0 +1,51 @@
+{
+  "status": "ok",
+  "classes": [
+    "1cmt_oral_Ffix",
+    "2cmt_oral_Ffix",
+    "1cmt_fo_mm_Ffix",
+    "2cmt_fo_mm_Ffix",
+    "1cmt_lag_Ffix",
+    "2cmt_lag_Ffix",
+    "1cmt_lag_mm_Ffix",
+    "2cmt_lag_mm_Ffix",
+    "1cmt_transit_Ffix",
+    "2cmt_transit_Ffix",
+    "1cmt_transit_mm_Ffix",
+    "2cmt_transit_mm_Ffix",
+    "1cmt_zero_Ffix",
+    "2cmt_zero_Ffix",
+    "1cmt_zero_mm_Ffix",
+    "2cmt_zero_mm_Ffix"
+  ],
+  "rows": [
+    {
+      "candidate": "1cmt_transit_Ffix",
+      "argmax": "2cmt_fo_mm_Ffix",
+      "proba": {
+        "1cmt_oral_Ffix": 0.009211932308971882,
+        "2cmt_oral_Ffix": 0.1446428745985031,
+        "1cmt_fo_mm_Ffix": 0.06865464895963669,
+        "2cmt_fo_mm_Ffix": 0.22529204189777374,
+        "1cmt_lag_Ffix": 0.014478985220193863,
+        "2cmt_lag_Ffix": 0.013441823422908783,
+        "1cmt_lag_mm_Ffix": 0.04819449782371521,
+        "2cmt_lag_mm_Ffix": 0.10772225260734558,
+        "1cmt_transit_Ffix": 0.06583816558122635,
+        "2cmt_transit_Ffix": 0.022848395630717278,
+        "1cmt_transit_mm_Ffix": 0.11877332627773285,
+        "2cmt_transit_mm_Ffix": 0.06403956562280655,
+        "1cmt_zero_Ffix": 0.009455131366848946,
+        "2cmt_zero_Ffix": 0.018888650462031364,
+        "1cmt_zero_mm_Ffix": 0.031182201579213142,
+        "2cmt_zero_mm_Ffix": 0.03733547031879425
+      }
+    }
+  ],
+  "model_path": "<GOODAM>/engine/artifacts/pillar_b_adjudicator/repair_policy_v8.joblib",
+  "model_sha256": "01600e2be5c74812f389270b1eec8e1e186b2fd14d5887bfda16f75bb17e7421",
+  "temperature": 1.4676253713775866,
+  "n_features": 625,
+  "model_version": "repair_policy_v8",
+  "n_onehot_rebuilt": 41
+}

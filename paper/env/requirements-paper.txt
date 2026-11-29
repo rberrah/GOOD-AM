@@ -1,0 +1,4 @@
+# Extra Python packages of the reproduction package, on top of the GOOD AM requirements.txt.
+# Versions are those of the thesis .venv used by the article's launchers (PY_MAIN).
+matplotlib==3.10.9
+pyyaml==6.0.3

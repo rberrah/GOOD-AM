@@ -1,0 +1,174 @@
+{
+    "M_FINAL_effects": [
+    ],
+    "structural_candidates_not_evaluated_within_budget": [
+        {
+            "secondes": 591.3,
+            "model": "2cmt_transit_mm_Ffix",
+            "a_rendu_un_ajustement": true
+        },
+        {
+            "secondes": 301.5,
+            "model": "1cmt_transit_mm_Ffix",
+            "a_rendu_un_ajustement": false
+        }
+    ],
+    "bic_interpretable": true,
+    "param_estimability_by_parameter": {
+        "KA": "identified",
+        "V": "identified",
+        "CL": "identified"
+    },
+    "covariate_selection": {
+        "dbic_out": 1,
+        "rse_beta_max_pct": 50,
+        "max_select": 6,
+        "method": "proposition",
+        "rse_parametre_signal_pct": 30,
+        "critere_ligne9c": "un effet est retenu si ΔBIC > δ_in contre la MÊME base, si la RSE de son β est ≤ 50.0 %, et s'il ne fait passer AUCUN paramètre structurel au-dessus de 50.0 % ; au-dessus de 30.0 % le modèle est signalé, et un modèle non signalé de −2LL similaire lui est préféré",
+        "motif_arret": "stable",
+        "colonne_patient": "",
+        "selection": "proposition",
+        "dbic_in": 2,
+        "tolerance_m2ll_similaire": 3.84,
+        "rse_parametre_max_pct": 50,
+        "max_candidates": 12,
+        "n_ajustements": 0,
+        "n_iterations": 1,
+        "corr_threshold": 0.15,
+        "journal": [
+            {
+                "agregation": "aucune : un sujet par patient",
+                "iteration": 1,
+                "paires": [
+                ],
+                "sens": "proposition",
+                "n_patients": 40
+            }
+        ],
+        "effets_repris_au_depart": [
+        ],
+        "approximation": "retrait arrière : seul le terme le plus faible au Wald est testé par tour ; un terme sans erreur-type finie est testé en premier, et entre plusieurs tels termes l'ordre est celui du modèle",
+        "effets_perdus_au_depart": {
+        }
+    },
+    "covariate_prior_source": {
+        "dictionary_origin": "absent",
+        "per_column": {
+            "CYP": "dictionnaire_absent",
+            "WT": "dictionnaire_absent",
+            "HT": "dictionnaire_absent",
+            "AGE": "dictionnaire_absent",
+            "SEX": "dictionnaire_absent"
+        },
+        "prior_origin": "aveugle",
+        "n_supported_pairs": 0,
+        "dictionary_path": "",
+        "pairing_key": "pillar_a_covariate",
+        "n_domains": 0,
+        "n_explicit_pairs": 0,
+        "n_added_by_prior": 0,
+        "prior_path": ""
+    },
+    "source_dataset": "<GOODAM>/runs/20261128-104832_smoke_quick/data.csv",
+    "M_FINAL_betas": {
+    },
+    "M_FINAL_sigma": {
+        "residual_error": "proportional",
+        "sigma_prop": 0.09278384324177251,
+        "sigma_add": 0
+    },
+    "stopped_by_rule": false,
+    "parallel_structural_model": null,
+    "marginal_truncated": false,
+    "completed_budget": false,
+    "bic": -3099.483113463571,
+    "mm_not_identified": false,
+    "dataset_id": "data",
+    "structural_candidate_time_budget_s": 300,
+    "cohort_definition": null,
+    "structural_basis": "adjudicator_agrees_bic",
+    "param_estimability": "identified",
+    "covariate_imputations": {
+        "seuil_part_imputee": 0.05,
+        "n_colonnes_retenues": 5,
+        "n_colonnes_avec_imputation": 0,
+        "regles": {
+            "aucune_donnee": "ecartee, aucune imputation",
+            "zscore": "mediane",
+            "log_ratio": "mediane",
+            "binary": "mode"
+        },
+        "n_colonnes_candidates": 5,
+        "par_colonne": {
+            "CYP": {
+                "retenue": true,
+                "motif": "",
+                "n_sujets": 40,
+                "forme": "binary",
+                "part_imputee": 0,
+                "regle_imputation": "mode",
+                "valeur_imputee": 1,
+                "n_imputes": 0
+            },
+            "WT": {
+                "retenue": true,
+                "motif": "",
+                "n_sujets": 40,
+                "forme": "log_ratio",
+                "part_imputee": 0,
+                "regle_imputation": "mediane",
+                "valeur_imputee": 69.94660966168637,
+                "n_imputes": 0
+            },
+            "HT": {
+                "retenue": true,
+                "motif": "",
+                "n_sujets": 40,
+                "forme": "log_ratio",
+                "part_imputee": 0,
+                "regle_imputation": "mediane",
+                "valeur_imputee": 42.215744242424016,
+                "n_imputes": 0
+            },
+            "AGE": {
+                "retenue": true,
+                "motif": "",
+                "n_sujets": 40,
+                "forme": "log_ratio",
+                "part_imputee": 0,
+                "regle_imputation": "mediane",
+                "valeur_imputee": 48.06044742697526,
+                "n_imputes": 0
+            },
+            "SEX": {
+                "retenue": true,
+                "motif": "",
+                "n_sujets": 40,
+                "forme": "binary",
+                "part_imputee": 0,
+                "regle_imputation": "mode",
+                "valeur_imputee": 0,
+                "n_imputes": 0
+            }
+        }
+    },
+    "ofv": -3140.685841683722,
+    "converged": true,
+    "at_bound": false,
+    "compound_source": "dataset_stem_heuristic",
+    "engine": "saemude",
+    "structural_model": "1cmt_oral_Ffix",
+    "verification_status": "pass",
+    "schema_version": "pillar_b_staged_summary_v0.1",
+    "compound": "data",
+    "covariate_delta_bic_reference": {
+        "regle": "L32 (O, 2026-10-31) : au-delà du seuil de divergence, la référence est la MEILLEURE des deux, c'est-à-dire le BIC le plus BAS — donc le ΔBIC est resserré quel que soit le signe de l'écart. Générique, pas « si MM ».",
+        "origine": "point_fixe_eta_map",
+        "seuil_de_divergence": 0.001,
+        "ecart": -4.092726157978177e-12,
+        "bic_retenu": -3094.683454705621,
+        "bic_point_fixe": -3094.683454705621,
+        "bic_optimisation_separee": -3094.683454705617
+    }
+}

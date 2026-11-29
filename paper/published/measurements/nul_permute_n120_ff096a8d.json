@@ -1,0 +1,76 @@
+{
+ "clinical_use": false,
+ "research_poc_only": true,
+ "titre": "Nul sous covariables permutées à 120 sujets",
+ "date": "2026-11-07",
+ "commit": "ff096a8d1ecd9f38e7e644c648f0db22f5bfb5b7",
+ "jobs": {
+  "decouverte": 1741052,
+  "porte_levee": 1741053,
+  "reinsertion": [
+   1741054,
+   1741055
+  ]
+ },
+ "critere": "meilleure candidate sous −6 contre le modèle sans forme, log(sujets) facturé, dans ≤ 1/20 par scénario (écrit avant le nul)",
+ "bras_i": {
+  "F1a": {
+   "passent_la_porte": "0/20",
+   "decouvertes": "0/20"
+  },
+  "F1b": {
+   "passent_la_porte": "0/20",
+   "decouvertes": "0/20"
+  },
+  "verdict": "TENU"
+ },
+ "bras_ii_porte_levee": {
+  "F1a": {
+   "repliques_avec_reinsertion": 19,
+   "sous_moins_6": 0,
+   "sous_moins_10": 0,
+   "median": 10.21,
+   "minimum": -0.05,
+   "pires": [
+    {
+     "replique": "F1a_r10",
+     "delta_bic": -0.05,
+     "k_constants": 2,
+     "beta_rse_pct": 32.5,
+     "expression": "-(-1)*0.4792988/HT_M - 9.140252/ALB"
+    },
+    {
+     "replique": "F1a_r14",
+     "delta_bic": 0.69,
+     "k_constants": 2,
+     "beta_rse_pct": 29.1,
+     "expression": "0.01015683*ALB + 0.01015683*sqrt(CRCL) - 0.4699501"
+    }
+   ]
+  },
+  "F1b": {
+   "repliques_avec_reinsertion": 19,
+   "sous_moins_6": 0,
+   "sous_moins_10": 0,
+   "median": 6.77,
+   "minimum": -2.71,
+   "pires": [
+    {
+     "replique": "F1b_r03",
+     "delta_bic": -2.71,
+     "k_constants": 1,
+     "beta_rse_pct": 30.7,
+     "expression": "-0.0796763 + (-GENO - SEX + log(WT))/ALB"
+    },
+    {
+     "replique": "F1b_r17",
+     "delta_bic": -0.78,
+     "k_constants": 1,
+     "beta_rse_pct": 28.2,
+     "expression": "0.008975562*AGE/(HT_M + SEX) - sqrt(log(CRCL)/CRCL)"
+    }
+   ]
+  }
+ },
+ "lecture": "Aucune réplique ne passe la porte, et porte levée aucune des 38 ne passe sous −6 (minimum −2,71). Avec 20 répliques, 0/20 laisse une borne haute exacte de 17 % par scénario : ce n'est pas un taux nul démontré."
+}

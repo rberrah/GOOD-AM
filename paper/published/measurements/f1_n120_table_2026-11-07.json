@@ -1,0 +1,246 @@
+{
+ "clinical_use": false,
+ "research_poc_only": true,
+ "titre": "F1 à 120 sujets et à la variabilité voulue",
+ "date": "2026-11-07",
+ "commit": "ff096a8d1ecd9f38e7e644c648f0db22f5bfb5b7",
+ "jobs": [
+  1740803,
+  1740804
+ ],
+ "racine": "artifacts/pillar_b_f1_n120_ff096a8d",
+ "environnement": "PySR 1.5.10 (.venv_pysr)",
+ "preenregistrement": "docs/pillar_b_measurements/PREENREGISTREMENT_f1_n120_et_penalite_2026-11-07.json",
+ "definitions": {
+  "critere_amende": "ΔBIC < −6, log(sujets) facturé",
+  "critere_origine": "ΔBIC < −10, relu à log(observations) (score_f1 --d-penalite −log 8)"
+ },
+ "verite": {
+  "theta": {
+   "KA": 1.1,
+   "CL": 4.0,
+   "V": 50.0
+  },
+  "omega2": {
+   "KA": 0.16,
+   "CL": 0.09,
+   "V": 0.04
+  },
+  "lecture": "F1c, seul scénario sans effet : ω² estimés 0,166 / 0,096 / 0,039. Ailleurs, l'ω² du paramètre cible porte aussi l'effet de covariable, puisque la phase A n'en ajuste aucune."
+ },
+ "scenarios": {
+  "F1a": {
+   "critere_amende": "20/20",
+   "transfert_amende": null,
+   "verdict_amende": "PASS",
+   "critere_origine": "20/20",
+   "transfert_origine": null,
+   "verdict_origine": "PASS",
+   "delta_bic_median": 3.3,
+   "ic95_median": [
+    2.2,
+    5.8
+   ],
+   "etendue": [
+    -5.7,
+    8.3
+   ],
+   "r_median": 0.974,
+   "r_min": 0.923,
+   "r2_reseau_median": 0.3,
+   "arrets_porte_reseau": 0,
+   "oracle_median": null,
+   "oracle_ic95": null,
+   "transfert_median": null,
+   "omega2_estime_median": {
+    "KA": 0.174,
+    "CL": 0.165,
+    "V": 0.039
+   },
+   "theta_estime_median": {
+    "KA": 1.092,
+    "CL": 4.022,
+    "V": 49.5
+   }
+  },
+  "F1b": {
+   "critere_amende": "20/20",
+   "transfert_amende": "19/20",
+   "verdict_amende": "PASS (réinsertion 20/20, transfert 19/20)",
+   "critere_origine": "20/20",
+   "transfert_origine": "19/20",
+   "verdict_origine": "PASS (réinsertion 20/20, transfert 19/20)",
+   "delta_bic_median": -48.7,
+   "ic95_median": [
+    -55.7,
+    -38.3
+   ],
+   "etendue": [
+    -75.3,
+    -16.4
+   ],
+   "r_median": 0.989,
+   "r_min": 0.959,
+   "r2_reseau_median": 0.544,
+   "arrets_porte_reseau": 0,
+   "oracle_median": -63.7,
+   "oracle_ic95": [
+    -69.4,
+    -48.6
+   ],
+   "transfert_median": -42.5,
+   "omega2_estime_median": {
+    "KA": 0.155,
+    "CL": 0.087,
+    "V": 0.134
+   },
+   "theta_estime_median": {
+    "KA": 1.09,
+    "CL": 4.002,
+    "V": 49.997
+   }
+  },
+  "F1bp": {
+   "critere_amende": "20/20",
+   "transfert_amende": "17/20",
+   "verdict_amende": "PASS (réinsertion 20/20, transfert 17/20)",
+   "critere_origine": "19/20",
+   "transfert_origine": "16/20",
+   "verdict_origine": "PASS (réinsertion 19/20, transfert 16/20)",
+   "delta_bic_median": -32.1,
+   "ic95_median": [
+    -35.1,
+    -28.1
+   ],
+   "etendue": [
+    -54.0,
+    -9.8
+   ],
+   "r_median": 0.972,
+   "r_min": 0.901,
+   "r2_reseau_median": 0.35,
+   "arrets_porte_reseau": 0,
+   "oracle_median": -38.8,
+   "oracle_ic95": [
+    -42.9,
+    -34.2
+   ],
+   "transfert_median": -20.6,
+   "omega2_estime_median": {
+    "KA": 0.171,
+    "CL": 0.205,
+    "V": 0.042
+   },
+   "theta_estime_median": {
+    "KA": 1.11,
+    "CL": 3.923,
+    "V": 49.733
+   }
+  },
+  "F1c": {
+   "critere_amende": "20/20",
+   "transfert_amende": null,
+   "verdict_amende": "PASS",
+   "critere_origine": "20/20",
+   "transfert_origine": null,
+   "verdict_origine": "PASS",
+   "delta_bic_median": null,
+   "ic95_median": null,
+   "etendue": null,
+   "r_median": null,
+   "r_min": null,
+   "r2_reseau_median": -0.03,
+   "arrets_porte_reseau": 20,
+   "oracle_median": null,
+   "oracle_ic95": null,
+   "transfert_median": null,
+   "omega2_estime_median": {
+    "KA": 0.166,
+    "CL": 0.096,
+    "V": 0.039
+   },
+   "theta_estime_median": {
+    "KA": 1.128,
+    "CL": 3.988,
+    "V": 50.168
+   }
+  },
+  "F1d": {
+   "critere_amende": "19/20",
+   "transfert_amende": "14/20",
+   "verdict_amende": "PASS (réinsertion 19/20, transfert 14/20)",
+   "critere_origine": "18/20",
+   "transfert_origine": "14/20",
+   "verdict_origine": "PASS (réinsertion 18/20, transfert 14/20)",
+   "delta_bic_median": -17.6,
+   "ic95_median": [
+    -24.1,
+    -15.2
+   ],
+   "etendue": [
+    -34.4,
+    -2.5
+   ],
+   "r_median": 0.988,
+   "r_min": 0.943,
+   "r2_reseau_median": 0.382,
+   "arrets_porte_reseau": 0,
+   "oracle_median": -20.0,
+   "oracle_ic95": [
+    -30.0,
+    -17.1
+   ],
+   "transfert_median": -12.9,
+   "omega2_estime_median": {
+    "KA": 0.153,
+    "CL": 0.173,
+    "V": 0.04
+   },
+   "theta_estime_median": {
+    "KA": 1.098,
+    "CL": 4.034,
+    "V": 49.752
+   }
+  },
+  "F1e": {
+   "critere_amende": "20/20",
+   "transfert_amende": "17/20",
+   "verdict_amende": "PASS (réinsertion 20/20, transfert 17/20)",
+   "critere_origine": "20/20",
+   "transfert_origine": "15/20",
+   "verdict_origine": "PASS (réinsertion 20/20, transfert 15/20)",
+   "delta_bic_median": -24.5,
+   "ic95_median": [
+    -30.4,
+    -22.4
+   ],
+   "etendue": [
+    -44.8,
+    -14.3
+   ],
+   "r_median": 0.975,
+   "r_min": 0.941,
+   "r2_reseau_median": 0.389,
+   "arrets_porte_reseau": 0,
+   "oracle_median": -32.3,
+   "oracle_ic95": [
+    -34.6,
+    -26.0
+   ],
+   "transfert_median": -15.4,
+   "omega2_estime_median": {
+    "KA": 0.162,
+    "CL": 0.186,
+    "V": 0.038
+   },
+   "theta_estime_median": {
+    "KA": 1.089,
+    "CL": 4.029,
+    "V": 49.578
+   }
+  }
+ },
+ "lecture": "Les six scénarios passent aux deux critères. Le plafond double à peu près depuis 60 sujets, comme prédit.",
+ "limite_de_plan": "120 sujets a été décidé APRÈS l'échec à 60 sujets : l'échec à 60 reste publié, et le plan à 120 n'est pas celui du pré-enregistrement d'origine. r ≥ 0,9 mesure la proximité avec la vraie fonction, pas l'identité symbolique.",
+ "champ_descriptif_a_ne_pas_citer": "`delta_bic_si_constantes_non_facturees` de reinsert_discovered.jl retire encore k·log(observations) alors que la facturation est à log(sujets) (k=3 : 20,60 contre 14,36). `charge_constants` en hérite. Sans effet sur un verdict ; à corriger en v1.7."
+}

@@ -1,0 +1,40 @@
+{
+  "comment": "Model files the GOOD AM engine loads. They are NOT stored in git. Place each file at engine/<path> (scripts/install_models.sh does it and checks the SHA-256). Hashes are those published for the frozen article campaign (pillar-b-paper-v1.6.8). clinical_use=false.",
+  "required": [
+    {
+      "name": "structure proposer",
+      "stage": "M1",
+      "path": "artifacts/pillar_b_structural_xgb/corpus_v1/proposeur_v1_9543f2fa.joblib",
+      "loaded_by": "pillars/pillar_B_appjp/bridges/xgb_profile_structure_bridge.py",
+      "size_bytes": 3042528,
+      "sha256": "a2d3b97c109b79a71eab01b0db0e7f18e61368f53446413c6efe94b4eaf5b639",
+      "training_data": "simulated datasets only (corpus v1: 1008 training / 336 validation / 336 held-out simulated designs with known generating structure)"
+    },
+    {
+      "name": "structural repair policy",
+      "stage": "M2",
+      "path": "artifacts/pillar_b_adjudicator/repair_policy_v8.joblib",
+      "loaded_by": "pillars/pillar_B_appjp/bridges/xgb_repair_policy_bridge.py",
+      "size_bytes": 11572598,
+      "sha256": "01600e2be5c74812f389270b1eec8e1e186b2fd14d5887bfda16f75bb17e7421",
+      "training_data": "simulated datasets only (knowledge base KB v8: 7678 fitted rows, every row carries its simulated truth_structure)"
+    },
+    {
+      "name": "fitted-candidate adjudicator",
+      "stage": "M2",
+      "path": "artifacts/pillar_b_adjudicator/adjudicator_julia_kb.joblib",
+      "loaded_by": "pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py",
+      "size_bytes": 2049668,
+      "sha256": "e19d075448f2d3ecabb598974aa08985650f19c1a62e0f00305c9724fa9af62b",
+      "training_data": "simulated datasets only (knowledge base KB v2, kb_julia_mrgsolve.csv: 2775 fitted rows with simulated truth_structure)"
+    }
+  ],
+  "deliberately_absent": [
+    {
+      "name": "elimination classifier",
+      "stage": "M2",
+      "path": "artifacts/pillar_b_adjudicator/classeur_elim/classeur_elim_g2026.joblib",
+      "why": "The frozen article runs never loaded it (the file was absent; each sequential arm logs 'classeur absent'). Without it M2 uses the repair policy alone, which is the article's behaviour. Shipping it would change M2."
+    }
+  ]
+}

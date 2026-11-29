@@ -1,0 +1,132 @@
+{
+ "clinical_use": false,
+ "research_poc_only": true,
+ "titre": "F1 à la variabilité voulue : le résultat, contre les critères écrits avant",
+ "date": "2026-11-07",
+ "commit": "ae5919241b7589a966d388e857d0d4ff23bcc07e",
+ "jeux": "data/sim_f1_iiv (CV 30, 20, 40 %)",
+ "racine": "artifacts/pillar_b_f1_iiv_ae591924",
+ "notation": "f1_notation_iiv_corrigee_ae591924.json",
+ "jobs": "1737052 puis 1737053",
+ "controle_du_simulateur": "F1c, médianes sur 20 : θ 3,98 / 50,2 / 1,16 pour 4 / 50 / 1,1 ; ω² 0,089 / 0,043 / 0,162 pour 0,09 / 0,04 / 0,16 ; rétrécissement 11,4 %",
+ "table": {
+  "F1a": {
+   "forme": "Emax de CRCL, dans la bibliothèque",
+   "succes": "18/20",
+   "seuil": 18,
+   "dbic_median": 5.4,
+   "etendue": [
+    -0.9,
+    11.7
+   ],
+   "r_median": 0.974,
+   "r2_reseau": 0.294,
+   "verdict": "PASS"
+  },
+  "F1b": {
+   "forme": "masse grasse",
+   "succes": "13/20",
+   "seuil": 14,
+   "dbic_median": -15.9,
+   "etendue": [
+    -39.2,
+    -4.3
+   ],
+   "r_median": 0.977,
+   "r2_reseau": 0.503,
+   "transfert": "8/20",
+   "seuil_transfert": 12,
+   "dbic_transfert_median": -8.5,
+   "verdict": "FAIL"
+  },
+  "F1bp": {
+   "forme": "seuil d'âge",
+   "succes": "2/20",
+   "seuil": 14,
+   "dbic_median": -4.8,
+   "etendue": [
+    -18.5,
+    3.4
+   ],
+   "n_avec_candidates": 10,
+   "r_median": 0.896,
+   "r2_reseau": 0.01,
+   "transfert": "0/10",
+   "dbic_transfert_median": 5.2,
+   "verdict": "FAIL"
+  },
+  "F1c": {
+   "forme": "aucun effet",
+   "succes": "20/20",
+   "seuil": 18,
+   "arret_porte_reseau": 19,
+   "r2_reseau": -0.045,
+   "verdict": "PASS"
+  },
+  "F1d": {
+   "forme": "IMC",
+   "succes": "6/20",
+   "seuil": 14,
+   "dbic_median": -6.4,
+   "etendue": [
+    -23.0,
+    8.6
+   ],
+   "r_median": 0.944,
+   "r2_reseau": 0.244,
+   "transfert": "2/18",
+   "dbic_transfert_median": 2.5,
+   "verdict": "FAIL"
+  },
+  "F1e": {
+   "forme": "masse maigre",
+   "succes": "4/20",
+   "seuil": 14,
+   "dbic_median": -5.4,
+   "etendue": [
+    -24.5,
+    6.0
+   ],
+   "r_median": 0.931,
+   "r2_reseau": 0.303,
+   "transfert": "2/19",
+   "dbic_transfert_median": 4.7,
+   "verdict": "FAIL"
+  }
+ },
+ "lecture": "La forme est retrouvée (r médian 0,93 à 0,98 hors seuil d'âge), mais elle ne bat pas la meilleure forme fixe de 10 points une fois ses constantes facturées, et elle ne se transfère pas. Le sens et l'ampleur sont ceux prédits ; l'échec du transfert ne l'était pas à ce point. Aucun seuil ne bouge.",
+ "sensibilite": "La F1 du tag v1.6.3 (CV 9, 4, 16 %) passe les six scénarios : la covariable y porte 92 à 98 % de la variance de l'η cible, au lieu de 50 à 69 % ici.",
+ "oracle_contre_forme_fixe_sans_constante_facturee": {
+  "F1a": {
+   "n": 20,
+   "mediane": 0.7,
+   "min": -2.6,
+   "max": 3.0
+  },
+  "F1b": {
+   "n": 20,
+   "mediane": -29.7,
+   "min": -53.6,
+   "max": -12.7
+  },
+  "F1bp": {
+   "n": 20,
+   "mediane": -18.6,
+   "min": -29.1,
+   "max": -2.0
+  },
+  "F1d": {
+   "n": 20,
+   "mediane": -11.9,
+   "min": -29.0,
+   "max": 4.6
+  },
+  "F1e": {
+   "n": 20,
+   "mediane": -11.8,
+   "min": -34.2,
+   "max": -2.3
+  }
+ },
+ "lecture_oracle": "À 60 sujets, la vraie fonction, sans constante facturée, ne dépasse la forme fixe que de ces points. Avec 2 constantes à log(observations) et le seuil d'origine, il faudrait 22,3 points."
+}

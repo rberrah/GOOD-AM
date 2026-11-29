@@ -1,0 +1,357 @@
+# GOOD AM
+
+**Guided Optimization, Open-source, Data-driven AutoModeler**: an automated population
+pharmacokinetic (popPK) model builder with a point-and-click interface.
+
+You give GOOD AM a NONMEM-style table of doses and measured concentrations. It then builds a
+nonlinear mixed-effects model in eleven traceable stages (M0 to M10). It proposes and fits
+candidate structural models, searches covariate effects, between-subject variability and the
+residual error model, re-checks its own earlier decisions, and exports the final model with its
+parameters, their precision and diagnostics. The estimation engine is a SAEM implementation
+written in Julia. Small pre-trained classifiers (XGBoost) choose the order in which candidate
+structures are tried. The choice between fitted candidates is still made on BIC.
+
+> **Research use only — `clinical_use=false`.** GOOD AM is a research prototype from a PhD
+> thesis. Its models have not been validated for patient care. Do not use them to choose a dose
+> or to make any clinical decision.
+
+---
+
+## Contents
+
+1. [Install (3 steps)](#install-3-steps)
+2. [Five-minute tutorial on the demo dataset](#five-minute-tutorial-on-the-demo-dataset)
+3. [How long a run takes](#how-long-a-run-takes)
+4. [Data format](#data-format)
+5. [What the stages do](#what-the-stages-do)
+6. [Model files](#model-files)
+7. [Known issues](#known-issues)
+8. [Where the engine comes from](#where-the-engine-comes-from)
+9. [Citation and license](#citation-and-license)
+
+---
+
+## Install (3 steps)
+
+You need Linux or macOS, Python 3.10 to 3.12, about 2 GB of disk space and an internet connection
+for the first install. Julia does not need to be installed already: the installer finds Julia 1.10
+if you have it, and downloads it otherwise.
+
+```bash
+# 1. Get the code
+git clone <repository URL> goodam && cd goodam
+
+# 2. Install everything (Python environment, Julia 1.10, engine packages). Point it at the
+#    folder where you saved the three model files (see "Model files" below).
+GOODAM_MODELS_DIR=/path/to/goodam-models ./install.sh
+
+# 3. Start the interface, then open http://localhost:8501 in your browser
+./run_ui.sh
+```
+
+The installer is safe to run again: it reuses what is already there. Useful options:
+
+| variable | use |
+|---|---|
+| `GOODAM_PYTHON_BIN=/usr/bin/python3.11` | your `python3` is older than 3.10 |
+| `GOODAM_JULIA=/path/to/julia` | use an existing Julia 1.10 |
+| `GOODAM_INSTALL_PREFIX="srun -p cpu -c 4 --mem=8G -t 0:30:00"` | on a SLURM cluster: compile the Julia packages on a compute node, not on the login node |
+| `GOODAM_LAUNCH_PREFIX="srun -p cpu -c 4 --mem=8G -t 12:00:00"` | on a SLURM cluster: every model run is started on a compute node |
+| `./install.sh --selftest` | also run the SAEM kernel's own test suite (about 3 minutes) |
+
+A `Dockerfile` is provided, with a GitHub Actions workflow (`.github/workflows/docker-selftest.yml`)
+that builds the image and runs `./install.sh --selftest` inside it. **Neither has been run.** They
+were written on a cluster without Docker, and the workflow has never been triggered.
+
+To check the interface by hand, follow `docs/BROWSER_TEST_CHECKLIST.md` (about 10 minutes).
+
+## Five-minute tutorial on the demo dataset
+
+The demo dataset is **simulated** (see `demo/README.md`). It has 40 subjects on 5 mg every 12 h
+at steady state and a one-compartment model with first-order absorption. One covariate has a real
+effect: carriers of `CYP = 1` have a 1.5-fold higher clearance. Weight, hematocrit, age, sex and
+another binary trait have no effect. So you know what the right answer is.
+
+**The fastest way in.** Page 1 has two buttons:
+
+- **See an example result** opens the Results page of a finished demo run that ships with GOOD AM
+  (`demo/example_run/`). It needs no computation.
+- **Try the demo** loads, describes and checks the demo dataset in one click. It then takes you to
+  the run options, with *Quick* selected.
+
+The screens below are the same steps done by hand.
+
+**Screen 1 · Data.** Choose *Demo dataset*. The table preview shows the first rows. Under *Which
+column is which?* GOOD AM has guessed the role of each column (`ID`, `TIME`, `DV`, `AMT`, …).
+Check them. Under *Covariates*, five demo columns are already ticked (WT, CYP, HT, AGE, SEX),
+each with a type, a unit and a meaning. These are the five the measured runs used. You can add
+`ST`, or `NOISE`, a pure-noise column kept as a negative control. Note that `HT` is described as *hematocrit (not height)*. The engine does not know what a
+column means, so this is where you say it. Click **Check the data**. Errors are shown in red and
+block the run (for example, a subject with concentrations but no dose). Warnings are shown in
+yellow and do not block it (for example, zero concentrations that will be dropped). The
+*exact table the engine will read* shows what GOOD AM writes for the engine: standard column
+names, categorical covariates coded 0/1, and one value per subject.
+
+**Screen 2 · Run options.** Two choices, with the durations that were measured:
+**Quick** (the default; about 1.5 h on this demo, and it may exclude saturable or transit
+structures) or **Article settings** (hours; it did not finish within 2 h on this demo). The
+screen lists what Quick gives up. Keep **Quick**. Set the concentration unit (`mg/L` for
+the demo), the dose unit (`mg`) and the route (`oral`). Each option has a one-line explanation
+when you hover over it. *What will be run* shows the exact command. Click **Start the run**.
+
+**Screen 3 · Progress.** The table lists the eleven stages and marks each one *done* as soon as
+the engine writes its checkpoint. *Stage reports* shows the engine's one-line summaries, translated
+into English. A toggle shows the French originals. A message that the translation table does not
+know is shown as it is, marked `[untranslated]`. You can close the browser: the run keeps going, and this
+page finds it again. If a run is interrupted, **Resume** restarts from the last completed stage.
+
+**Screen 4 · Results.** For the final model, this screen shows:
+
+- the structural model (for example `1cmt_oral_Ffix` = one compartment, first-order oral
+  absorption, bioavailability fixed);
+- each parameter with its typical value, its precision (RSE %) and its between-subject
+  variability;
+- the retained covariate effects, with their size (β), precision and BIC gain;
+- the residual error model and the BIC.
+
+Compare them with the true values in `demo/PROVENANCE.json`. What the measured smoke run (Quick
+settings) found: the right structure (`1cmt_oral_Ffix`), the right residual error (proportional,
+9.3 % against 10 % simulated), KA 1.44 (1.5 simulated) and V 101 L (100 L simulated), with RSE
+below 5 %. **It did not retain the true CYP effect on clearance**, although the effect is large in
+the data. Clearance differs about 1.7-fold between CYP groups by a simple non-compartmental check,
+and the model's own individual random effects on CL differ by 0.54 between the groups. The missed
+effect shows up as an inflated between-subject variability on CL (CV about 32 % against 20 %
+simulated). This is a property of the frozen engine's covariate step on this dataset, reported to
+the authors. It is not explained yet, and it is a good reminder to always look at the covariate
+diagnostics yourself. The buttons at the bottom download a
+summary (Markdown or HTML) and the model manifest (`PIPE_V2_B_MODEL_MANIFEST.json`), the
+machine-readable description of the final model.
+
+If a red box says that *a model bridge did not answer ok*, the run fell back to a weaker search
+and its result is not that of the full method. See [Model files](#model-files).
+
+## How long a run takes
+
+Be prepared for **hours**, not minutes, on real data. Every figure below was measured. None of
+them is a guarantee for your data or your computer.
+
+| what | measured | where it comes from |
+|---|---|---|
+| Demo dataset, **Quick** settings (this interface, 4 threads) | **1 h 26 min**: M0+M1 4 min, M2 35 min, M3 to M6 1 min, M7 46 min, M8 to M10 4 s | GOOD AM smoke test, 28/11/2026, one cluster node (Intel, 4 CPUs). Most of the time went into 4 saturable/transit candidates that each ran 300 to 590 s and were then reported as not evaluated |
+| Demo dataset, **article** time budgets (900 s per candidate, 4-hour retry) | stopped at its 2-hour limit while stage M2 was still retrying one candidate | GOOD AM exploratory run (24/11/2026): the third candidate, a transit model with saturable elimination at steady state, was cut after 911 s and retried with a 14,400 s budget |
+| Article campaign, 16 discovery datasets (article settings) | median **3.0 h**, range **6 min to 10.7 h** | thesis repository, `docs/paper_pillar_b/RESULTATS_v1.6.md`, section 000 |
+| One real tacrolimus dataset (186 profiles, article settings) | **10.7 h** | same file |
+| Tobramycin tutorial dataset (article settings) | **6.4 h** | same file |
+
+What makes a run slow:
+
+- **Saturable (Michaelis-Menten) or transit-absorption structures at steady state.** These are
+  solved numerically, and one candidate can use its whole time budget.
+- **Irregular dosing.** Many different dose times per subject cost more in every fit.
+- **The time budgets.** With the *article* settings, a candidate cut by the clock is retried once
+  with a fixed **4-hour** budget. The *Quick* preset gives each candidate at most 300 s and does
+  not retry it, and it caps stages M3 and M6 at 30 minutes each. The price is that a slow
+  candidate may be reported as *not evaluated*, so Quick can miss a structure that the article
+  settings would have found.
+
+On the exploratory run, about one CPU core was busy on average over two hours (4 were reserved).
+More threads do not make a run proportionally faster.
+
+## Data format
+
+GOOD AM reads one CSV file, comma- or semicolon-separated, with a header line. Each row is either
+a **dose** or a **concentration measurement**. The column names do not matter, because you map
+them on screen 1.
+
+| role | required | meaning |
+|---|---|---|
+| `ID` | yes | subject identifier (number or text) |
+| `TIME` | yes | time in **hours** since the subject's first record (not negative) |
+| `DV` | yes | measured concentration; leave empty or `.` on dose rows |
+| `AMT` | yes | dose in **mg** on dose rows, 0 or empty elsewhere |
+| `EVID` | no | 1 = dose, 0 = observation (derived from AMT if absent) |
+| `MDV` | no | 1 = no measurement on this row (derived from EVID if absent) |
+| `CMT` | no | compartment; doses go to 1 (the depot for oral data), observations are read on the candidate's central compartment |
+| `SS` | no | 1 = this dose is given at steady state (needs `II`) |
+| `II` | no | dosing interval in hours |
+| `RATE` | no | infusion rate (mg/h) for IV infusions |
+| `ADDL` | no | number of additional identical doses every `II` hours (GOOD AM writes them out as dose rows) |
+| covariates | no | any other column you tick: one value per subject (the first one is used) |
+
+Units: doses must be in **mg** and are combined with volumes in **L**. Concentrations can be in
+mg/L, µg/mL, ng/mL, µg/L, mg/dL, g/L, mg/mL, ng/L or pg/mL, and you declare which one. The engine
+converts them to mg/L. Molar units (nmol/L…) are refused, because converting them needs the molar
+mass.
+
+Covariates: say whether each one is *continuous* (weight, age, creatinine clearance…) or
+*categorical* (sex, genotype, formulation…). Categorical covariates are recoded for the engine: two
+levels become 0/1, with the reference level you choose as 0. More than two levels become one 0/1
+indicator column per non-reference level. A covariate missing for more than 5 % of subjects is
+refused by the engine. Below that, missing values are filled with the median or the most frequent
+value.
+
+Example (oral, steady state, two covariates):
+
+```csv
+ID,TIME,DV,AMT,EVID,MDV,SS,II,WT,SEX
+1,0,.,5,1,1,1,12,79.3,0
+1,0.5,0.034,0,0,0,0,0,79.3,0
+1,1,0.043,0,0,0,0,0,79.3,0
+2,0,.,5,1,1,1,12,64.1,1
+```
+
+**Not supported in this version** (the interface refuses or warns): concentrations below the limit
+of quantification (BLQ/censoring columns are ignored and `DV <= 0` rows are dropped),
+inter-occasion variability (IOV), time-varying covariates, model-estimated infusion rates
+(`RATE = -1/-2`), several measured analytes (`DVID`), and a mixture of routes in one dataset.
+
+## What the stages do
+
+| stage | name | in plain words |
+|---|---|---|
+| M0 | Base model | a simple one-compartment fit, to check the data and get starting values |
+| M1 | Propose structures | a classifier reads the shape of the curves and ranks the 16 oral (or 4 intravenous) candidate structures |
+| M2 | Choose the structure | fits up to 5 candidates in that order; a repair policy picks the next one, and BIC arbitrates between the fitted ones |
+| M3 | Covariates | stepwise forward/backward search of covariate effects |
+| M4 | Variability | which parameters keep a between-subject random effect |
+| M5 | Residual error | additive, proportional or combined |
+| M6 | Covariate shapes | other shapes (for example power) for retained covariates |
+| M7 | Re-check and loop | re-checks the structure with the final model; replays decisions that became outdated |
+| M8 | Residual diagnostic | looks for structure left in the residuals (diagnostic only) |
+| M9 | Verification | diagnostics, parameter uncertainty and a visual predictive check |
+| M10 | Export | writes the final model manifest |
+
+Every run folder (`runs/<date>_<name>/`) contains:
+
+- `data.csv`, the exact table given to the engine;
+- `column_mapping.json`, your column descriptions;
+- `run_config.json`, the command, the settings and the model-file hashes;
+- `run.log`, the full engine log;
+- `status.json`;
+- `out/`, everything the engine wrote, including `checkpoints/M*.json`, `model_state.json` and
+  `PIPE_V2_B_MODEL_MANIFEST.json`.
+
+## Model files
+
+Three small XGBoost models are part of the method. They are **not stored in git**, and are
+attached to the GitHub release [`models-v1.6.8`](https://github.com/rberrah/GOOD-AM/releases/tag/models-v1.6.8).
+`models/MODELS.json` lists them with their SHA-256 hashes, which are the hashes published for the
+article campaign. Download the three files into one directory, then run
+`scripts/install_models.sh <that directory>`: it refuses any file whose hash differs.
+
+| file | stage | trained on |
+|---|---|---|
+| `proposeur_v1_9543f2fa.joblib` (3.0 MB) | M1 proposer | simulated datasets only |
+| `repair_policy_v8.joblib` (11.6 MB) | M2 repair policy | simulated datasets only |
+| `adjudicator_julia_kb.joblib` (2.0 MB) | M2 adjudicator | simulated datasets only |
+
+`./install.sh` (with `GOODAM_MODELS_DIR`) or `scripts/install_models.sh <folder>` copies them into
+`engine/artifacts/…` and checks each hash. **The interface refuses to start a run if a file is
+missing or altered.** Without these files the engine does not stop. It silently falls back to
+trying the structures in a fixed order, which is a weaker method. On the thesis' simulated
+benchmark (KB v8, 480 datasets), the fixed order found the generating structure in 16 % of
+datasets, against 43 % for the full method (thesis `docs/ROADMAP_PILLAR_B.md`). After every run, GOOD AM
+also reads the status that each model bridge wrote, and flags any fallback in red on the Results
+screen.
+
+A fourth model that the engine knows about, the elimination classifier, is **deliberately not
+shipped**. The frozen article runs never loaded it, so without it GOOD AM behaves as the article
+did.
+
+The M1 proposer orders the candidates; it does not decide. On 336 held-out simulated datasets it
+ranked the true structure first in 24 % of cases and in its top three in 48 % (thesis
+`docs/pillar_b_measurements/proposeur_corpus_v1_tenus_2026-10-27.json`). Its classes are the 16
+oral structures only, so on intravenous data its ranking carries little information. The
+sequential fitting loop and BIC make up for that, at the cost of more fits.
+
+## Known issues
+
+These are known properties of the frozen engine (tag `pillar-b-paper-v1.6.8`). GOOD AM ships that
+engine with its code unchanged.
+
+1. **Silent truncation in the steady-state superposition.** For transit-absorption models and
+   two-compartment infusions at steady state, the kernel sums the contributions of past doses in
+   `_ss_superpose`. That sum stops at **2,000 terms**, with no warning. The cap is reached only
+   when the slowest elimination is very slow compared with the dosing interval
+   (λ_slow·τ ≲ 0.009, which means a terminal half-life above about 39 days at τ = 12 h, or
+   77 days at τ = 24 h). There, the predicted steady state is too low. There is also a
+   measure-zero edge case: when a transit rate equals a disposition rate constant to within
+   10⁻⁹ h⁻¹, the term silently becomes 0. In the thesis repository this was fixed later as
+   **"C1"**: an exact matrix steady state for transit models, plus a counter and a warning
+   whenever the cap is hit. That fix is **not** in this engine. Its measured effect on the
+   article's results is **null**. No dataset of the article campaign reached the cap: the worst
+   case needed 413 terms, and the final tacrolimus model at most 149. At the article's final
+   tacrolimus model, the objective function changes by 4.8 × 10⁻⁷ between the old and fixed
+   kernels. On the simulated benchmark used to train the repair policy, the policy's score is
+   unchanged under C1 at both a lower and an upper bound. Sources (thesis repository):
+   `docs/pillar_b_measurements/C0_B0_troncature_equilibre_mur_chaine_2026-11-20.md`,
+   `plafond_ss_article_resultats_2026-11-23.md`,
+   `saem_C1_protocole_b_resultats_2026-11-24.md` and `kb_v8_majorant_resultats_2026-11-24.md`.
+   If your drug has a very long half-life compared with its dosing interval, this engine is not
+   the right tool.
+2. **`ADDL` is ignored by one of the engine's two data readers.** The kernel's reader expands
+   ADDL. The pillar's reader (`_dosing_regime`) does not, and it summarises each subject's dosing
+   as a dose, an interval and a number of doses. To avoid this, GOOD AM writes ADDL doses out as
+   explicit dose rows before the run, and removes the column. The summary by the pillar's reader
+   remains, so changing dose amounts or irregular intervals within a subject are only partly
+   represented in some steps. The interface warns about them (thesis
+   `docs/pillar_b_measurements/DEFAUT_CHARGEUR_ADDL_2026-11-20.md`).
+3. **Long runs on saturable or transit structures at steady state.** The engine may warn
+   *"superposition d'équilibre NON CONVERGÉE … après 500 cycle(s)"*: the numerical steady state
+   did not converge for that candidate. Such candidates are also the ones most often cut by the
+   clock (see [How long a run takes](#how-long-a-run-takes)).
+4. **The engine writes its log and warnings in French.** The interface translates the messages it
+   shows (stage reports, warnings, model-bridge notes) with a fixed table of known message patterns
+   (`app/engine_messages.py`, checked by `tests/test_engine_messages.py`). Each translation follows
+   the engine's wording. Context that GOOD AM adds is labelled *GOOD AM note*. An unknown message
+   is shown unchanged and marked `[untranslated]`. The full log (`run.log`) stays in French.
+5. **Results depend on settings.** *Quick* and *article* settings can give different models on
+   the same data, if a candidate is cut by the clock under Quick. The settings are recorded in
+   every run folder and summary.
+6. **The covariate step can miss a real effect.** On the demo dataset, M3 (in its default
+   "proposition" mode, the article's) proposed no covariate. Yet `CYP` changes clearance about
+   1.7-fold, and the fitted individual random effects separate the two groups (see the tutorial
+   above). The cause is not established. Check the covariate result against your own diagnostics
+   before trusting a "no covariate" answer.
+7. **One engine warning quotes an outdated figure.** The M2 warning about the sequential loop says
+   that the proposer puts the truth in its top 3 in 36 % of cases. That figure belongs to an
+   earlier proposer. For the one shipped here, see [Model files](#model-files) (48 %).
+8. **Untested here:** the Docker image, the macOS Julia download path in `install.sh`, and
+   Windows (not supported).
+
+## Where the engine comes from
+
+`engine/` is an export of the Pillar B code from the thesis repository. It was taken from the
+frozen article tag **`pillar-b-paper-v1.6.8`** (commit `59bed89c`) with `git archive`. No line of
+code was changed. Four source **comments** that described individual patients of private datasets
+were rewritten without those details. `engine/ENGINE_SOURCE.json` lists every file with its git
+blob id, and the three redacted files with both blob ids. GOOD AM added two files there:
+`engine/pyproject.toml`, an empty root marker the model bridges need to find `engine/artifacts`,
+and `ENGINE_SOURCE.json` itself. The interface (`app/`) never imports the engine. It writes a run
+folder and starts `engine/pillars/pillar_B_appjp/julia/scripts/stages/run_all.jl` as a separate
+process.
+
+Not included: the symbolic-discovery layer (PySR/neural-network scripts used for some analyses in
+the thesis; `run_all.jl` does not call it) and the nlmixr2 reference engine (R). The
+literature-derived covariate priors of the thesis are not included either. Without them the
+covariate search is "blind", a mode the engine supports by design, and it is how the article
+reports covariate discovery from data alone.
+
+## The article's reproduction package
+
+GOOD AM is also the code repository of the Pillar B article. `paper/` regenerates the article's
+tables and figures from public or simulated data, and checks the regenerated numbers against the
+published ones. Start with `make -C paper smoke`, then read [`paper/README.md`](paper/README.md);
+[`paper/PROVENANCE.md`](paper/PROVENANCE.md) says where every file comes from.
+
+## Citation and license
+
+If you use GOOD AM, please cite:
+
+> Berrah R, Woillard JB. *(title to be confirmed)*. CPT: Pharmacometrics & Systems
+> Pharmacology, in preparation. The final reference and an archived DOI (Zenodo) will be added on
+> publication.
+
+License: [PolyForm Noncommercial 1.0.0](LICENSE). Free for research, teaching, personal and any
+other noncommercial use, including by universities, hospitals and public research bodies.
+Commercial use is not covered by this license; ask the author.

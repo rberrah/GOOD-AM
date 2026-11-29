@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Copy the three GOOD AM model files from a directory and check their SHA-256.
+#   scripts/install_models.sh /path/to/downloaded/models
+# A file is looked for at <dir>/<path from models/MODELS.json> and then at <dir>/<file name>.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SRC="${1:?usage: scripts/install_models.sh <directory holding the model files>}"
+PY="$HERE/.venv/bin/python"; [ -x "$PY" ] || PY=python3
+"$PY" - "$HERE" "$SRC" <<'PYEOF'
+import hashlib, json, shutil, sys
+from pathlib import Path
+here, src = Path(sys.argv[1]), Path(sys.argv[2])
+bad = 0
+for m in json.loads((here / "models" / "MODELS.json").read_text())["required"]:
+    rel = Path(m["path"])
+    cands = [src / rel, src / Path(*rel.parts[1:]), src / rel.name]
+    f = next((c for c in cands if c.is_file()), None)
+    if f is None:
+        print(f"MISSING  {m['name']}: none of {[str(c) for c in cands]}"); bad += 1; continue
+    digest = hashlib.sha256(f.read_bytes()).hexdigest()
+    if digest != m["sha256"]:
+        print(f"REFUSED  {f}: sha256 {digest} != published {m['sha256']}"); bad += 1; continue
+    dst = here / "engine" / m["path"]
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(f, dst)
+    print(f"OK       {m['name']} -> {dst}")
+sys.exit(1 if bad else 0)
+PYEOF

@@ -1,0 +1,434 @@
+{
+ "source": "docs/paper_pillar_b/final_v2/Tables.docx at thesis commit 6c885daa",
+ "docx_sha256": "f04db1b16e5fa31be65b9c5780da17c8c3ba909c67a22bf2afa8b692f87c4355",
+ "note": "Text of the table cells as published. Rows on private data are the published aggregates only.",
+ "blocks": {
+  "Table 1A APOD": {
+   "header": [
+    "Data set",
+    "Subjects/obs.",
+    "Chain",
+    "Reference",
+    "Visited",
+    "Time",
+    "Match"
+   ],
+   "rows": [
+    [
+     "drug_01",
+     "60/480",
+     "1 cpt IV",
+     "1 cpt IV",
+     "4",
+     "8.4 h",
+     "yes"
+    ],
+    [
+     "drug_02",
+     "60/600",
+     "2 cpt IV MM",
+     "2 cpt IV MM",
+     "4",
+     "11 min",
+     "yes"
+    ],
+    [
+     "drug_03",
+     "60/480",
+     "2 cpt IV",
+     "2 cpt IV",
+     "4",
+     "17 min",
+     "yes"
+    ],
+    [
+     "drug_04",
+     "60/480",
+     "1 cpt oral",
+     "1 cpt oral",
+     "9",
+     "20 min",
+     "yes"
+    ],
+    [
+     "drug_05",
+     "60/594",
+     "1 cpt lag",
+     "1 cpt lag",
+     "6",
+     "25 min",
+     "yes"
+    ],
+    [
+     "drug_06",
+     "60/600",
+     "2 cpt lag",
+     "2 cpt lag",
+     "6",
+     "1.4 h",
+     "yes"
+    ],
+    [
+     "drug_07",
+     "60/600",
+     "2 cpt oral",
+     "2 cpt oral",
+     "6",
+     "8.2 h",
+     "yes"
+    ],
+    [
+     "drug_08",
+     "60/479",
+     "1 cpt IV MM",
+     "1 cpt IV MM",
+     "4",
+     "4.6 h",
+     "yes"
+    ],
+    [
+     "drug_09",
+     "60/522",
+     "2 cpt IV",
+     "3 cpt IV",
+     "3",
+     "6.9 h",
+     "no, off-lattice"
+    ],
+    [
+     "drug_10",
+     "60/660",
+     "2 cpt IV",
+     "3 cpt IV MM",
+     "3",
+     "6.9 h",
+     "no, off-lattice"
+    ]
+   ]
+  },
+  "Table 1B public and clinical": {
+   "header": [
+    "Data set",
+    "Subjects/obs.",
+    "Chain",
+    "Reference",
+    "Chain covariates",
+    "Visited",
+    "Time",
+    "Match"
+   ],
+   "rows": [
+    [
+     "Theophylline",
+     "12/120",
+     "1 cpt lag",
+     "1 cpt oral",
+     "none",
+     "6",
+     "9 min",
+     "lag added"
+    ],
+    [
+     "Warfarin",
+     "32/243",
+     "1 cpt lag",
+     "1 cpt lag",
+     "WT→V, WT→CL",
+     "6",
+     "17 min",
+     "2 of 3 effects"
+    ],
+    [
+     "Tobramycin",
+     "97/322",
+     "2 cpt IV",
+     "2 cpt IV",
+     "CRCL→CL, WT→V1",
+     "4",
+     "6.4 h",
+     "2 of 4 effects"
+    ],
+    [
+     "Woillard 2011",
+     "186/1,976",
+     "2 cpt n6",
+     "2 cpt n4",
+     "CYP3A5, HT→CL; HT, AGE→Q; F, AGE→KTR; F→V1",
+     "6",
+     "10.7 h",
+     "+2, +1 unstable"
+    ],
+    [
+     "AADAPT",
+     "99/855",
+     "2 cpt n5",
+     "none published",
+     "CYP3A5→CL, AGE→CL, POD→CL",
+     "9",
+     "7.7 h",
+     "n/a"
+    ]
+   ]
+  },
+  "Table 2A discovery at 120 subjects": {
+   "header": [
+    "Scenario",
+    "60 subjects, original",
+    "Re-insertion",
+    "Transfer",
+    "Median ΔBIC [95 % CI]",
+    "r, true function",
+    "True function"
+   ],
+   "rows": [
+    [
+     "F1a, Emax, in library",
+     "18/20",
+     "20/20; 20/20",
+     "n/a",
+     "+3.3 [+2.2; +5.8]",
+     "0.974",
+     "n/a"
+    ],
+    [
+     "F1b, fat mass",
+     "13/20, transfer 8/20",
+     "20/20; 20/20",
+     "19/20; 19/20",
+     "−48.7 [−55.7; −38.3]",
+     "0.989",
+     "−63.7"
+    ],
+    [
+     "F1bp, age threshold",
+     "2/20",
+     "20/20; 19/20",
+     "17/20; 16/20",
+     "−32.1 [−35.1; −28.1]",
+     "0.972",
+     "−38.8"
+    ],
+    [
+     "F1c, null",
+     "20/20",
+     "20/20, none retained",
+     "n/a",
+     "n/a",
+     "n/a",
+     "n/a"
+    ],
+    [
+     "F1d, body-mass index",
+     "6/20",
+     "19/20; 18/20",
+     "14/20; 14/20",
+     "−17.6 [−24.1; −15.2]",
+     "0.988",
+     "−20.0"
+    ],
+    [
+     "F1e, lean mass",
+     "4/20",
+     "20/20; 20/20",
+     "17/20; 15/20",
+     "−24.5 [−30.4; −22.4]",
+     "0.975",
+     "−32.3"
+    ],
+    [
+     "F4a, paediatric, to 18 y",
+     "n/a",
+     "19/20",
+     "14/20",
+     "−25.9 [−33.8; −17.2]",
+     "0.992",
+     "−57.9"
+    ],
+    [
+     "F4b, paediatric, to 9 y",
+     "n/a",
+     "9/20",
+     "2/20",
+     "−5.8 [−11.1; −0.7]",
+     "0.992",
+     "−31.3"
+    ]
+   ]
+  },
+  "Table 2B sensitivity": {
+   "header": [
+    "Scenario",
+    "Matched reference",
+    "Raw modes",
+    "Ridge"
+   ],
+   "rows": [
+    [
+     "F1a, Emax, in library",
+     "n/a",
+     "20/20",
+     "20/20"
+    ],
+    [
+     "F1b, fat mass",
+     "20/20; 19/20",
+     "20/20; 20/20",
+     "20/20; 20/20"
+    ],
+    [
+     "F1bp, age threshold",
+     "20/20; 16/20",
+     "19/20*; 17/19",
+     "15/20; 15/20"
+    ],
+    [
+     "F1c, null",
+     "n/a",
+     "none retained",
+     "none retained"
+    ],
+    [
+     "F1d, body-mass index",
+     "19/20; 14/20",
+     "19/20; 13/20",
+     "19/20; 16/20"
+    ],
+    [
+     "F1e, lean mass",
+     "20/20; 17/20",
+     "19/20*; 17/19",
+     "20/20; 16/20"
+    ],
+    [
+     "F4a, paediatric, to 18 y",
+     "19/20; 14/20",
+     "20/20; 20/20",
+     "20/20; 19/20"
+    ],
+    [
+     "F4b, paediatric, to 9 y",
+     "11/20; 2/20",
+     "19/20; 9/20",
+     "11/20; 7/20"
+    ]
+   ]
+  },
+  "Table 3 tacrolimus final models": {
+   "header": [
+    "Parameter",
+    "Woillard, chain",
+    "Woillard, published",
+    "AADAPT, chain"
+   ],
+   "rows": [
+    [
+     "Transfers, n; MTT (h)",
+     "6; 1.08",
+     "4; 1.20",
+     "5; 0.88"
+    ],
+    [
+     "CL (L/h)",
+     "21.6 (19.2; 24.3)",
+     "21.2",
+     "18.1 (14.7; 21.6)"
+    ],
+    [
+     "Q (L/h)",
+     "60.1 (43.4; 72.9)",
+     "79",
+     "56.7 (36.1; 79.1)"
+    ],
+    [
+     "V1 (L)",
+     "518 (433; 666)",
+     "486",
+     "297 (212; 380)"
+    ],
+    [
+     "V2 (L)",
+     "305 (238; 575)",
+     "271",
+     "456 (362; 6,111)"
+    ],
+    [
+     "CYP3A5 → CL",
+     "0.79 (0.52; 1.18)",
+     "0.69",
+     "0.55 (0.30; 0.92)"
+    ],
+    [
+     "HT → CL",
+     "−1.41 (−1.94; −0.96)",
+     "−1.14",
+     "not retained"
+    ],
+    [
+     "F → KTR; F → V1",
+     "0.49 (0.32; 0.69); −1.19 (−1.44; −0.95)",
+     "0.43; −1.24",
+     "not retained"
+    ],
+    [
+     "HT → Q",
+     "−2.23 (−3.26; −0.68)",
+     "none",
+     "not retained"
+    ],
+    [
+     "AGE → KTR; AGE → Q",
+     "0.38 (0.06; 0.57); −1.21 (−1.80; 0.39), unstable",
+     "none",
+     "not retained"
+    ],
+    [
+     "AGE → CL; POD → CL",
+     "not retained",
+     "none",
+     "−0.44 (−0.98; −0.13); −0.12 (−0.17; −0.05)"
+    ]
+   ]
+  },
+  "Table 4 fidelity (-2LL)": {
+   "header": [
+    "Model",
+    "Monolix (IS)",
+    "nlmixr2 (FOCEi)",
+    "This engine"
+   ],
+   "rows": [
+    [
+     "Tobramycin, tutorial 2024R1",
+     "502.67",
+     "504.73",
+     "525.63 (505.60 at Monolix’s point)"
+    ],
+    [
+     "Tobramycin, chain’s model",
+     "not run",
+     "518.50 (524.14 at our point)",
+     "524.14"
+    ],
+    [
+     "Theophylline, chain’s model",
+     "275.25",
+     "274.89 (optimum from our point)",
+     "274.84"
+    ],
+    [
+     "Warfarin, three effects, no duplicates",
+     "615.53",
+     "not run",
+     "619.08 (614.36 at Monolix’s point)"
+    ],
+    [
+     "Woillard 2011, chain’s model",
+     "not run",
+     "−17,880.92 (−17,861.05 at our point)",
+     "−17,860.49"
+    ]
+   ]
+  }
+ },
+ "clinical_use": false
+}

@@ -1,0 +1,48 @@
+{
+  "clinical_use": false,
+  "research_poc_only": true,
+  "job": "1742976",
+  "date": "2026-11-02",
+  "methode": "FOCEi (nlmixr2 5.0.0). Evaluation a parametres fixes : maxOuterIterations = 0, covMethod = '', calcTables = FALSE. `est = posthoc` ECARTE (rendait 3110 pour ~550).",
+  "cas": {
+    "monolix_theophylline_demo": {
+      "csv": "theophylline_demo.csv",
+      "structure": "1cmt_lag_Ffix",
+      "erreur": "proportionnelle",
+      "masque_iiv": ["KA", "TLAG", "CL", "V"],
+      "niveau_iiv_construit": "cl+ka+tlag+v",
+      "lignes": 132,
+      "sujets": 12,
+      "echelle_dv": "DV declaree en mg/L, ramenee en mg/L par un facteur 1",
+      "notre_ofv": 274.835823551063,
+      "notre_bic": 317.923249236102,
+      "monolix_m2ll": 275.25,
+      "monolix_source": "projet Monolix du proprietaire, 02/11",
+      "parametres_poses": 9,
+      "temoin": {
+        "ok": true,
+        "secondes": 8.458765268326,
+        "m2ll_a_nos_parametres": 245.222770476997,
+        "ofv_nlmixr2_sans_constante": 24.677522507875,
+        "ecart_sur_notre_ofv": -29.613053074066
+      },
+      "departs": {
+        "nos_estimations": {
+          "ok": true,
+          "minutes": 0.1281329194705,
+          "m2ll": 274.888424062188,
+          "ofv_nlmixr2_sans_constante": 54.343176093067,
+          "bic": 317.975849747227,
+          "rse_max_pct": 54.814778577596,
+          "theta": {
+            "tka": 0.7665339173369,
+            "tcl": -3.235661427516,
+            "tv": -0.7550009800371,
+            "tlag": -2.354440859899,
+            "prop.sd": 0.08515224036745
+          }
+        }
+      }
+    }
+  }
+}

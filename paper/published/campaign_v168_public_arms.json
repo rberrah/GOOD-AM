@@ -1,0 +1,966 @@
+{
+ "source": "artifacts/pillar_b_campagne_v168_3e4cffc4/<arm>/{model_state,RESULTAT}.json (job 1745810)",
+ "arms": {
+  "monolix_tobramycin": {
+   "structure": "2cmt_iv",
+   "structure_basis": "m7_recheck_with_covariates",
+   "n_structures_visited": 4,
+   "covariates": [
+    {
+     "covariate": "CRCL",
+     "parameter": "CL",
+     "beta": 0.8712735827407686,
+     "rse_pct": 7.051180597466104,
+     "shape": "power"
+    },
+    {
+     "covariate": "WT",
+     "parameter": "V1",
+     "beta": 1.42041015625,
+     "rse_pct": 24.963642527671897,
+     "shape": "power"
+    }
+   ],
+   "residual_error": "combined",
+   "bic": 574.9100748860158,
+   "ofv": 524.1389515431572,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    3.806357036942182,
+    2.7956006924398134,
+    14.068896676170652,
+    8.315854165265378
+   ],
+   "rse_pct": [
+    3.678446424846994,
+    12.532893579662463,
+    8.850547777461713,
+    9.33598763004186
+   ],
+   "n_subjects": 97,
+   "n_obs": 322,
+   "chain_wall_s": 22976,
+   "input_sha256": "ba062e7be3aa221080fb0a1f961d209907beeabf2b49ea798630ad9d1a1bb9b5",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_2"
+  },
+  "apod_drug_01": {
+   "structure": "1cmt_iv",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 4,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -186.05164048890234,
+   "ofv": -216.92057100841203,
+   "param_names": [
+    "CL",
+    "V"
+   ],
+   "theta": [
+    2.2973806505031606,
+    14.893117334951778
+   ],
+   "rse_pct": [
+    3.6912988606809374,
+    2.424108157438967
+   ],
+   "n_subjects": 60,
+   "n_obs": 480,
+   "chain_wall_s": 30213,
+   "input_sha256": "bbab89535aaa95bdd67631ff7dab0693ea314565f59c1efd946424bf9b724984",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_3"
+  },
+  "apod_drug_02": {
+   "structure": "2cmt_iv_mm",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 4,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 2486.634754515877,
+   "ofv": 2429.0623876189316,
+   "param_names": [
+    "Vmax",
+    "Km",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    23.31693411761561,
+    3.8291698626382975,
+    2.181917147623988,
+    38.86049881218843,
+    32.609007600255254
+   ],
+   "rse_pct": [
+    8.609346774491941,
+    16.76831513131695,
+    4.780477543977195,
+    2.932345362487242,
+    7.816127157684065
+   ],
+   "n_subjects": 60,
+   "n_obs": 600,
+   "chain_wall_s": 677,
+   "input_sha256": "ea4bec239e9c164a4a8aa376a4d8a307dc25199729b19ab8def7b29e9ed949d0",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_4"
+  },
+  "apod_drug_03": {
+   "structure": "2cmt_iv",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 4,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 890.9727985760443,
+   "ofv": 835.4087236409268,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    6.072816809654094,
+    5.3994187885128575,
+    14.31133082537135,
+    11.229217085543556
+   ],
+   "rse_pct": [
+    4.379799021024669,
+    7.3898968596080605,
+    3.01330120964754,
+    4.629045175836986
+   ],
+   "n_subjects": 60,
+   "n_obs": 480,
+   "chain_wall_s": 996,
+   "input_sha256": "b7f0061346e770d90407bf478630c34a4566405b1516b26f019633b4e8e276ca",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_5"
+  },
+  "apod_drug_04": {
+   "structure": "1cmt_oral_Ffix",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 9,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 1499.943393718103,
+   "ofv": 1456.7268909907893,
+   "param_names": [
+    "KA",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.461885834920222,
+    2.7949158092210733,
+    34.502427559293075
+   ],
+   "rse_pct": [
+    5.898830953334843,
+    4.384349010680472,
+    2.9552359274563536
+   ],
+   "n_subjects": 60,
+   "n_obs": 480,
+   "chain_wall_s": 1213,
+   "input_sha256": "54ddff5305318cb03579970efa4b63285a8add67fd1068572108d064358534d3",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_6"
+  },
+  "apod_drug_05": {
+   "structure": "1cmt_lag_Ffix",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 6,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -605.238301246296,
+   "ofv": -662.7202151205598,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.1173541514966119,
+    0.397149605663616,
+    13.971353723115387,
+    298.03754692315914
+   ],
+   "rse_pct": [
+    6.017061504895239,
+    2.4712312410153436,
+    3.9708571127292647,
+    3.03373888995373
+   ],
+   "n_subjects": 60,
+   "n_obs": 594,
+   "chain_wall_s": 1524,
+   "input_sha256": "c190fa386513a1ccf558a56e5359c22bbc8d3633fbe4a8eb93f186abdb9689a6",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_7"
+  },
+  "apod_drug_06": {
+   "structure": "2cmt_lag_Ffix",
+   "structure_basis": "adjudicator_agrees_bic+seuil_transit_non_franchi",
+   "n_structures_visited": 6,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -6257.16018639472,
+   "ofv": -6327.5264126020975,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    1.9802382409802548,
+    0.300143932046874,
+    20.165350570885185,
+    30.821169767844278,
+    50.7203094012626,
+    295.7338415773362
+   ],
+   "rse_pct": [
+    6.45351621154276,
+    0.568375884001597,
+    4.154519133099403,
+    3.6690419216956847,
+    4.394269559148143,
+    2.4981447784268562
+   ],
+   "n_subjects": 60,
+   "n_obs": 600,
+   "chain_wall_s": 5081,
+   "input_sha256": "ccb98acbadbba6c48107a5bf6062ab9a3133c2f160daf4f039a22f7fe4b01981",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_8"
+  },
+  "apod_drug_07": {
+   "structure": "2cmt_oral_Ffix",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 6,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -1038.1188808451898,
+   "ofv": -1102.0881773973513,
+   "param_names": [
+    "KA",
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    0.7916586066978826,
+    4.001256918663184,
+    7.4464958130664485,
+    11.174739068419461,
+    469.6879121224715
+   ],
+   "rse_pct": [
+    5.634548292031549,
+    5.100759234979496,
+    4.22372721974739,
+    5.20820465150219,
+    4.617385706983079
+   ],
+   "n_subjects": 60,
+   "n_obs": 600,
+   "chain_wall_s": 29524,
+   "input_sha256": "36836c41f66547fd8fb9e89dbb61e8543f47cdc4c39422b3e6e740622ae8f049",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_9"
+  },
+  "apod_drug_08": {
+   "structure": "1cmt_iv_mm",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 4,
+   "covariates": [],
+   "residual_error": "combined",
+   "bic": 661.306511642761,
+   "ofv": 611.9329068634737,
+   "param_names": [
+    "Vmax",
+    "Km",
+    "V"
+   ],
+   "theta": [
+    421.73177228607034,
+    55.14931714158558,
+    39.6782294599486
+   ],
+   "rse_pct": [
+    5.560714755163286,
+    7.22027783800755,
+    3.0881559876373283
+   ],
+   "n_subjects": 60,
+   "n_obs": 479,
+   "chain_wall_s": 16616,
+   "input_sha256": "894ff78823b32a5d87b369021f4b6bbcc7d0f5d4863a41346fed90bcb19f6296",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_10"
+  },
+  "apod_drug_09": {
+   "structure": "2cmt_iv",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 3,
+   "covariates": [],
+   "residual_error": "combined",
+   "bic": -695.1236487062192,
+   "ofv": -751.442656997163,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    40.79825147204562,
+    30.485353610278253,
+    4.446882784679019,
+    18.618215735328356
+   ],
+   "rse_pct": [
+    4.010867848208037,
+    6.713628633322238,
+    3.507867350959789,
+    8.30924211849179
+   ],
+   "n_subjects": 60,
+   "n_obs": 522,
+   "chain_wall_s": 24877,
+   "input_sha256": "975a439b3fb0f9abaf94e86325e2467cd790c510c6686a411f46bb24007e42f4",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_11"
+  },
+  "apod_drug_10": {
+   "structure": "2cmt_iv",
+   "structure_basis": "adjudicator_agrees_bic",
+   "n_structures_visited": 3,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -3769.9310342484637,
+   "ofv": -3821.8689529286276,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    27.406945675281072,
+    14.342842918308408,
+    12.250351902857066,
+    137.49050028844042
+   ],
+   "rse_pct": [
+    3.371573088286149,
+    4.204887422060034,
+    5.73245145553226,
+    4.264957530351243
+   ],
+   "n_subjects": 60,
+   "n_obs": 660,
+   "chain_wall_s": 24869,
+   "input_sha256": "28b0cd1726e8483e2d49ff81403d03518b4dbd245ae009c96dbbcb2893d41784",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_12"
+  },
+  "monolix_warfarin": {
+   "structure": "1cmt_lag_Ffix",
+   "structure_basis": "bic_adjudicator_overruled",
+   "n_structures_visited": 6,
+   "covariates": [
+    {
+     "covariate": "WT",
+     "parameter": "V",
+     "beta": 0.9061890392724156,
+     "rse_pct": 15.430738120529906,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "WT",
+     "parameter": "CL",
+     "beta": 0.611643302451819,
+     "rse_pct": 41.59843609505369,
+     "shape": "log_ratio"
+    }
+   ],
+   "residual_error": "combined",
+   "bic": 685.2773746493402,
+   "ofv": 623.4152884103353,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.0595666833866657,
+    0.9765732891789329,
+    0.13692598049559096,
+    8.293202222334195
+   ],
+   "rse_pct": [
+    32.647379851657256,
+    30.223043848947633,
+    4.901077763360659,
+    2.7902834902165816
+   ],
+   "n_subjects": 32,
+   "n_obs": 243,
+   "chain_wall_s": 1006,
+   "input_sha256": "0d5b7b9b9ca8050ddcd5a527585318a58719ead942364b25a135a0c843264a06",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_13"
+  },
+  "monolix_theophylline_csv": {
+   "structure": "1cmt_lag_Ffix",
+   "structure_basis": "bic_adjudicator_overruled",
+   "n_structures_visited": 6,
+   "covariates": [],
+   "residual_error": "combined",
+   "bic": 335.780110490926,
+   "ofv": 287.65826693720186,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    2.395646277553443,
+    0.11078170742186712,
+    2.704352544452536,
+    32.63463858028956
+   ],
+   "rse_pct": [
+    23.32715296815024,
+    23.58567751495104,
+    7.64210092627468,
+    4.400075318854263
+   ],
+   "n_subjects": 12,
+   "n_obs": 123,
+   "chain_wall_s": 342,
+   "input_sha256": "5aa02dde79bc65af8d40bce8f7bbe2d726f4cd049c2743048c4ac78429698666",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_14"
+  },
+  "monolix_theophylline_demo": {
+   "structure": "1cmt_lag_Ffix",
+   "structure_basis": "bic_adjudicator_overruled",
+   "n_structures_visited": 6,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 317.9232492361018,
+   "ofv": 274.8358235510634,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    2.142886067158699,
+    0.09582245418495844,
+    0.03947847172480936,
+    0.46718885379998004
+   ],
+   "rse_pct": [
+    20.75336245156975,
+    26.37024489433178,
+    7.734782223767876,
+    4.207054887179081
+   ],
+   "n_subjects": 12,
+   "n_obs": 120,
+   "chain_wall_s": 551,
+   "input_sha256": "f7235a234b76ef844108b8a27794e5d05bc62404d86e098fa9cc643990e7c89a",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_15"
+  },
+  "repl_monolix_theophylline_demo": {
+   "structure": "1cmt_oral_Ffix",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "additive",
+   "bic": 380.74584829423725,
+   "ofv": 347.2334060947629,
+   "param_names": [
+    "KA",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.6292119305688975,
+    0.039761529681994055,
+    0.46168311457303984
+   ],
+   "rse_pct": [
+    20.331735614223,
+    8.244354222005734,
+    4.512573337924076
+   ],
+   "n_subjects": 12,
+   "n_obs": 120,
+   "chain_wall_s": 123,
+   "input_sha256": "f7235a234b76ef844108b8a27794e5d05bc62404d86e098fa9cc643990e7c89a",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_20"
+  },
+  "repl_monolix_warfarin": {
+   "structure": "1cmt_lag_Ffix",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [
+    {
+     "covariate": "WT",
+     "parameter": "V",
+     "beta": 0.8996694670889557,
+     "rse_pct": 15.928611744699563,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "WT",
+     "parameter": "CL",
+     "beta": 0.6404921913059457,
+     "rse_pct": 37.34691738486325,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "AGE",
+     "parameter": "CL",
+     "beta": 0.3520728586326001,
+     "rse_pct": 42.591635855870784,
+     "shape": "log_ratio"
+    }
+   ],
+   "residual_error": "combined",
+   "bic": 684.4054274817229,
+   "ofv": 619.0776053399183,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.343072829230281,
+    0.5988869676118498,
+    0.1318994826847576,
+    8.23068392400011
+   ],
+   "rse_pct": [
+    32.909038060832266,
+    29.748639713433704,
+    4.68284697211328,
+    2.828465733361094
+   ],
+   "n_subjects": 32,
+   "n_obs": 243,
+   "chain_wall_s": 156,
+   "input_sha256": "0d5b7b9b9ca8050ddcd5a527585318a58719ead942364b25a135a0c843264a06",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_21"
+  },
+  "repl_monolix_tobramycin": {
+   "structure": "2cmt_iv",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [
+    {
+     "covariate": "CRCL",
+     "parameter": "CL",
+     "beta": 0.8700280580542488,
+     "rse_pct": 7.068831745930592,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "WT",
+     "parameter": "CL",
+     "beta": -0.17980011630392545,
+     "rse_pct": 108.72923030587246,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "WT",
+     "parameter": "V1",
+     "beta": 1.2411856078597778,
+     "rse_pct": 36.38057140438639,
+     "shape": "log_ratio"
+    }
+   ],
+   "residual_error": "proportional",
+   "bic": 599.171735872406,
+   "ofv": 545.025742118085,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    3.6636678091322645,
+    2.5265398318437686,
+    12.897940055055685,
+    8.44887227449147
+   ],
+   "rse_pct": [
+    3.597393694730835,
+    9.304022424345275,
+    9.039685937542934,
+    7.049364570598675
+   ],
+   "n_subjects": 97,
+   "n_obs": 322,
+   "chain_wall_s": 625,
+   "input_sha256": "ba062e7be3aa221080fb0a1f961d209907beeabf2b49ea798630ad9d1a1bb9b5",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_22"
+  },
+  "repl_monolix_tobramycin_tuto2024": {
+   "structure": "2cmt_iv",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [
+    {
+     "covariate": "CRCL",
+     "parameter": "CL",
+     "beta": 0.8822349339513689,
+     "rse_pct": 7.02513789171492,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "WT",
+     "parameter": "V1",
+     "beta": 1.0192964312756172,
+     "rse_pct": 28.239589227735703,
+     "shape": "log_ratio"
+    },
+    {
+     "covariate": "SEX",
+     "parameter": "V1",
+     "beta": 0.42270726742819176,
+     "rse_pct": 33.21186938598803,
+     "shape": "binary"
+    },
+    {
+     "covariate": "SEX",
+     "parameter": "Q",
+     "beta": -2.3427734375,
+     "rse_pct": 16.534803789801142,
+     "shape": "binary"
+    }
+   ],
+   "residual_error": "proportional",
+   "bic": 585.5462354374453,
+   "ofv": 525.6256901375799,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    3.9106648899785776,
+    2.350398965377627,
+    14.692184074923809,
+    6.402504383992238
+   ],
+   "rse_pct": [
+    3.5482323585267213,
+    22.71258254781599,
+    13.026681749795493,
+    15.531370073591312
+   ],
+   "n_subjects": 97,
+   "n_obs": 322,
+   "chain_wall_s": 480,
+   "input_sha256": "ba062e7be3aa221080fb0a1f961d209907beeabf2b49ea798630ad9d1a1bb9b5",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_23"
+  },
+  "repl_apod_drug_01": {
+   "structure": "1cmt_iv",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -185.8454010158127,
+   "ofv": -216.7143315353224,
+   "param_names": [
+    "CL",
+    "V"
+   ],
+   "theta": [
+    2.2951218332087904,
+    14.89084472169943
+   ],
+   "rse_pct": [
+    3.6573665348963273,
+    2.494425411011372
+   ],
+   "n_subjects": 60,
+   "n_obs": 480,
+   "chain_wall_s": 119,
+   "input_sha256": "bbab89535aaa95bdd67631ff7dab0693ea314565f59c1efd946424bf9b724984",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_24"
+  },
+  "repl_apod_drug_02": {
+   "structure": "2cmt_iv_mm",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 2516.864809239585,
+   "ofv": 2446.4985830322075,
+   "param_names": [
+    "Vmax",
+    "Km",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    24.540550189344067,
+    4.30540832176975,
+    2.222323472140416,
+    38.572671419902605,
+    31.8571912494256
+   ],
+   "rse_pct": [
+    9.882446112510179,
+    19.509045441186018,
+    6.301037267791725,
+    2.9238197440420066,
+    8.131134418362581
+   ],
+   "n_subjects": 60,
+   "n_obs": 600,
+   "chain_wall_s": 174,
+   "input_sha256": "ea4bec239e9c164a4a8aa376a4d8a307dc25199729b19ab8def7b29e9ed949d0",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_25"
+  },
+  "repl_apod_drug_03": {
+   "structure": "2cmt_iv",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 891.3010427382357,
+   "ofv": 835.7369678031182,
+   "param_names": [
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    6.098985545274442,
+    5.47022081190448,
+    14.397229878523284,
+    11.342718430593559
+   ],
+   "rse_pct": [
+    4.345905135100683,
+    7.4106709344397865,
+    3.086775498433137,
+    4.52924144557349
+   ],
+   "n_subjects": 60,
+   "n_obs": 480,
+   "chain_wall_s": 133,
+   "input_sha256": "b7f0061346e770d90407bf478630c34a4566405b1516b26f019633b4e8e276ca",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_26"
+  },
+  "repl_apod_drug_04": {
+   "structure": "1cmt_oral_Ffix",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 1498.9645779329173,
+   "ofv": 1455.7480752056038,
+   "param_names": [
+    "KA",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.464624853793271,
+    2.7960446812758093,
+    34.665682420587004
+   ],
+   "rse_pct": [
+    5.828303984988531,
+    4.437989992659289,
+    3.008451923615603
+   ],
+   "n_subjects": 60,
+   "n_obs": 480,
+   "chain_wall_s": 122,
+   "input_sha256": "54ddff5305318cb03579970efa4b63285a8add67fd1068572108d064358534d3",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_27"
+  },
+  "repl_apod_drug_05": {
+   "structure": "1cmt_lag_Ffix",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -605.1972683317503,
+   "ofv": -662.679182206014,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "V"
+   ],
+   "theta": [
+    1.0537426167967292,
+    0.3892049686948658,
+    13.958395265997309,
+    296.4561527165981
+   ],
+   "rse_pct": [
+    5.468897378424345,
+    2.786730883767433,
+    3.9360340477774622,
+    3.055033627328168
+   ],
+   "n_subjects": 60,
+   "n_obs": 594,
+   "chain_wall_s": 147,
+   "input_sha256": "c190fa386513a1ccf558a56e5359c22bbc8d3633fbe4a8eb93f186abdb9689a6",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_28"
+  },
+  "repl_apod_drug_06": {
+   "structure": "2cmt_lag_Ffix",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -6255.94779266135,
+   "ofv": -6326.3140188687275,
+   "param_names": [
+    "KA",
+    "TLAG",
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    1.901095232808258,
+    0.29837193153197816,
+    20.202541501399903,
+    30.433965517715468,
+    50.03295142107809,
+    296.880618327882
+   ],
+   "rse_pct": [
+    6.5882816899558145,
+    0.5904284426780405,
+    4.179939227650965,
+    3.811462303986027,
+    5.343681424714461,
+    2.703666758143133
+   ],
+   "n_subjects": 60,
+   "n_obs": 600,
+   "chain_wall_s": 186,
+   "input_sha256": "ccb98acbadbba6c48107a5bf6062ab9a3133c2f160daf4f039a22f7fe4b01981",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_29"
+  },
+  "repl_apod_drug_07": {
+   "structure": "2cmt_oral_Ffix",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": -1029.9743465453969,
+   "ofv": -1093.9436430975584,
+   "param_names": [
+    "KA",
+    "CL",
+    "Q",
+    "V1",
+    "V2"
+   ],
+   "theta": [
+    0.804483201735077,
+    3.8431535694732943,
+    7.429198364036603,
+    11.219346020887453,
+    489.80139279394524
+   ],
+   "rse_pct": [
+    3.650110221044186,
+    5.875686743929558,
+    4.313932153588384,
+    5.815449803302833,
+    5.151235167593503
+   ],
+   "n_subjects": 60,
+   "n_obs": 600,
+   "chain_wall_s": 137,
+   "input_sha256": "36836c41f66547fd8fb9e89dbb61e8543f47cdc4c39422b3e6e740622ae8f049",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_30"
+  },
+  "repl_apod_drug_08": {
+   "structure": "1cmt_iv_mm",
+   "structure_basis": "imposed_replication",
+   "n_structures_visited": 1,
+   "covariates": [],
+   "residual_error": "proportional",
+   "bic": 673.5336792006966,
+   "ofv": 630.3317750188202,
+   "param_names": [
+    "Vmax",
+    "Km",
+    "V"
+   ],
+   "theta": [
+    581.2848588948825,
+    80.21888832804368,
+    38.271282104051416
+   ],
+   "rse_pct": [
+    7.0475447513318255,
+    7.821693445782101,
+    3.180623546859097
+   ],
+   "n_subjects": 60,
+   "n_obs": 479,
+   "chain_wall_s": 186,
+   "input_sha256": "894ff78823b32a5d87b369021f4b6bbcc7d0f5d4863a41346fed90bcb19f6296",
+   "engine_commit_run": "3e4cffc45c13eff0248e5ed0f9797d23986e7dd3",
+   "job": "1745810_31"
+  },
+  "repl_apod_drug_09": "no output in the frozen campaign directory",
+  "repl_apod_drug_10": "no output in the frozen campaign directory"
+ },
+ "clinical_use": false
+}

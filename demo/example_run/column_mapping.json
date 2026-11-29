@@ -1,0 +1,63 @@
+{
+  "roles": {
+    "ID": "ID",
+    "TIME": "TIME",
+    "DV": "DV",
+    "AMT": "AMT",
+    "EVID": "EVID",
+    "MDV": "MDV",
+    "CMT": "CMT",
+    "SS": "SS",
+    "II": "II",
+    "RATE": "",
+    "ADDL": ""
+  },
+  "covariates": [
+    {
+      "column": "WT",
+      "kind": "continuous",
+      "unit": "kg",
+      "meaning": "body weight",
+      "reference": ""
+    },
+    {
+      "column": "CYP",
+      "kind": "categorical",
+      "unit": "",
+      "meaning": "CYP genotype (simulated)",
+      "reference": "0"
+    },
+    {
+      "column": "HT",
+      "kind": "continuous",
+      "unit": "%",
+      "meaning": "hematocrit (not height)",
+      "reference": ""
+    },
+    {
+      "column": "AGE",
+      "kind": "continuous",
+      "unit": "years",
+      "meaning": "age",
+      "reference": ""
+    },
+    {
+      "column": "SEX",
+      "kind": "categorical",
+      "unit": "",
+      "meaning": "sex (simulated)",
+      "reference": "0"
+    }
+  ],
+  "passed": [
+    "WT",
+    "CYP",
+    "HT",
+    "AGE",
+    "SEX"
+  ],
+  "notes": [
+    "CYP: '0' coded 0 and '1' coded 1 (column CYP).",
+    "SEX: '0' coded 0 and '1' coded 1 (column SEX)."
+  ]
+}

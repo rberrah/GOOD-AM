@@ -1,0 +1,2314 @@
+{
+ "clinical_use": false,
+ "research_poc_only": true,
+ "racine": "artifacts/pillar_b_f4_n120_d180ebc1",
+ "regles": "F4 : qualification des scénarios et tout ce que le pré-enregistrement publie quel que soit le verdict.\n\nLECTURE SEULE des sorties d'une campagne F4 (aucun ajustement). Règles :\n`docs/pillar_b_measurements/PREENREGISTREMENT_v168_m7_et_F4_2026-11-08.json`, clé F4.\n\n  · qualification : l'oracle (vraie fonction réinsérée, écrite à k = 0 par f1_oracle.py) reçoit ici\n    ses TROIS constantes publiées facturées à log(N) ; il doit battre la référence principale ET la\n    meilleure forme LINÉAIRE (WT ou PMA, la plus basse) de plus de 6 points dans ≥ 18 répliques ;\n  · référence principale = celle de la notation (REF_FIXED_CL.json, meilleure forme fixe seule) ;\n    les formes linéaires sont lues dans ses `tous_les_essais`, même base et même graine ;\n  · référence secondaire = R2 (meilleure paire, f3_ref_bibliotheque.jl), pas un critère ;\n  · publiés : réseau contre base linéaire, arrêts à la porte, rétrécissement de η_CL, modes écartés,\n    et les paramètres de S0 contre la vérité ramenée à l'échelle de S0 (S0 n'a aucune covariable :\n    θ_CL* = 4·exp(moyenne de l'effet brut), ω²_CL* = 0,09 + variance de l'effet, V* = 50·exp(moyenne\n    de log(WT/70)), ω²_V* = 0,04 + variance de log(WT/70)).",
+ "scenarios": {
+  "F4a": {
+   "qualification": "20/20",
+   "qualifie": true,
+   "oracle_bat_reference_de_plus_de_6": 20,
+   "oracle_bat_lineaire_de_plus_de_6": 20,
+   "oracle_bat_paire_de_plus_de_6": 7,
+   "decouverte_bat_paire_de_plus_de_6": 0,
+   "mediane_ic95": {
+    "oracle_moins_reference": [
+     -43.52,
+     [
+      -48.77,
+      -35.27
+     ]
+    ],
+    "oracle_moins_lineaire": [
+     -221.83,
+     [
+      -236.98,
+      -207.46
+     ]
+    ],
+    "oracle_moins_paire": [
+     -3.07,
+     [
+      -9.43,
+      3.6
+     ]
+    ],
+    "decouverte_moins_reference": [
+     -25.89,
+     [
+      -33.75,
+      -17.23
+     ]
+    ],
+    "decouverte_moins_paire": [
+     15.94,
+     [
+      10.02,
+      20.66
+     ]
+    ]
+   },
+   "reseau_bat_base": "2/20",
+   "reseau_cv_r2_median": 0.9,
+   "base_lineaire_cv_r2_median": 0.91,
+   "arrets_porte": 0,
+   "retrecissement_eta_CL_median_pct": 5.95,
+   "modes_ecartes_median": 4.0,
+   "S0_median": {
+    "KA": 1.1394,
+    "CL": 0.614,
+    "V": 8.1693,
+    "w2_KA": 0.1582,
+    "w2_CL": 1.9982,
+    "w2_V": 1.1196,
+    "sigma_prop": 0.1399,
+    "sigma_add": 0.0008
+   },
+   "verite_echelle_S0_median": {
+    "KA": 1.1,
+    "CL": 0.6995,
+    "V": 7.9151,
+    "w2_KA": 0.16,
+    "w2_CL": 1.7992,
+    "w2_V": 1.072,
+    "sigma_prop": 0.15,
+    "sigma_add": 0.01
+   },
+   "repliques": [
+    {
+     "jeu": "F4a_r01",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 139.674,
+     "bic_reference": 178.386,
+     "reference": "WT_power",
+     "bic_lineaire": 348.837,
+     "bic_paire_R2": 155.237,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 150.438,
+     "oracle_moins_reference": -38.711,
+     "oracle_moins_lineaire": -209.162,
+     "oracle_moins_paire": -15.562,
+     "decouverte_moins_reference": -27.947,
+     "decouverte_moins_paire": -4.798,
+     "r_retenue": 0.9931979371421448,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8875,
+     "base_lineaire_cv_r2": 0.9003,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.0,
+     "modes_ecartes_gradient": 2,
+     "S0": {
+      "KA": 1.0962957171040346,
+      "CL": 0.6976414993523382,
+      "V": 8.546682749158556,
+      "w2_KA": 0.1757828925837921,
+      "w2_CL": 1.5660058524495792,
+      "w2_V": 1.128200546386325,
+      "sigma_prop": 0.1320515513428784,
+      "sigma_add": 0.02810620136890346
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.7539623088532917,
+      "V": 8.217328574520318,
+      "w2_KA": 0.16,
+      "w2_CL": 1.6277061123488075,
+      "w2_V": 1.0554751997137775,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r02",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 237.218,
+     "bic_reference": 286.744,
+     "reference": "WT_power",
+     "bic_lineaire": 488.419,
+     "bic_paire_R2": 239.104,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 254.534,
+     "oracle_moins_reference": -49.527,
+     "oracle_moins_lineaire": -251.202,
+     "oracle_moins_paire": -1.886,
+     "decouverte_moins_reference": -32.21,
+     "decouverte_moins_paire": 15.43,
+     "r_retenue": 0.981277006811005,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9273,
+     "base_lineaire_cv_r2": 0.9368,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 6.0,
+     "modes_ecartes_gradient": 1,
+     "S0": {
+      "KA": 1.1739565331439898,
+      "CL": 0.5312273649366367,
+      "V": 7.435407654349709,
+      "w2_KA": 0.20761187472370626,
+      "w2_CL": 1.9843119031748655,
+      "w2_V": 1.0359938718696726,
+      "sigma_prop": 0.14221261050956227,
+      "sigma_add": 0.02417329661361072
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6493722940930383,
+      "V": 7.112586360679087,
+      "w2_KA": 0.16,
+      "w2_CL": 1.8179559604455164,
+      "w2_V": 1.0022353013822805,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r03",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 144.581,
+     "bic_reference": 174.283,
+     "reference": "WT_power",
+     "bic_lineaire": 375.743,
+     "bic_paire_R2": 149.374,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 183.282,
+     "oracle_moins_reference": -29.703,
+     "oracle_moins_lineaire": -231.162,
+     "oracle_moins_paire": -4.793,
+     "decouverte_moins_reference": 8.999,
+     "decouverte_moins_paire": 33.908,
+     "r_retenue": 0.9891835056299156,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9007,
+     "base_lineaire_cv_r2": 0.9085,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.8,
+     "modes_ecartes_gradient": 5,
+     "S0": {
+      "KA": 1.100489269098692,
+      "CL": 0.4704877599146393,
+      "V": 6.6280345436928885,
+      "w2_KA": 0.14216802830886238,
+      "w2_CL": 2.2265848899823735,
+      "w2_V": 1.11096898881631,
+      "sigma_prop": 0.1353386476027636,
+      "sigma_add": 3.784620328109346e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.579190599148423,
+      "V": 6.524364082581171,
+      "w2_KA": 0.16,
+      "w2_CL": 1.9416646981439911,
+      "w2_V": 1.0408825882945527,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r04",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 150.448,
+     "bic_reference": 176.594,
+     "reference": "WT_power",
+     "bic_lineaire": 342.399,
+     "bic_paire_R2": 140.288,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 159.938,
+     "oracle_moins_reference": -26.146,
+     "oracle_moins_lineaire": -191.951,
+     "oracle_moins_paire": 10.16,
+     "decouverte_moins_reference": -16.655,
+     "decouverte_moins_paire": 19.651,
+     "r_retenue": 0.9951577706778229,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8536,
+     "base_lineaire_cv_r2": 0.8917,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 1.7,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.1023848954149607,
+      "CL": 0.7131072191462369,
+      "V": 8.06601846389528,
+      "w2_KA": 0.15204949684982336,
+      "w2_CL": 1.4036498619286257,
+      "w2_V": 0.998823606539029,
+      "sigma_prop": 0.13807029073134425,
+      "sigma_add": 0.0024891832492997413
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.7579326393031205,
+      "V": 7.940259951183615,
+      "w2_KA": 0.16,
+      "w2_CL": 1.5776457141342373,
+      "w2_V": 0.9263851173061953,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r05",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 187.532,
+     "bic_reference": 263.032,
+     "reference": "WT_power",
+     "bic_lineaire": 443.176,
+     "bic_paire_R2": 193.088,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 202.328,
+     "oracle_moins_reference": -75.5,
+     "oracle_moins_lineaire": -255.643,
+     "oracle_moins_paire": -5.555,
+     "decouverte_moins_reference": -60.704,
+     "decouverte_moins_paire": 9.24,
+     "r_retenue": 0.9927399064632009,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8856,
+     "base_lineaire_cv_r2": 0.9094,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.0,
+     "modes_ecartes_gradient": 1,
+     "S0": {
+      "KA": 1.1579023270465774,
+      "CL": 0.6695361450369361,
+      "V": 8.27256409583635,
+      "w2_KA": 0.1949695433525155,
+      "w2_CL": 1.9585176855832032,
+      "w2_V": 1.2232917774455805,
+      "sigma_prop": 0.13862228901039422,
+      "sigma_add": 0.020358469780104173
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.7271711121231332,
+      "V": 8.058607338384347,
+      "w2_KA": 0.16,
+      "w2_CL": 1.9058540080626376,
+      "w2_V": 1.1487729985727873,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r06",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 92.246,
+     "bic_reference": 124.015,
+     "reference": "WT_power",
+     "bic_lineaire": 292.381,
+     "bic_paire_R2": 89.766,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 106.211,
+     "oracle_moins_reference": -31.769,
+     "oracle_moins_lineaire": -200.135,
+     "oracle_moins_paire": 2.48,
+     "decouverte_moins_reference": -17.803,
+     "decouverte_moins_paire": 16.445,
+     "r_retenue": 0.9867026171487666,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8768,
+     "base_lineaire_cv_r2": 0.9084,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 6.4,
+     "modes_ecartes_gradient": 3,
+     "S0": {
+      "KA": 1.159286434386244,
+      "CL": 0.67424898261294,
+      "V": 8.5455521929868,
+      "w2_KA": 0.1365195227974674,
+      "w2_CL": 1.4958533510117644,
+      "w2_V": 0.9589064410743833,
+      "sigma_prop": 0.14132202836658148,
+      "sigma_add": 0.0036542807904033697
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.753908710982677,
+      "V": 7.945974313416887,
+      "w2_KA": 0.16,
+      "w2_CL": 1.3810212397892896,
+      "w2_V": 0.876419647828614,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r07",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 219.784,
+     "bic_reference": 267.471,
+     "reference": "WT_power",
+     "bic_lineaire": 455.469,
+     "bic_paire_R2": 231.948,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 233.922,
+     "oracle_moins_reference": -47.687,
+     "oracle_moins_lineaire": -235.685,
+     "oracle_moins_paire": -12.164,
+     "decouverte_moins_reference": -33.549,
+     "decouverte_moins_paire": 1.974,
+     "r_retenue": 0.9895632164559232,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9042,
+     "base_lineaire_cv_r2": 0.8919,
+     "reseau_bat_base": true,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 7.4,
+     "modes_ecartes_gradient": 4,
+     "S0": {
+      "KA": 1.1395734271931397,
+      "CL": 0.5313151979959337,
+      "V": 7.922593549315836,
+      "w2_KA": 0.15492777649852707,
+      "w2_CL": 2.4908357685268427,
+      "w2_V": 1.3193830130372957,
+      "sigma_prop": 0.14425653833605612,
+      "sigma_add": 5.5802981991534965e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.651001179863714,
+      "V": 7.411034034115269,
+      "w2_KA": 0.16,
+      "w2_CL": 2.152454027778655,
+      "w2_V": 1.2739400310303124,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r08",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 259.074,
+     "bic_reference": 311.414,
+     "reference": "WT_power",
+     "bic_lineaire": 495.008,
+     "bic_paire_R2": 265.979,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 274.319,
+     "oracle_moins_reference": -52.34,
+     "oracle_moins_lineaire": -235.934,
+     "oracle_moins_paire": -6.906,
+     "decouverte_moins_reference": -37.095,
+     "decouverte_moins_paire": 8.34,
+     "r_retenue": 0.9938621948580114,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9065,
+     "base_lineaire_cv_r2": 0.9214,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 2.0,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.2066674796491552,
+      "CL": 0.8068094854674358,
+      "V": 9.541592944762222,
+      "w2_KA": 0.15011521878026837,
+      "w2_CL": 1.6933906953415685,
+      "w2_V": 1.1567394293498303,
+      "sigma_prop": 0.1425565765777437,
+      "sigma_add": 4.905929538034724e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.8728249061139666,
+      "V": 9.541007106281443,
+      "w2_KA": 0.16,
+      "w2_CL": 1.6685624765603497,
+      "w2_V": 1.0907932670466438,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r09",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 92.528,
+     "bic_reference": 140.526,
+     "reference": "WT_power",
+     "bic_lineaire": 299.994,
+     "bic_paire_R2": 93.295,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 106.581,
+     "oracle_moins_reference": -47.998,
+     "oracle_moins_lineaire": -207.466,
+     "oracle_moins_paire": -0.767,
+     "decouverte_moins_reference": -33.946,
+     "decouverte_moins_paire": 13.285,
+     "r_retenue": 0.9958644476598703,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8285,
+     "base_lineaire_cv_r2": 0.867,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.0,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.105917094404678,
+      "CL": 0.7463942931557952,
+      "V": 8.593466472752546,
+      "w2_KA": 0.16054643927569662,
+      "w2_CL": 1.683717915488527,
+      "w2_V": 1.0451136912427974,
+      "sigma_prop": 0.1349031414102749,
+      "sigma_add": 0.00557897220388813
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.7899178954678495,
+      "V": 8.250548408257947,
+      "w2_KA": 0.16,
+      "w2_CL": 1.58555485837927,
+      "w2_V": 0.9500535796697729,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r10",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 166.387,
+     "bic_reference": 233.276,
+     "reference": "WT_power",
+     "bic_lineaire": 430.334,
+     "bic_paire_R2": 178.34,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 192.487,
+     "oracle_moins_reference": -66.889,
+     "oracle_moins_lineaire": -263.947,
+     "oracle_moins_paire": -11.953,
+     "decouverte_moins_reference": -40.788,
+     "decouverte_moins_paire": 14.147,
+     "r_retenue": 0.994432200856178,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.921,
+     "base_lineaire_cv_r2": 0.9281,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.7,
+     "modes_ecartes_gradient": 3,
+     "S0": {
+      "KA": 1.0661646631667807,
+      "CL": 0.6056717896716706,
+      "V": 7.999924411183355,
+      "w2_KA": 0.12308665558486724,
+      "w2_CL": 2.1107127889179855,
+      "w2_V": 1.3225670873148312,
+      "sigma_prop": 0.14144315378247949,
+      "sigma_add": 4.936115104733893e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.7050974306969157,
+      "V": 7.934104563996122,
+      "w2_KA": 0.16,
+      "w2_CL": 2.0430660389146214,
+      "w2_V": 1.2489708963377324,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r11",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 77.561,
+     "bic_reference": 119.959,
+     "reference": "WT_power",
+     "bic_lineaire": 285.012,
+     "bic_paire_R2": 81.81,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 99.064,
+     "oracle_moins_reference": -42.398,
+     "oracle_moins_lineaire": -207.451,
+     "oracle_moins_paire": -4.249,
+     "decouverte_moins_reference": -20.895,
+     "decouverte_moins_paire": 17.254,
+     "r_retenue": 0.9901416391610502,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8733,
+     "base_lineaire_cv_r2": 0.9233,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.1,
+     "modes_ecartes_gradient": 12,
+     "S0": {
+      "KA": 1.0761827246796827,
+      "CL": 0.688577028854009,
+      "V": 9.210706331353968,
+      "w2_KA": 0.2041669358958248,
+      "w2_CL": 2.0294677046883303,
+      "w2_V": 1.1046193330826433,
+      "sigma_prop": 0.13427658195891734,
+      "sigma_add": 6.32122255589376e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.8143023210096803,
+      "V": 8.857306473184643,
+      "w2_KA": 0.16,
+      "w2_CL": 1.6572997392670648,
+      "w2_V": 1.0730660226590116,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r12",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 227.096,
+     "bic_reference": 275.105,
+     "reference": "WT_power",
+     "bic_lineaire": 429.268,
+     "bic_paire_R2": 242.134,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 265.066,
+     "oracle_moins_reference": -48.008,
+     "oracle_moins_lineaire": -202.171,
+     "oracle_moins_paire": -15.037,
+     "decouverte_moins_reference": -10.038,
+     "decouverte_moins_paire": 22.933,
+     "r_retenue": 0.9914651477026682,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8897,
+     "base_lineaire_cv_r2": 0.8853,
+     "reseau_bat_base": true,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.0,
+     "modes_ecartes_gradient": 5,
+     "S0": {
+      "KA": 1.1158130270585584,
+      "CL": 0.545843408703832,
+      "V": 7.38628393573304,
+      "w2_KA": 0.16976377214963867,
+      "w2_CL": 1.8420216015245705,
+      "w2_V": 1.059334270788822,
+      "sigma_prop": 0.1372126776594696,
+      "sigma_add": 4.5493923818346126e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6631475312183271,
+      "V": 7.350378301782097,
+      "w2_KA": 0.16,
+      "w2_CL": 1.701045463722172,
+      "w2_V": 1.0324482302906057,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r13",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 262.623,
+     "bic_reference": 288.057,
+     "reference": "WT_power",
+     "bic_lineaire": 461.711,
+     "bic_paire_R2": 251.491,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 273.653,
+     "oracle_moins_reference": -25.434,
+     "oracle_moins_lineaire": -199.088,
+     "oracle_moins_paire": 11.132,
+     "decouverte_moins_reference": -14.404,
+     "decouverte_moins_paire": 22.162,
+     "r_retenue": 0.9906263581364553,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8593,
+     "base_lineaire_cv_r2": 0.8851,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.3,
+     "modes_ecartes_gradient": 3,
+     "S0": {
+      "KA": 1.1260319501645786,
+      "CL": 0.526378243083155,
+      "V": 7.3882755133433395,
+      "w2_KA": 0.22948205004704864,
+      "w2_CL": 2.0121357178118506,
+      "w2_V": 1.0987715262161961,
+      "sigma_prop": 0.14835685208467525,
+      "sigma_add": 5.539891407983899e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6474273148430912,
+      "V": 7.124643309183528,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7536436614882274,
+      "w2_V": 1.0141262577363328,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r14",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 239.659,
+     "bic_reference": 297.464,
+     "reference": "WT_power",
+     "bic_lineaire": 491.124,
+     "bic_paire_R2": 223.807,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 245.476,
+     "oracle_moins_reference": -57.805,
+     "oracle_moins_lineaire": -251.465,
+     "oracle_moins_paire": 15.852,
+     "decouverte_moins_reference": -51.988,
+     "decouverte_moins_paire": 21.669,
+     "r_retenue": 0.9944552312331938,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9042,
+     "base_lineaire_cv_r2": 0.9203,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 9.2,
+     "modes_ecartes_gradient": 4,
+     "S0": {
+      "KA": 1.0410206030150815,
+      "CL": 0.5067255424915086,
+      "V": 7.366882042771303,
+      "w2_KA": 0.20098677845314317,
+      "w2_CL": 2.5622949954330405,
+      "w2_V": 1.4009375249025007,
+      "sigma_prop": 0.1399632846152879,
+      "sigma_add": 4.424926828857891e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6381577422774963,
+      "V": 7.354041153129416,
+      "w2_KA": 0.16,
+      "w2_CL": 2.132517620251349,
+      "w2_V": 1.2600324201871995,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r15",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 147.113,
+     "bic_reference": 191.019,
+     "reference": "WT_power",
+     "bic_lineaire": 375.136,
+     "bic_paire_R2": 142.39,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 150.619,
+     "oracle_moins_reference": -43.906,
+     "oracle_moins_lineaire": -228.023,
+     "oracle_moins_paire": 4.723,
+     "decouverte_moins_reference": -40.399,
+     "decouverte_moins_paire": 8.23,
+     "r_retenue": 0.9973993524462298,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.911,
+     "base_lineaire_cv_r2": 0.9348,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 2.2,
+     "modes_ecartes_gradient": 4,
+     "S0": {
+      "KA": 1.1764361633208797,
+      "CL": 0.6151794420833021,
+      "V": 8.28979916197127,
+      "w2_KA": 0.11305735237592647,
+      "w2_CL": 2.096778398439341,
+      "w2_V": 1.3561216989410123,
+      "sigma_prop": 0.13629675710533803,
+      "sigma_add": 4.1301603097344e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6937401123123663,
+      "V": 7.896097610996911,
+      "w2_KA": 0.16,
+      "w2_CL": 2.107774422790377,
+      "w2_V": 1.263581049911065,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r16",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 204.671,
+     "bic_reference": 247.796,
+     "reference": "WT_power",
+     "bic_lineaire": 442.706,
+     "bic_paire_R2": 195.034,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 223.486,
+     "oracle_moins_reference": -43.125,
+     "oracle_moins_lineaire": -238.035,
+     "oracle_moins_paire": 9.637,
+     "decouverte_moins_reference": -24.31,
+     "decouverte_moins_paire": 28.452,
+     "r_retenue": 0.9871602565696926,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9044,
+     "base_lineaire_cv_r2": 0.9286,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 7.4,
+     "modes_ecartes_gradient": 1,
+     "S0": {
+      "KA": 1.153658100451146,
+      "CL": 0.6128281569369382,
+      "V": 7.8019953396309925,
+      "w2_KA": 0.20034612092760978,
+      "w2_CL": 2.2643448990940827,
+      "w2_V": 1.2935177894015901,
+      "sigma_prop": 0.13992535988251814,
+      "sigma_add": 0.013579840678752017
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6863141885116192,
+      "V": 7.667939026355978,
+      "w2_KA": 0.16,
+      "w2_CL": 1.8947070190777089,
+      "w2_V": 1.1251815462022983,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r17",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 156.079,
+     "bic_reference": 177.214,
+     "reference": "WT_power",
+     "bic_lineaire": 371.707,
+     "bic_paire_R2": 156.012,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 166.807,
+     "oracle_moins_reference": -21.134,
+     "oracle_moins_lineaire": -215.628,
+     "oracle_moins_paire": 0.067,
+     "decouverte_moins_reference": -10.406,
+     "decouverte_moins_paire": 10.795,
+     "r_retenue": 0.9842437166340198,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.906,
+     "base_lineaire_cv_r2": 0.924,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.1,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.2095010398087929,
+      "CL": 0.8157962204243537,
+      "V": 9.85392758395,
+      "w2_KA": 0.1372439193306792,
+      "w2_CL": 2.091476267700863,
+      "w2_V": 1.0879604016025743,
+      "sigma_prop": 0.1372063972884831,
+      "sigma_add": 0.001559519458424646
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.8805527823777168,
+      "V": 9.52018760369221,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7805188138408032,
+      "w2_V": 1.070911467311673,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r18",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 153.524,
+     "bic_reference": 189.698,
+     "reference": "WT_power",
+     "bic_lineaire": 365.311,
+     "bic_paire_R2": 138.641,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 166.983,
+     "oracle_moins_reference": -36.174,
+     "oracle_moins_lineaire": -211.787,
+     "oracle_moins_paire": 14.883,
+     "decouverte_moins_reference": -22.715,
+     "decouverte_moins_paire": 28.341,
+     "r_retenue": 0.9905242034728642,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8483,
+     "base_lineaire_cv_r2": 0.8929,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.9,
+     "modes_ecartes_gradient": 3,
+     "S0": {
+      "KA": 1.1792283861224113,
+      "CL": 0.599040116507228,
+      "V": 8.554446932538953,
+      "w2_KA": 0.15591032366268093,
+      "w2_CL": 1.828247542186888,
+      "w2_V": 1.169707026294252,
+      "sigma_prop": 0.14408063900085488,
+      "sigma_add": 4.6060283968056245e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.693913145967175,
+      "V": 7.8230614319743985,
+      "w2_KA": 0.16,
+      "w2_CL": 1.8205658257373782,
+      "w2_V": 1.1437340555678446,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r19",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 234.517,
+     "bic_reference": 268.886,
+     "reference": "WT_power",
+     "bic_lineaire": 421.404,
+     "bic_paire_R2": 250.448,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 258.406,
+     "oracle_moins_reference": -34.369,
+     "oracle_moins_lineaire": -186.887,
+     "oracle_moins_paire": -15.93,
+     "decouverte_moins_reference": -10.481,
+     "decouverte_moins_paire": 7.958,
+     "r_retenue": 0.992586826792925,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8673,
+     "base_lineaire_cv_r2": 0.8698,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.4,
+     "modes_ecartes_gradient": 0,
+     "S0": {
+      "KA": 1.1651906977188282,
+      "CL": 0.7808181335982902,
+      "V": 9.259009063200905,
+      "w2_KA": 0.09446856320824783,
+      "w2_CL": 1.367473109992473,
+      "w2_V": 0.8815892265724428,
+      "sigma_prop": 0.14418661244563621,
+      "sigma_add": 0.02997126523015819
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.8634670640878901,
+      "V": 8.983958523183347,
+      "w2_KA": 0.16,
+      "w2_CL": 1.3625161753519193,
+      "w2_V": 0.8521447208127976,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4a_r20",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 281.437,
+     "bic_reference": 339.655,
+     "reference": "WT_power",
+     "bic_lineaire": 545.67,
+     "bic_paire_R2": 294.629,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 312.193,
+     "oracle_moins_reference": -58.218,
+     "oracle_moins_lineaire": -264.233,
+     "oracle_moins_paire": -13.192,
+     "decouverte_moins_reference": -27.461,
+     "decouverte_moins_paire": 17.565,
+     "r_retenue": 0.9949458468724602,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9326,
+     "base_lineaire_cv_r2": 0.9375,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.2,
+     "modes_ecartes_gradient": 8,
+     "S0": {
+      "KA": 1.1392232816868577,
+      "CL": 0.5278979244912094,
+      "V": 7.487804816891013,
+      "w2_KA": 0.1864104931007102,
+      "w2_CL": 2.6914833288560445,
+      "w2_V": 1.4076314859421901,
+      "sigma_prop": 0.1426811099628071,
+      "sigma_add": 0.0019902279478358174
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6290777797509837,
+      "V": 7.398026014815809,
+      "w2_KA": 0.16,
+      "w2_CL": 2.322109785170943,
+      "w2_V": 1.3335540479464554,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    }
+   ]
+  },
+  "F4b": {
+   "qualification": "18/20",
+   "qualifie": true,
+   "oracle_bat_reference_de_plus_de_6": 18,
+   "oracle_bat_lineaire_de_plus_de_6": 20,
+   "oracle_bat_paire_de_plus_de_6": 5,
+   "decouverte_bat_paire_de_plus_de_6": 0,
+   "mediane_ic95": {
+    "oracle_moins_reference": [
+     -16.95,
+     [
+      -26.28,
+      -11.97
+     ]
+    ],
+    "oracle_moins_lineaire": [
+     -184.06,
+     [
+      -190.89,
+      -179.09
+     ]
+    ],
+    "oracle_moins_paire": [
+     -1.62,
+     [
+      -4.59,
+      3.56
+     ]
+    ],
+    "decouverte_moins_reference": [
+     -5.82,
+     [
+      -11.07,
+      -0.66
+     ]
+    ],
+    "decouverte_moins_paire": [
+     10.61,
+     [
+      5.26,
+      15.71
+     ]
+    ]
+   },
+   "reseau_bat_base": "1/20",
+   "reseau_cv_r2_median": 0.91,
+   "base_lineaire_cv_r2_median": 0.92,
+   "arrets_porte": 0,
+   "retrecissement_eta_CL_median_pct": 5.2,
+   "modes_ecartes_median": 5.0,
+   "S0_median": {
+    "KA": 1.1164,
+    "CL": 0.4719,
+    "V": 6.0452,
+    "w2_KA": 0.1566,
+    "w2_CL": 1.8571,
+    "w2_V": 0.9388,
+    "sigma_prop": 0.1361,
+    "sigma_add": 0.0
+   },
+   "verite_echelle_S0_median": {
+    "KA": 1.1,
+    "CL": 0.5283,
+    "V": 5.9436,
+    "w2_KA": 0.16,
+    "w2_CL": 1.779,
+    "w2_V": 0.8739,
+    "sigma_prop": 0.15,
+    "sigma_add": 0.01
+   },
+   "repliques": [
+    {
+     "jeu": "F4b_r01",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 179.807,
+     "bic_reference": 205.851,
+     "reference": "WT_power",
+     "bic_lineaire": 363.638,
+     "bic_paire_R2": 188.465,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 184.165,
+     "oracle_moins_reference": -26.044,
+     "oracle_moins_lineaire": -183.83,
+     "oracle_moins_paire": -8.658,
+     "decouverte_moins_reference": -21.686,
+     "decouverte_moins_paire": -4.3,
+     "r_retenue": 0.9937255214713664,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9049,
+     "base_lineaire_cv_r2": 0.9212,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 6.0,
+     "modes_ecartes_gradient": 5,
+     "S0": {
+      "KA": 1.153002253719275,
+      "CL": 0.4373108688737355,
+      "V": 5.938864174280231,
+      "w2_KA": 0.1297967017481187,
+      "w2_CL": 1.7378210771063534,
+      "w2_V": 0.9445610471865055,
+      "sigma_prop": 0.14058640876338507,
+      "sigma_add": 6.0506379521746225e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5257671369365001,
+      "V": 5.764193633544348,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7248004708584281,
+      "w2_V": 0.8197783631947011,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r02",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 148.826,
+     "bic_reference": 176.401,
+     "reference": "WT_power",
+     "bic_lineaire": 327.448,
+     "bic_paire_R2": 157.435,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 167.787,
+     "oracle_moins_reference": -27.575,
+     "oracle_moins_lineaire": -178.622,
+     "oracle_moins_paire": -8.61,
+     "decouverte_moins_reference": -8.614,
+     "decouverte_moins_paire": 10.351,
+     "r_retenue": 0.9907385288748208,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9112,
+     "base_lineaire_cv_r2": 0.9174,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.1,
+     "modes_ecartes_gradient": 7,
+     "S0": {
+      "KA": 1.1932052322543316,
+      "CL": 0.48380508861277927,
+      "V": 6.371080467143637,
+      "w2_KA": 0.1468614667281524,
+      "w2_CL": 1.745447652750357,
+      "w2_V": 0.9562560369116613,
+      "sigma_prop": 0.13507286340947372,
+      "sigma_add": 0.0006400726391467748
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.55449459443027,
+      "V": 6.12776728898482,
+      "w2_KA": 0.16,
+      "w2_CL": 1.65652851770969,
+      "w2_V": 0.8308459541473233,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r03",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 167.939,
+     "bic_reference": 194.464,
+     "reference": "WT_power",
+     "bic_lineaire": 359.328,
+     "bic_paire_R2": 170.654,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 171.408,
+     "oracle_moins_reference": -26.525,
+     "oracle_moins_lineaire": -191.388,
+     "oracle_moins_paire": -2.715,
+     "decouverte_moins_reference": -23.056,
+     "decouverte_moins_paire": 0.754,
+     "r_retenue": 0.9882691251404193,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9123,
+     "base_lineaire_cv_r2": 0.9171,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.5,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.11053491405195,
+      "CL": 0.5286668728748726,
+      "V": 6.090469491840953,
+      "w2_KA": 0.15777648701408425,
+      "w2_CL": 1.5220588903988788,
+      "w2_V": 0.8360112622233306,
+      "sigma_prop": 0.13891633648848822,
+      "sigma_add": 0.0022427584172899253
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5817715959115652,
+      "V": 6.199523358568664,
+      "w2_KA": 0.16,
+      "w2_CL": 1.5514308150269658,
+      "w2_V": 0.7409010275047068,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r04",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 109.751,
+     "bic_reference": 128.42,
+     "reference": "WT_power",
+     "bic_lineaire": 284.081,
+     "bic_paire_R2": 105.958,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 122.663,
+     "oracle_moins_reference": -18.669,
+     "oracle_moins_lineaire": -174.329,
+     "oracle_moins_paire": 3.793,
+     "decouverte_moins_reference": -5.757,
+     "decouverte_moins_paire": 16.705,
+     "r_retenue": 0.988319845544964,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9085,
+     "base_lineaire_cv_r2": 0.9239,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.4,
+     "modes_ecartes_gradient": 9,
+     "S0": {
+      "KA": 1.2182468129905935,
+      "CL": 0.6081485242465047,
+      "V": 7.486959850808801,
+      "w2_KA": 0.11932820853930175,
+      "w2_CL": 1.6921831926189115,
+      "w2_V": 0.836383239232287,
+      "sigma_prop": 0.140774941362628,
+      "sigma_add": 0.0016807337236827756
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6782288301619214,
+      "V": 7.025105789885851,
+      "w2_KA": 0.16,
+      "w2_CL": 1.6148931234996762,
+      "w2_V": 0.8019029313340514,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r05",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 177.638,
+     "bic_reference": 204.863,
+     "reference": "WT_power",
+     "bic_lineaire": 371.747,
+     "bic_paire_R2": 188.296,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 184.153,
+     "oracle_moins_reference": -27.226,
+     "oracle_moins_lineaire": -194.109,
+     "oracle_moins_paire": -10.658,
+     "decouverte_moins_reference": -20.711,
+     "decouverte_moins_paire": -4.143,
+     "r_retenue": 0.9864181147347953,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9068,
+     "base_lineaire_cv_r2": 0.9128,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.9,
+     "modes_ecartes_gradient": 5,
+     "S0": {
+      "KA": 1.1250671470737224,
+      "CL": 0.4720759945220861,
+      "V": 6.341444031837391,
+      "w2_KA": 0.1905825070537128,
+      "w2_CL": 1.8965089467622327,
+      "w2_V": 0.8834261504607378,
+      "sigma_prop": 0.13510873944799134,
+      "sigma_add": 5.84247850976561e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5884692775206591,
+      "V": 6.325268164337075,
+      "w2_KA": 0.16,
+      "w2_CL": 1.6242898078097139,
+      "w2_V": 0.8086285824156793,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r06",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 204.981,
+     "bic_reference": 231.721,
+     "reference": "WT_power",
+     "bic_lineaire": 395.373,
+     "bic_paire_R2": 200.597,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 226.467,
+     "oracle_moins_reference": -26.74,
+     "oracle_moins_lineaire": -190.393,
+     "oracle_moins_paire": 4.384,
+     "decouverte_moins_reference": -5.255,
+     "decouverte_moins_paire": 25.87,
+     "r_retenue": 0.992543984167502,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8929,
+     "base_lineaire_cv_r2": 0.9075,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 6.7,
+     "modes_ecartes_gradient": 3,
+     "S0": {
+      "KA": 1.182740061966106,
+      "CL": 0.4385842933982342,
+      "V": 5.926611871645006,
+      "w2_KA": 0.12734114007248543,
+      "w2_CL": 2.1562369032756954,
+      "w2_V": 0.9930592075361822,
+      "sigma_prop": 0.13686354885801766,
+      "sigma_add": 5.139146868236329e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5074749432126369,
+      "V": 5.772104923692066,
+      "w2_KA": 0.16,
+      "w2_CL": 1.9517303625325733,
+      "w2_V": 0.9534393913128935,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r07",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 235.98,
+     "bic_reference": 253.885,
+     "reference": "WT_power",
+     "bic_lineaire": 441.184,
+     "bic_paire_R2": 245.298,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 241.513,
+     "oracle_moins_reference": -17.905,
+     "oracle_moins_lineaire": -205.204,
+     "oracle_moins_paire": -9.318,
+     "decouverte_moins_reference": -12.372,
+     "decouverte_moins_paire": -3.785,
+     "r_retenue": 0.9964908054884785,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9083,
+     "base_lineaire_cv_r2": 0.9298,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 5.0,
+     "modes_ecartes_gradient": 7,
+     "S0": {
+      "KA": 1.0923516833757445,
+      "CL": 0.3225147973955391,
+      "V": 4.735212241202357,
+      "w2_KA": 0.1898232071849418,
+      "w2_CL": 2.6777388699240574,
+      "w2_V": 1.1241042407974509,
+      "sigma_prop": 0.13524509166259757,
+      "sigma_add": 7.553986252890671e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.38702784621253916,
+      "V": 4.813995497292067,
+      "w2_KA": 0.16,
+      "w2_CL": 2.436153776092397,
+      "w2_V": 1.1218055889105156,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r08",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 143.886,
+     "bic_reference": 154.66,
+     "reference": "WT_power",
+     "bic_lineaire": 332.202,
+     "bic_paire_R2": 148.557,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 156.002,
+     "oracle_moins_reference": -10.774,
+     "oracle_moins_lineaire": -188.316,
+     "oracle_moins_paire": -4.671,
+     "decouverte_moins_reference": 1.342,
+     "decouverte_moins_paire": 7.445,
+     "r_retenue": 0.9925087722902294,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9207,
+     "base_lineaire_cv_r2": 0.9354,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 6.1,
+     "modes_ecartes_gradient": 1,
+     "S0": {
+      "KA": 1.0863313649995463,
+      "CL": 0.40591196969742327,
+      "V": 5.54078262899129,
+      "w2_KA": 0.16762351740352874,
+      "w2_CL": 2.0970521005007323,
+      "w2_V": 1.0514756819042406,
+      "sigma_prop": 0.14247967078532728,
+      "sigma_add": 5.540931784042251e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.4598531109723697,
+      "V": 5.318351740980582,
+      "w2_KA": 0.16,
+      "w2_CL": 2.008758240384336,
+      "w2_V": 0.9594391574018184,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r09",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 217.697,
+     "bic_reference": 216.165,
+     "reference": "WT_power",
+     "bic_lineaire": 394.52,
+     "bic_paire_R2": 208.87,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "power"
+      ]
+     ],
+     "bic_decouverte": 221.262,
+     "oracle_moins_reference": 1.532,
+     "oracle_moins_lineaire": -176.823,
+     "oracle_moins_paire": 8.827,
+     "decouverte_moins_reference": 5.097,
+     "decouverte_moins_paire": 12.392,
+     "r_retenue": 0.9942146316602497,
+     "succes_notation": false,
+     "qualifie": false,
+     "reseau_cv_r2": 0.9145,
+     "base_lineaire_cv_r2": 0.9237,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.6,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.2079913965517923,
+      "CL": 0.5030571717942076,
+      "V": 5.848348698829033,
+      "w2_KA": 0.12621680803122734,
+      "w2_CL": 1.868634387299502,
+      "w2_V": 0.8613870533978436,
+      "sigma_prop": 0.13896879909993512,
+      "sigma_add": 0.0027741317108226577
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5307839960100542,
+      "V": 5.869263257685433,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7424904754210855,
+      "w2_V": 0.847669337233073,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r10",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 74.02,
+     "bic_reference": 108.747,
+     "reference": "WT_power",
+     "bic_lineaire": 302.298,
+     "bic_paire_R2": 70.692,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 95.212,
+     "oracle_moins_reference": -34.728,
+     "oracle_moins_lineaire": -228.278,
+     "oracle_moins_paire": 3.327,
+     "decouverte_moins_reference": -13.536,
+     "decouverte_moins_paire": 24.519,
+     "r_retenue": 0.9890035273269574,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9444,
+     "base_lineaire_cv_r2": 0.9487,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 3.2,
+     "modes_ecartes_gradient": 5,
+     "S0": {
+      "KA": 1.1082358839667248,
+      "CL": 0.48283793580155815,
+      "V": 6.312650963616496,
+      "w2_KA": 0.18265273949705113,
+      "w2_CL": 2.533135130830393,
+      "w2_V": 1.1942567535519355,
+      "sigma_prop": 0.13318486973219887,
+      "sigma_add": 5.0234799851691336e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5112070859592249,
+      "V": 6.017971286820487,
+      "w2_KA": 0.16,
+      "w2_CL": 2.327784500491835,
+      "w2_V": 1.145851413852704,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r11",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 254.547,
+     "bic_reference": 276.323,
+     "reference": "WT_power",
+     "bic_lineaire": 428.155,
+     "bic_paire_R2": 256.153,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 267.016,
+     "oracle_moins_reference": -21.776,
+     "oracle_moins_lineaire": -173.608,
+     "oracle_moins_paire": -1.606,
+     "decouverte_moins_reference": -9.307,
+     "decouverte_moins_paire": 10.863,
+     "r_retenue": 0.9945554689862779,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8798,
+     "base_lineaire_cv_r2": 0.9014,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 3.9,
+     "modes_ecartes_gradient": 0,
+     "S0": {
+      "KA": 1.136406290781561,
+      "CL": 0.5535247633702073,
+      "V": 6.189804056267351,
+      "w2_KA": 0.20434498891428154,
+      "w2_CL": 1.7135144103167137,
+      "w2_V": 0.8695091946378721,
+      "sigma_prop": 0.1402144599683124,
+      "sigma_add": 0.02023334596435192
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.585898109890433,
+      "V": 6.310547966716368,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7372969347755198,
+      "w2_V": 0.859751462745615,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r12",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 92.933,
+     "bic_reference": 101.918,
+     "reference": "WT_power",
+     "bic_lineaire": 275.058,
+     "bic_paire_R2": 92.579,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 95.661,
+     "oracle_moins_reference": -8.985,
+     "oracle_moins_lineaire": -182.125,
+     "oracle_moins_paire": 0.354,
+     "decouverte_moins_reference": -6.257,
+     "decouverte_moins_paire": 3.082,
+     "r_retenue": 0.9887245923316422,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8984,
+     "base_lineaire_cv_r2": 0.9314,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 7.2,
+     "modes_ecartes_gradient": 4,
+     "S0": {
+      "KA": 1.0915463036069366,
+      "CL": 0.4129345388638905,
+      "V": 5.977478861052937,
+      "w2_KA": 0.1747145256107428,
+      "w2_CL": 2.173048535116405,
+      "w2_V": 1.0846837349483465,
+      "sigma_prop": 0.13266735139705688,
+      "sigma_add": 4.03241851069383e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.49506490159034366,
+      "V": 5.6838593820722565,
+      "w2_KA": 0.16,
+      "w2_CL": 2.0397900106898024,
+      "w2_V": 0.9969028946650605,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r13",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 163.88,
+     "bic_reference": 173.925,
+     "reference": "WT_power",
+     "bic_lineaire": 335.962,
+     "bic_paire_R2": 158.22,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 168.05,
+     "oracle_moins_reference": -10.045,
+     "oracle_moins_lineaire": -172.082,
+     "oracle_moins_paire": 5.66,
+     "decouverte_moins_reference": -5.874,
+     "decouverte_moins_paire": 9.83,
+     "r_retenue": 0.9870528189218624,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9169,
+     "base_lineaire_cv_r2": 0.9147,
+     "reseau_bat_base": true,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.3,
+     "modes_ecartes_gradient": 6,
+     "S0": {
+      "KA": 1.1814237011491024,
+      "CL": 0.4617488703159448,
+      "V": 5.917212195034981,
+      "w2_KA": 0.15543477882070306,
+      "w2_CL": 1.9933141990812193,
+      "w2_V": 0.8598835517496389,
+      "sigma_prop": 0.13225622095759068,
+      "sigma_add": 0.008048047169146469
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5182778710855963,
+      "V": 5.839893249186591,
+      "w2_KA": 0.16,
+      "w2_CL": 1.8035359095268648,
+      "w2_V": 0.8875353537052232,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r14",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 224.601,
+     "bic_reference": 239.108,
+     "reference": "WT_power",
+     "bic_lineaire": 406.652,
+     "bic_paire_R2": 229.106,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "exp"
+      ]
+     ],
+     "bic_decouverte": 247.546,
+     "oracle_moins_reference": -14.506,
+     "oracle_moins_lineaire": -182.051,
+     "oracle_moins_paire": -4.505,
+     "decouverte_moins_reference": 8.439,
+     "decouverte_moins_paire": 18.44,
+     "r_retenue": 0.9892933148589951,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9201,
+     "base_lineaire_cv_r2": 0.927,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.2,
+     "modes_ecartes_gradient": 8,
+     "S0": {
+      "KA": 1.1776087159680786,
+      "CL": 0.47172973478899854,
+      "V": 6.107189662367095,
+      "w2_KA": 0.10887257439443015,
+      "w2_CL": 1.7842200318898145,
+      "w2_V": 0.9137141618127128,
+      "sigma_prop": 0.14191025570416357,
+      "sigma_add": 1.1829563721526329e-08
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5431368712247571,
+      "V": 6.053931699881168,
+      "w2_KA": 0.16,
+      "w2_CL": 1.8099592959838824,
+      "w2_V": 0.8878531127602084,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r15",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 178.371,
+     "bic_reference": 221.227,
+     "reference": "WT_power",
+     "bic_lineaire": 376.872,
+     "bic_paire_R2": 193.373,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 188.746,
+     "oracle_moins_reference": -42.856,
+     "oracle_moins_lineaire": -198.501,
+     "oracle_moins_paire": -15.002,
+     "decouverte_moins_reference": -32.482,
+     "decouverte_moins_paire": -4.628,
+     "r_retenue": 0.9952040693323237,
+     "succes_notation": true,
+     "qualifie": true,
+     "reseau_cv_r2": 0.907,
+     "base_lineaire_cv_r2": 0.9198,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 3.9,
+     "modes_ecartes_gradient": 9,
+     "S0": {
+      "KA": 1.11907999911825,
+      "CL": 0.5005711967529254,
+      "V": 6.589392321462272,
+      "w2_KA": 0.12063528354674315,
+      "w2_CL": 1.8455938221830372,
+      "w2_V": 0.9673309039159668,
+      "sigma_prop": 0.13915059940392277,
+      "sigma_add": 0.004269566444873108
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5856768983670777,
+      "V": 6.404362617321648,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7769723782791285,
+      "w2_V": 0.8753888744262657,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r16",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 173.956,
+     "bic_reference": 176.944,
+     "reference": "WT_power",
+     "bic_lineaire": 359.813,
+     "bic_paire_R2": 175.601,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 183.438,
+     "oracle_moins_reference": -2.987,
+     "oracle_moins_lineaire": -185.856,
+     "oracle_moins_paire": -1.644,
+     "decouverte_moins_reference": 6.494,
+     "decouverte_moins_paire": 7.837,
+     "r_retenue": 0.9864280189707706,
+     "succes_notation": false,
+     "qualifie": false,
+     "reseau_cv_r2": 0.912,
+     "base_lineaire_cv_r2": 0.9256,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.6,
+     "modes_ecartes_gradient": 1,
+     "S0": {
+      "KA": 1.0548197701823852,
+      "CL": 0.4155848923713719,
+      "V": 5.523603376921607,
+      "w2_KA": 0.14570539043645386,
+      "w2_CL": 1.9035601509355118,
+      "w2_V": 1.104444878227691,
+      "sigma_prop": 0.13530029928181694,
+      "sigma_add": 0.01924515738360562
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.48501848481177534,
+      "V": 5.466396372528091,
+      "w2_KA": 0.16,
+      "w2_CL": 2.005352391205396,
+      "w2_V": 0.9404612169819311,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r17",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 108.432,
+     "bic_reference": 121.607,
+     "reference": "WT_power",
+     "bic_lineaire": 292.731,
+     "bic_paire_R2": 104.42,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 120.724,
+     "oracle_moins_reference": -13.175,
+     "oracle_moins_lineaire": -184.299,
+     "oracle_moins_paire": 4.012,
+     "decouverte_moins_reference": -0.883,
+     "decouverte_moins_paire": 16.304,
+     "r_retenue": 0.986003559346031,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.8971,
+     "base_lineaire_cv_r2": 0.9106,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.9,
+     "modes_ecartes_gradient": 8,
+     "S0": {
+      "KA": 1.0810198957710186,
+      "CL": 0.5323064784066731,
+      "V": 6.517582412753522,
+      "w2_KA": 0.16323147271268132,
+      "w2_CL": 1.7902246958567545,
+      "w2_V": 0.8899294461310218,
+      "sigma_prop": 0.14205832973881444,
+      "sigma_add": 6.773033421043978e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.6042738435571965,
+      "V": 6.381201512962136,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7015041080974318,
+      "w2_V": 0.8182061488616552,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r18",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 69.956,
+     "bic_reference": 85.949,
+     "reference": "WT_power",
+     "bic_lineaire": 269.984,
+     "bic_paire_R2": 72.811,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 87.919,
+     "oracle_moins_reference": -15.993,
+     "oracle_moins_lineaire": -200.028,
+     "oracle_moins_paire": -2.855,
+     "decouverte_moins_reference": 1.97,
+     "decouverte_moins_paire": 15.107,
+     "r_retenue": 0.994982092277227,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9153,
+     "base_lineaire_cv_r2": 0.9353,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 4.6,
+     "modes_ecartes_gradient": 4,
+     "S0": {
+      "KA": 1.0981474956143378,
+      "CL": 0.4531567353088672,
+      "V": 5.999846395865759,
+      "w2_KA": 0.16015403066824294,
+      "w2_CL": 1.7433408752373236,
+      "w2_V": 0.9329701650463719,
+      "sigma_prop": 0.13508134269737151,
+      "sigma_add": 0.002968271576712867
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.5025691867824903,
+      "V": 5.715744235107449,
+      "w2_KA": 0.16,
+      "w2_CL": 1.7810410397853382,
+      "w2_V": 0.8723238956660073,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r19",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 118.596,
+     "bic_reference": 132.982,
+     "reference": "WT_power",
+     "bic_lineaire": 298.156,
+     "bic_paire_R2": 115.615,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 132.0,
+     "oracle_moins_reference": -14.386,
+     "oracle_moins_lineaire": -179.56,
+     "oracle_moins_paire": 2.981,
+     "decouverte_moins_reference": -0.982,
+     "decouverte_moins_paire": 16.386,
+     "r_retenue": 0.9944179053770476,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.9002,
+     "base_lineaire_cv_r2": 0.9205,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 8.1,
+     "modes_ecartes_gradient": 3,
+     "S0": {
+      "KA": 1.1136327419893965,
+      "CL": 0.3619281691017361,
+      "V": 5.453441581519267,
+      "w2_KA": 0.19368521183940726,
+      "w2_CL": 2.172598941481639,
+      "w2_V": 1.0471698004834906,
+      "sigma_prop": 0.12988646753493036,
+      "sigma_add": 6.476802251555609e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.43952705436404715,
+      "V": 5.188190643629991,
+      "w2_KA": 0.16,
+      "w2_CL": 1.9854663875952583,
+      "w2_V": 0.9476346290681628,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    },
+    {
+     "jeu": "F4b_r20",
+     "n_sujets": 120,
+     "bic_oracle_3_constantes": 49.362,
+     "bic_reference": 56.861,
+     "reference": "WT_power",
+     "bic_lineaire": 168.229,
+     "bic_paire_R2": 43.445,
+     "paire_R2": [
+      [
+       "WT",
+       "power"
+      ],
+      [
+       "PMA",
+       "linear"
+      ]
+     ],
+     "bic_decouverte": 56.431,
+     "oracle_moins_reference": -7.499,
+     "oracle_moins_lineaire": -118.867,
+     "oracle_moins_paire": 5.917,
+     "decouverte_moins_reference": -0.429,
+     "decouverte_moins_paire": 12.986,
+     "r_retenue": 0.9923641518808363,
+     "succes_notation": false,
+     "qualifie": true,
+     "reseau_cv_r2": 0.7936,
+     "base_lineaire_cv_r2": 0.8249,
+     "reseau_bat_base": false,
+     "arret_porte": null,
+     "retrecissement_eta_CL_pct": 3.8,
+     "modes_ecartes_gradient": 2,
+     "S0": {
+      "KA": 1.109660124212216,
+      "CL": 0.6677737281496975,
+      "V": 7.499026366132531,
+      "w2_KA": 0.13218023257972866,
+      "w2_CL": 1.1682656722603484,
+      "w2_V": 0.6460172587314559,
+      "sigma_prop": 0.1321460316960088,
+      "sigma_add": 4.469044393494318e-09
+     },
+     "verite_echelle_S0": {
+      "KA": 1.1,
+      "CL": 0.7404117324730798,
+      "V": 7.395821856101977,
+      "w2_KA": 0.16,
+      "w2_CL": 1.0451436283392246,
+      "w2_V": 0.5639975009282839,
+      "sigma_prop": 0.15,
+      "sigma_add": 0.01
+     }
+    }
+   ]
+  }
+ }
+}

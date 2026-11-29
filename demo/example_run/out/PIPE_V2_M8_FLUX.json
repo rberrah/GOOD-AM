@@ -1,0 +1,30 @@
+{
+    "note": "diagnostic post-hoc uniquement; aucune modification de structure",
+    "stage": "M8",
+    "basis": "native_residuals_lasso_distillation",
+    "max_abs_relative_ires": 0.2882765102656603,
+    "engine": "saemude",
+    "min_ipred_abs": 1.0e-6,
+    "kind": "posthoc_flux_screen",
+    "mean_abs_relative_ires": 0.07149900095892693,
+    "reinjected": false,
+    "expression": "0",
+    "status": "no_signal",
+    "trainable_ude": false,
+    "r2": 0,
+    "nonlinear_detected": false,
+    "mm_axis_examined": "teste_par_m7",
+    "target_flux": "elimination",
+    "schema_version": "pillar_b_m8_flux_v0.1",
+    "terms": [
+    ],
+    "n_points": 360,
+    "source_fit": {
+        "bic": -3100.0245953758003,
+        "residual_error": "proportional",
+        "iov": false,
+        "structure": "1cmt_oral_Ffix",
+        "converged": true,
+        "n_covariate_effects": 0
+    }
+}

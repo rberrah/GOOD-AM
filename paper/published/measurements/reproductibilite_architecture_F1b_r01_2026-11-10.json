@@ -1,0 +1,183 @@
+{
+ "clinical_use": false,
+ "research_poc_only": true,
+ "date": "2026-11-10",
+ "lane": "B v1.7, étape 0 (demande d'O)",
+ "question": "L'environnement PySR restauré après l'incident du 09/11 (julia_env réécrit sous Julia 1.13.3) rend-il le run publié F1b_r01 ?",
+ "environnement_restaure": {
+  "job": 1749911,
+  "julia": "1.10.9",
+  "pysr": "1.5.10 (métadonnées)",
+  "SymbolicRegression": "1.11.3",
+  "DynamicExpressions": "1.10.4",
+  "PythonCall": "0.9.26",
+  "Optim": "1.13.3",
+  "manifest": "docs/pillar_b_measurements/pysr_julia_env_2026-11-10/Manifest.toml (copie de .venv_pysr/julia_env/Manifest.toml après le job 1749911)",
+  "contraintes_juliapkg": "pysr 1.5.10 : SymbolicRegression ~1.11.0 ; juliacall : PythonCall =0.9.26",
+  "fumee_nn_pysr_smoke": "PASS (|r| FM 0.9973, job 1749911)",
+  "garde": ".venv_pysr/lib/python3.10/site-packages/zz_pkdt_juliapkg_exe.pth impose PYTHON_JULIAPKG_EXE (non suivi par Git)"
+ },
+ "run_publie": {
+  "job": "1740803_8",
+  "noeud": "yaga-8",
+  "cpu": "Intel Xeon 4214R (Cascade Lake)",
+  "partition": "gold-umr1248-rtx6000",
+  "fils": "OPENBLAS_NUM_THREADS=OMP_NUM_THREADS=1",
+  "commit": "ff096a8d",
+  "sbatch": "/nfs/scratch/berrap03/_chk/v167/f1_n120.sbatch",
+  "pysr": "parallelism=serial, deterministic=True, random_state=1",
+  "nn_cv_r2": 0.6107679467718223,
+  "noeuds_campagnes_publiees": {
+   "F1 n120 (1740803)": {
+    "yaga-6": "cpu_intel_4214r",
+    "yaga-7": "cpu_intel_4214r",
+    "yaga-8": "cpu_intel_4214r",
+    "yaga-10": "cpu_intel_4214r",
+    "yaga-15": "cpu_intel_4214r"
+   },
+   "F4 (1747573, 1747574, oracle 1747649)": {
+    "yaga-2": "cpu_intel_4214r",
+    "yaga-9": "cpu_intel_4214r",
+    "yaga-13": "cpu_intel_4214r"
+   },
+   "lu": "sacct -o NodeList + scontrol show node (AvailableFeatures), 10/11"
+  }
+ },
+ "mesures": [
+  {
+   "job": "1740803_8",
+   "role": "run publié",
+   "noeud": "yaga-8",
+   "cpu": "cpu_intel_4214r",
+   "quoi": "chaîne complète",
+   "nn_cv_r2": "0.6107679467718223",
+   "ya_sha256": "non enregistré à l'époque",
+   "equations_identiques": "référence"
+  },
+  {
+   "job": 1749913,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "chaîne complète, fils non réglés",
+   "nn_cv_r2": "0.6107293490236381",
+   "ya_sha256": "non capturé (run_f1_discovery.py)",
+   "front_sha256": "non calculé",
+   "equations_identiques": "0/12 (complexités 1-15 réunies)"
+  },
+  {
+   "job": 1749914,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "réseau, 1 fil, run 1",
+   "nn_cv_r2": "0.6107293490236381",
+   "ya_sha256": "44b87dd4aa9c4a0f"
+  },
+  {
+   "job": 1749914,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "réseau, 1 fil, run 2",
+   "nn_cv_r2": "0.6107293490236381",
+   "ya_sha256": "44b87dd4aa9c4a0f"
+  },
+  {
+   "job": 1749914,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "réseau, fils libres, run 3",
+   "nn_cv_r2": "0.6107293490236381",
+   "ya_sha256": "44b87dd4aa9c4a0f"
+  },
+  {
+   "job": 1749914,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "réseau, fils libres, run 4",
+   "nn_cv_r2": "0.6107293490236381",
+   "ya_sha256": "44b87dd4aa9c4a0f"
+  },
+  {
+   "job": 1749914,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "PySR run 1 sur ya 44b87dd4",
+   "front_sha256": "48d829c13a78cc7e",
+   "equations_identiques": "0/11"
+  },
+  {
+   "job": 1749914,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "PySR run 2 (processus séparé) sur ya 44b87dd4",
+   "front_sha256": "48d829c13a78cc7e",
+   "equations_identiques": "0/11"
+  },
+  {
+   "job": 1749915,
+   "noeud": "yaga-8",
+   "cpu": "cpu_intel_4214r",
+   "quoi": "réseau, 1 fil",
+   "nn_cv_r2": "0.6107679467718223",
+   "ya_sha256": "6e024cc94ba204d6"
+  },
+  {
+   "job": 1749915,
+   "noeud": "yaga-8",
+   "cpu": "cpu_intel_4214r",
+   "quoi": "PySR sur ya 6e024cc9",
+   "front_sha256": "90001928d1a83873",
+   "equations_identiques": "11/11",
+   "publiee_c11_revient": true
+  },
+  {
+   "job": 1749929,
+   "noeud": "yaga-16",
+   "cpu": "cpu_amd_7343",
+   "quoi": "PySR sur ya 6e024cc9 (entrée de yaga-8)",
+   "front_sha256": "1e57fef39715b823",
+   "equations_identiques": "0/11"
+  }
+ ],
+ "verdict": "La découverte est déterministe à graine ET à architecture CPU fixées : sur yaga-8 l'environnement restauré rend le run publié équation pour équation (11/11, expression 0.699·(0.0262·WT − HT − 0.384·sex) comprise). D'une architecture à l'autre, le réseau (scikit-learn L-BFGS) ET PySR divergent chacun ; le nombre de fils BLAS ne change rien.",
+ "incertain": "voir ecarts_cache_06_11",
+ "consequence": "Tout rejeu comparé à F1 publié doit tourner sur --constraint=cpu_intel_4214r ; les phrases « deterministic » de l'article sont à préciser par O/propriétaire (non modifiées ici).",
+ "outils": [
+  "scripts/slurm/pysr_julia_env_rebuild.sbatch",
+  "scripts/slurm/pysr_env_verify.sbatch",
+  "scripts/slurm/repro_f1_couches.sbatch",
+  "scripts/pillar_b/repro_f1_couches.py",
+  "scripts/pillar_b/sonde_caches_julia.jl"
+ ],
+ "reglages_d_appel_lus": {
+  "source": "src/pkdt/pillar_b/discovery/nn_pysr_covariates.py (run_pysr, _mlp) ; scripts/pillar_b/run_f1_discovery.py",
+  "pysr": {
+   "parallelism": "serial",
+   "deterministic": true,
+   "random_state": "replicat du jeu (1 pour F1b_r01)",
+   "niterations": 200,
+   "maxsize": 20
+  },
+  "reseau": "MLPRegressor(activation=tanh, solver=lbfgs, max_iter=2000, random_state=graine), graines 0-4, grille de 7 configurations ; retenu (16, 16), alpha 1.0",
+  "fils_run_publie": "OPENBLAS_NUM_THREADS=1, OMP_NUM_THREADS=1, MKL non posé ; juliacall 1 fil (défaut)",
+  "fils_rejeux": "1749914 : 2 runs à 1 fil (OMP, OPENBLAS, MKL), 2 sans réglage ; 1749915 et 1749929 : 1 fil"
+ },
+ "denominateurs": "11 = complexités ≤ 15 portant une équation dans le publié (la complexité 1 rejetée « z constant » y est comptée car son équation est écrite) ; 12 = union des complexités publiées et rejouées en 1749913 (le rejeu a une 6, le publié une 10).",
+ "sorties": "artifacts/pillar_b_discovery/repro_f1b_r01/{1749914_meme_noeud,1749915_publie}/ ; artifacts/pillar_b_discovery/pysr_julia_env/{1749911,1749913}/ (non suivis par Git)",
+ "ecarts_cache_06_11": {
+  "cache": "~/.julia/compiled/v1.10/SymbolicRegression/X2eIS_F7hCg.ji (06/11 11:24, SR 1.11.3)",
+  "ecarts_au_manifest_restaure": {
+   "ConstructionBase": "1.6.0 → 1.6.1",
+   "DifferentiationInterface": "0.7.21 → 0.7.22",
+   "DynamicQuantities": "1.13.0 → 1.14.0",
+   "LogExpFunctions": "1.0.3 → 1.0.4",
+   "Missings": "1.2.0 → 1.2.1",
+   "StaticArraysCore": "1.4.4 → 1.4.5"
+  },
+  "indetermines": [
+   "DynamicExpressions",
+   "Optim",
+   "LineSearches"
+  ],
+  "reserve": "Aucun cache ne prouve ce que le run du 07/11 a chargé ; la fermeture de la sonde est partielle (fermetures dans docs/pillar_b_measurements/pysr_julia_env_2026-11-10/fermeture_*.txt). Le 11/11 sur yaga-8 montre seulement que ces écarts sont sans effet sur ce jeu."
+ }
+}

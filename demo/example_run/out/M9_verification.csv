@@ -1,0 +1,26 @@
+gate,status,value,threshold,message
+model_state,pass,40/360,"n_subjects>0,n_obs>0",taille du jeu dans l'état
+parameter_vector,pass,"params=3, theta=3","same length, finite",vecteur theta final cohérent
+objective,pass,-3140.685841683722,finite,diagnostic numérique présent
+BIC,pass,-3099.483113463571,finite,diagnostic numérique présent
+AIC,pass,-3126.685841683722,finite,diagnostic numérique présent
+fit_converged,pass,true,true,critère de convergence du moteur
+rse,pass,4.939504814615976,<=100.0%,RSE max theta/beta disponible pour qualification
+covariance_usable,pass,true,true,covariance post-fit exploitable
+fim_condition,pass,3.2047799896223284,<=1.0e10,conditionnement de la matrice d'information
+cwres_available,pass,true,true,CWRES présents dans le contrat final
+cwres_mean,pass,-0.025280732023104175,abs <= 0.5,biais moyen des CWRES
+iwres_within2,pass,0.9638888888888889,>=0.7,"fraction des IWRES dans [-2,2]"
+vpc_coverage_90,pass,0.8972222222222223,finite,diagnostic simulationnel disponible
+pcvpc_coverage_90,pass,0.8972222222222223,finite,diagnostic simulationnel disponible
+has_steady_state,pass,1.0,finite,diagnostic numérique présent
+n_steady_state_events,pass,40.0,finite,diagnostic numérique présent
+n_steady_state_with_ii,pass,40.0,finite,diagnostic numérique présent
+n_infusion_events,pass,0.0,finite,diagnostic numérique présent
+n_lagged_dose_events,pass,0.0,finite,diagnostic numérique présent
+n_lag_time_events,pass,40.0,finite,diagnostic numérique présent
+n_dvid,pass,1.0,finite,diagnostic numérique présent
+has_multiple_dvid,pass,0.0,finite,diagnostic numérique présent
+n_censored,pass,0.0,finite,diagnostic numérique présent
+n_reset_events,pass,0.0,finite,diagnostic numérique présent
+xgboost_schema,pass,missing=0/356,0 missing,toutes les features attendues sont présentes
