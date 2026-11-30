@@ -39,7 +39,7 @@ if you have it, and downloads it otherwise.
 
 ```bash
 # 1. Get the code
-git clone <repository URL> goodam && cd goodam
+git clone https://github.com/rberrah/GOOD-AM.git goodam && cd goodam
 
 # 2. Install everything: Python environment, Julia 1.10, engine packages, and the three model
 #    files shipped in models/ (each one checked against its SHA-256; see "Model files" below)
@@ -236,6 +236,10 @@ SHA-256 hashes, which are the hashes published for the article campaign. `./inst
 them into `engine/artifacts/…`, where the engine loads them, and checks each hash. To do this step
 alone, run `scripts/install_models.sh` (or `scripts/install_models.sh <folder>` to take them from
 another folder). It refuses any file whose hash differs, and does not copy it.
+
+The model files are covered by the same license as the rest of the repository ([PolyForm
+Noncommercial 1.0.0](LICENSE)). A `.joblib` file is a Python pickle: load only files whose SHA-256
+matches `models/MODELS.json`, which the install scripts check for you.
 
 | file | stage | trained on |
 |---|---|---|
