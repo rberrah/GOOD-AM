@@ -1,9 +1,11 @@
 # Local environments (created by install.sh)
 .venv/
 .julia_depot/
-# Model files: distributed separately, never committed (see models/MODELS.json)
+# Model files: the three the engine needs are tracked under models/ (checked against
+# models/MODELS.json); the installed copies under engine/artifacts/ and any other .joblib are not.
 engine/artifacts/
 *.joblib
+!/models/*.joblib
 # Run outputs and user data
 runs/
 logs/

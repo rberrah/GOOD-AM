@@ -1,5 +1,5 @@
 {
-  "comment": "Model files the GOOD AM engine loads. They are NOT stored in git. Place each file at engine/<path> (scripts/install_models.sh does it and checks the SHA-256). Hashes are those published for the frozen article campaign (pillar-b-paper-v1.6.8). clinical_use=false.",
+  "comment": "Model files the GOOD AM engine loads. They are stored in git in this folder (models/<file name>). scripts/install_models.sh (run by install.sh) copies each one to engine/<path> and refuses any file whose SHA-256 differs from the one below. Hashes are those published for the frozen article campaign (pillar-b-paper-v1.6.8). clinical_use=false.",
   "required": [
     {
       "name": "structure proposer",
