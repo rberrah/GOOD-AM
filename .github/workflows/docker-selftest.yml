@@ -1,5 +1,6 @@
 # Builds the GOOD AM Docker image and runs the installer's self-test inside it.
-# UNTESTED: this workflow has never run (it was written on a cluster without Docker).
+# It runs on every push; it passed on the pushes of 30/11/2026 (kernel suite 473/473, model files OK).
+# It does not start the interface or a model run inside the image.
 # The image installs the three model files from models/ (SHA-256 checked), so the installer should
 # report them OK. The self-test is the SAEM kernel's own test suite.
 name: docker-selftest

@@ -1,4 +1,5 @@
-# GOOD AM container (UNTESTED: it has not been built or run).
+# GOOD AM container. The CI workflow (.github/workflows/docker-selftest.yml) builds it and runs
+# ./install.sh --selftest inside it on every push; the interface and model runs inside it are untested.
 #   docker build -t goodam .
 #   docker run -p 8501:8501 -v $PWD/runs:/goodam/runs goodam
 # The three model files come from models/ in the clone and are installed (SHA-256 checked) at build.

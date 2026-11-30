@@ -61,8 +61,9 @@ The installer is safe to run again: it reuses what is already there. Useful opti
 | `./install.sh --selftest` | also run the SAEM kernel's own test suite (about 3 minutes) |
 
 A `Dockerfile` is provided, with a GitHub Actions workflow (`.github/workflows/docker-selftest.yml`)
-that builds the image and runs `./install.sh --selftest` inside it. **Neither has been run.** They
-were written on a cluster without Docker, and the workflow has never been triggered.
+that builds the image and runs `./install.sh --selftest` inside it on every push. It passed on the
+pushes of 30/11/2026: the three model files OK, the SAEM kernel's test suite 473/473. Starting the
+interface or a model run inside the image has not been tested.
 
 To check the interface by hand, follow `docs/BROWSER_TEST_CHECKLIST.md` (about 10 minutes).
 
@@ -316,8 +317,9 @@ engine with its code unchanged.
 7. **One engine warning quotes an outdated figure.** The M2 warning about the sequential loop says
    that the proposer puts the truth in its top 3 in 36 % of cases. That figure belongs to an
    earlier proposer. For the one shipped here, see [Model files](#model-files) (48 %).
-8. **Untested here:** the Docker image, the macOS Julia download path in `install.sh`, and
-   Windows (not supported).
+8. **Untested here:** the interface and model runs inside the Docker image (the image build and
+   `./install.sh --selftest` inside it are run by the CI workflow, see [Install](#install-3-steps)),
+   the macOS Julia download path in `install.sh`, and Windows (not supported).
 
 ## Where the engine comes from
 
