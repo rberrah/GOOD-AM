@@ -86,7 +86,7 @@ the campaign's structures, FOCEi) does not depend on this.
 3. For Table 4: R with nlmixr2 5.0.0 (conda-forge). **Not tested.**
 4. Optional: `PARALLEL=n` runs n replicates at a time. `RUN_PREFIX="srun -p cpu -c 4 --mem=12G
    -t 2-00:00:00"` wraps each replicate (on a shared cluster, heavy work must not run on the login
-   node).
+   node; `cpu` is a partition name of the authors' cluster, use one of yours).
 
 Each runner in `run/` repeats the command sequence of the launcher that was actually submitted. The
 originals are kept verbatim in `launchers/submitted/`; the excluded ones are listed in

@@ -60,6 +60,21 @@ The installer is safe to run again: it reuses what is already there. Useful opti
 | `GOODAM_MODELS_DIR=/path/to/folder` | take the three model files from another folder instead of `models/` (still checked against `models/MODELS.json`) |
 | `./install.sh --selftest` | also run the SAEM kernel's own test suite (about 3 minutes) |
 
+In the two `srun` examples, `cpu` is the name of a partition on the cluster where GOOD AM was
+developed. Use one of your cluster's partitions (`sinfo -s` lists them), and adapt the other
+options to its rules.
+
+**On a remote machine** (a server, or a cluster's login node), the interface listens on that
+machine's `localhost` only. Forward the port from your own computer, keep that session open, and
+open http://localhost:8501 in your local browser:
+
+```bash
+ssh -L 8501:localhost:8501 you@remote-machine      # then, in that session: cd goodam && ./run_ui.sh
+```
+
+If port 8501 is taken on your computer, use another local port (`ssh -L 8600:localhost:8501 …`,
+then http://localhost:8600).
+
 A `Dockerfile` is provided, with a GitHub Actions workflow (`.github/workflows/docker-selftest.yml`)
 that builds the image and runs `./install.sh --selftest` inside it on every push. It passed on the
 pushes of 30/11/2026: the three model files OK, the SAEM kernel's test suite 473/473. Starting the
