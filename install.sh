@@ -94,14 +94,16 @@ scripts/install_models.sh "${GOODAM_MODELS_DIR:-$HERE/models}" \
 import sys
 sys.path.insert(0, "app")
 import goodam_core as gc
-bad = 0
-for r in gc.check_models():
-    ok = r["present"] and r["sha256_ok"]
-    bad += not ok
-    print(f"    {'OK     ' if ok else 'MISSING' if not r['present'] else 'ALTERED'}  {r['name']:30s} {r['path']}")
+# install_models.sh has printed one line per file; repeat only what the interface would refuse.
+rows = gc.check_models()
+bad = [r for r in rows if not (r["present"] and r["sha256_ok"])]
+for r in bad:
+    print(f"    {'MISSING' if not r['present'] else 'ALTERED'}  {r['name']:30s} {r['path']}")
 if bad:
     print("\n    The interface will REFUSE to run until these files are in place: run scripts/install_models.sh"
           "\n    (it installs them from models/ and checks each SHA-256; README, 'Model files').")
+else:
+    print(f"    interface check: {len(rows)}/{len(rows)} model files in place, SHA-256 OK")
 PYEOF
 
 if [ "$SELFTEST" = 1 ]; then
