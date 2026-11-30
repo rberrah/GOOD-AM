@@ -4,6 +4,8 @@
 #   scripts/install_models.sh /some/dir   # from another directory
 # A file is looked for at <dir>/<path from models/MODELS.json> and then at <dir>/<file name>.
 # A file whose SHA-256 differs from models/MODELS.json is REFUSED (not copied); exit code 1.
+# Safe to run again: an installed file whose SHA-256 already matches is left as it is; any other
+# installed file is replaced by a fresh, writable copy (the mode of a read-only source is not copied).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="${1:-$HERE/models}"
@@ -23,8 +25,12 @@ for m in json.loads((here / "models" / "MODELS.json").read_text())["required"]:
     if digest != m["sha256"]:
         print(f"REFUSED  {f}: sha256 {digest} != published {m['sha256']}"); bad += 1; continue
     dst = here / "engine" / m["path"]
+    if dst.is_file() and hashlib.sha256(dst.read_bytes()).hexdigest() == m["sha256"]:
+        print(f"OK       {m['name']}: already installed at {dst}"); continue
     dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(f, dst)
+    if dst.exists() or dst.is_symlink():
+        dst.unlink()
+    shutil.copyfile(f, dst)
     print(f"OK       {m['name']} -> {dst}")
 sys.exit(1 if bad else 0)
 PYEOF
