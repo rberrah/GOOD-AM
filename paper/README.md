@@ -109,10 +109,17 @@ originals are kept verbatim in `launchers/submitted/`; the excluded ones are lis
   utility B, the AADAPT layer): listed with their cost in the map, not packaged.
 - **The Monolix column of Table 4**: Monolix is licensed software, and the projects are not tracked.
 
-## Open points for the owner (also in PROVENANCE.md)
+## Known limitations of the package (details in PROVENANCE.md)
 
-- the re-insertion script of the matched reference has no public twin (75e1f547 / a63abbde);
-- the F4 oracle ran on 65a94e1c, not d180ebc1 as S1.4 says (map §3.3);
-- the 60-subject F1 data come from the simulator of 31b4af17 (twin 948f7a12), not from v1.6.6;
-- the licence of the Monolix demonstrations;
-- provenance tags on the twins.
+- The re-insertion script of the matched reference (Table 2B) has no public twin: it ran at
+  75e1f547 (F1) and a63abbde (F4), and no commit reachable from a remote branch or a tag carries
+  it. The package uses its copy exported from 75e1f547, with comments redacted,
+  `snapshots/pair_reinsert_75e1f547_NO_PUBLIC_TWIN/`. No tag is pushed on those commits.
+- The F4 oracle ran on 65a94e1c, not on d180ebc1 as supplementary section S1.4 says (map §3.3).
+  Its public twin is 97f6b4b6.
+- The 60-subject F1 data come from the simulator of 31b4af17 (public twin 948f7a12), not from
+  the v1.6.6 one.
+- The Monolix demonstrations have no written licence, so they are not distributed: you supply
+  your own copies, and `data/fetch_monolix.sh` checks their SHA-256.
+- Several public twins are reachable from remote branches of the thesis repository only, not from
+  a tag (PROVENANCE §1 says which).

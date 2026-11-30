@@ -34,9 +34,11 @@ Found while building this package, beyond the map:
   Each adds one change over the family's engine: `reinsert_discovered.jl` gains `--references` (108
   lines, the same blob b62cbe75 in both). No commit reachable from a remote branch or a tag carries
   that blob: the later versions differ (274bb338: −108 lines; 5f233ad8: +8 −109; 32f55ff4: +89 −5).
-  The file is exported from 75e1f547 into `snapshots/pair_reinsert_75e1f547_NO_PUBLIC_TWIN/`.
-  **Owner decision needed:** push a tag on 75e1f547 (or a63abbde), or accept a file whose commit is
-  not public.
+  The file is exported from 75e1f547 into `snapshots/pair_reinsert_75e1f547_NO_PUBLIC_TWIN/`,
+  with its comments redacted like every snapshot (§2). This copy is the package's reference for the
+  matched pair, and no tag is pushed on 75e1f547 or a63abbde: the file is published, its commit is
+  not. `snapshots/MANIFEST.tsv` gives the blob id of the file at 75e1f547 (b62cbe75), before the
+  redaction.
 
 ## 2. Snapshots (`paper/snapshots/`)
 
