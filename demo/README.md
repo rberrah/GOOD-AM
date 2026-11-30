@@ -22,13 +22,20 @@ model, so you can check what GOOD AM finds against what generated the data.
 | AGE | age, no effect | years |
 | NOISE | pure noise (a negative control; not selected by default in the interface) | |
 
-To regenerate it (on a machine where heavy computing is allowed):
+To regenerate it and compare it with the shipped file (from the repository root, after
+`./install.sh`, on a machine where heavy computing is allowed):
 
 ```bash
-JULIA_DEPOT_PATH=$PWD/.julia_depot julia --project=engine/pillars/pillar_B_appjp/julia \
+JL=$(sed -n 's/^GOODAM_JULIA=//p' goodam.env)               # the Julia that ./install.sh recorded
+DEPOT=$(sed -n 's/^JULIA_DEPOT_PATH=//p' goodam.env)
+JULIA_DEPOT_PATH="$DEPOT" "$JL" --project=engine/pillars/pillar_B_appjp/julia \
   engine/pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl 40 2026
-cp engine/pillars/pillar_B_appjp/data/sim_1cmt_oral.csv demo/demo_sim_1cmt_oral.csv
+cmp engine/pillars/pillar_B_appjp/data/sim_1cmt_oral.csv demo/demo_sim_1cmt_oral.csv && echo identical
 ```
+
+The simulator writes six files into `engine/pillars/pillar_B_appjp/data/` (not tracked); the demo is
+`sim_1cmt_oral.csv`. `cmp` leaves the tracked file as it is. Measured on 30/11/2026 from a fresh
+clone: identical to the byte (SHA-256 `79edc72e…`), in about 2 minutes on 2 CPUs.
 
 `example_run/` is a finished Quick run on this dataset (the smoke test of 28/11/2026), shipped so that
 the interface's *See an example result* button works without computing. Absolute paths and host
