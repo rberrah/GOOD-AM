@@ -140,8 +140,8 @@ them is a guarantee for your data or your computer.
 | what | measured | where it comes from |
 |---|---|---|
 | Demo dataset, **Quick** settings (this interface, 4 threads) | **1 h 26 min**: M0+M1 4 min, M2 35 min, M3 to M6 1 min, M7 46 min, M8 to M10 4 s | GOOD AM smoke test, 28/11/2026, one cluster node (Intel, 4 CPUs). Most of the time went into 4 saturable/transit candidates that each ran 300 to 590 s and were then reported as not evaluated |
-| Article campaign, 16 discovery datasets (article settings) | median **3.0 h**, range **6 min to 10.7 h** | thesis repository, `docs/paper_pillar_b/RESULTATS_v1.6.md`, section 000 |
-| Tobramycin tutorial dataset (article settings) | **6.4 h** | same file |
+| Article campaign, 16 discovery datasets (article settings) | median **3.0 h**, range **6 min to 10.7 h** | `chain_wall_s` of the 14 public discovery arms (not the `repl_` arms) in [`paper/published/campaign_v168_public_arms.json`](paper/published/campaign_v168_public_arms.json), with the published times of the two private datasets (Table 1B in [`paper/published/tables_published.json`](paper/published/tables_published.json)) |
+| Tobramycin tutorial dataset (article settings) | **6.4 h** | arm `monolix_tobramycin` in the same JSON file (22,976 s); Table 1B |
 
 What makes a run slow:
 
@@ -250,23 +250,25 @@ matches `models/MODELS.json`, which the install scripts check for you.
 
 **The interface refuses to start a run if a file is missing or altered.** Without these files the
 engine does not stop. It silently falls back to trying the structures in a fixed order, which is a
-weaker method. On the thesis' simulated
-benchmark (KB v8, 480 datasets), the fixed order found the generating structure in 16 % of
-datasets, against 43 % for the full method (thesis `docs/ROADMAP_PILLAR_B.md`). After every run, GOOD AM
-also reads the status that each of the three model bridges wrote (`out/XGB_structural_response.json`,
-`out/M2_policy_response.json`, `out/ADJ_response.json`), and flags any fallback in red on the Results
-screen. An adjudicator file that was never written means that M2 did not call the adjudicator, which
-is not a fallback, unless `run.log` records that the call failed.
+weaker method. On the thesis' simulated benchmark (KB v8, 480 datasets), the fixed order found the
+generating structure in 16 % of datasets, against 43 % for the full method
+(`docs/ROADMAP_PILLAR_B.md`, private thesis repository; the figure is quoted, not reproducible from
+here). After every run, GOOD AM also reads the status that each of the three model bridges wrote
+(`out/XGB_structural_response.json`, `out/M2_policy_response.json`, `out/ADJ_response.json`), and
+flags any fallback in red on the Results screen. An adjudicator file that was never written means
+that M2 did not call the adjudicator, which is not a fallback, unless `run.log` records that the
+call failed.
 
 A fourth model that the engine knows about, the elimination classifier, is **deliberately not
 shipped**. The frozen article runs never loaded it, so without it GOOD AM behaves as the article
 did.
 
 The M1 proposer orders the candidates; it does not decide. On 336 held-out simulated datasets it
-ranked the true structure first in 24 % of cases and in its top three in 48 % (thesis
-`docs/pillar_b_measurements/proposeur_corpus_v1_tenus_2026-10-27.json`). Its classes are the 16
-oral structures only, so on intravenous data its ranking carries little information. The
-sequential fitting loop and BIC make up for that, at the cost of more fits.
+ranked the true structure first in 24 % of cases and in its top three in 48 %
+(`docs/pillar_b_measurements/proposeur_corpus_v1_tenus_2026-10-27.json`, private thesis repository;
+the figure is quoted, not reproducible from here). Its classes are the 16 oral structures only, so
+on intravenous data its ranking carries little information. The sequential fitting loop and BIC
+make up for that, at the cost of more fits.
 
 ## Known issues
 
@@ -286,19 +288,22 @@ engine with its code unchanged.
    article's results is **null**. No dataset of the article campaign reached the cap: the worst
    case needed 413 terms. At the article's final real-data model, the objective function changes
    by 4.8 × 10⁻⁷ between the old and fixed kernels. On the simulated benchmark used to train the repair policy, the policy's score is
-   unchanged under C1 at both a lower and an upper bound. Sources (thesis repository):
+   unchanged under C1 at both a lower and an upper bound. Sources (private thesis repository; the
+   figures are quoted, not reproducible from here):
    `docs/pillar_b_measurements/C0_B0_troncature_equilibre_mur_chaine_2026-11-20.md`,
    `plafond_ss_article_resultats_2026-11-23.md`,
    `saem_C1_protocole_b_resultats_2026-11-24.md` and `kb_v8_majorant_resultats_2026-11-24.md`.
    If your drug has a very long half-life compared with its dosing interval, this engine is not
    the right tool.
 2. **`ADDL` is ignored by one of the engine's two data readers.** The kernel's reader expands
-   ADDL. The pillar's reader (`_dosing_regime`) does not, and it summarises each subject's dosing
-   as a dose, an interval and a number of doses. To avoid this, GOOD AM writes ADDL doses out as
-   explicit dose rows before the run, and removes the column. The summary by the pillar's reader
+   ADDL. The pillar's reader (`_dosing_regime`, in
+   `engine/pillars/pillar_B_appjp/julia/src/base_utils.jl`) does not, and it summarises each
+   subject's dosing as a dose, an interval and a number of doses. To avoid this, GOOD AM writes ADDL
+   doses out as explicit dose rows before the run, and removes the column. The summary by the pillar's reader
    remains, so changing dose amounts or irregular intervals within a subject are only partly
-   represented in some steps. The interface warns about them (thesis
-   `docs/pillar_b_measurements/DEFAUT_CHARGEUR_ADDL_2026-11-20.md`).
+   represented in some steps. The interface warns about them (source:
+   `docs/pillar_b_measurements/DEFAUT_CHARGEUR_ADDL_2026-11-20.md`, private thesis repository; the
+   finding is quoted, not reproducible from here).
 3. **Long runs on saturable or transit structures at steady state.** The engine may warn
    *"superposition d'équilibre NON CONVERGÉE … après 500 cycle(s)"*: the numerical steady state
    did not converge for that candidate. Such candidates are also the ones most often cut by the
