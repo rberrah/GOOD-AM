@@ -20,7 +20,7 @@ structures are tried. The choice between fitted candidates is still made on BIC.
 ## Contents
 
 1. [Install (3 steps)](#install-3-steps)
-2. [Five-minute tutorial on the demo dataset](#five-minute-tutorial-on-the-demo-dataset)
+2. [Tutorial on the demo dataset](#tutorial-on-the-demo-dataset)
 3. [How long a run takes](#how-long-a-run-takes)
 4. [Data format](#data-format)
 5. [What the stages do](#what-the-stages-do)
@@ -82,7 +82,7 @@ interface or a model run inside the image has not been tested.
 
 To check the interface by hand, follow `docs/BROWSER_TEST_CHECKLIST.md` (about 10 minutes).
 
-## Five-minute tutorial on the demo dataset
+## Tutorial on the demo dataset
 
 The demo dataset is **simulated** (see `demo/README.md`). It has 40 subjects on 5 mg every 12 h
 at steady state and a one-compartment model with first-order absorption. One covariate has a real
@@ -365,7 +365,8 @@ reports covariate discovery from data alone.
 
 GOOD AM is also the code repository of the Pillar B article. `paper/` regenerates the article's
 tables and figures from public or simulated data, and checks the regenerated numbers against the
-published ones. Start with `make -C paper smoke`, then read [`paper/README.md`](paper/README.md);
+published ones. Run `./install.sh` first: `make -C paper smoke` uses the Python environment
+(`.venv`) it creates. Start with `make -C paper smoke`, then read [`paper/README.md`](paper/README.md);
 [`paper/PROVENANCE.md`](paper/PROVENANCE.md) says where every file comes from.
 
 ## Citation and license
