@@ -41,9 +41,9 @@ if you have it, and downloads it otherwise.
 # 1. Get the code
 git clone <repository URL> goodam && cd goodam
 
-# 2. Install everything (Python environment, Julia 1.10, engine packages). Point it at the
-#    folder where you saved the three model files (see "Model files" below).
-GOODAM_MODELS_DIR=/path/to/goodam-models ./install.sh
+# 2. Install everything: Python environment, Julia 1.10, engine packages, and the three model
+#    files shipped in models/ (each one checked against its SHA-256; see "Model files" below)
+./install.sh
 
 # 3. Start the interface, then open http://localhost:8501 in your browser
 ./run_ui.sh
@@ -57,6 +57,7 @@ The installer is safe to run again: it reuses what is already there. Useful opti
 | `GOODAM_JULIA=/path/to/julia` | use an existing Julia 1.10 |
 | `GOODAM_INSTALL_PREFIX="srun -p cpu -c 4 --mem=8G -t 0:30:00"` | on a SLURM cluster: compile the Julia packages on a compute node, not on the login node |
 | `GOODAM_LAUNCH_PREFIX="srun -p cpu -c 4 --mem=8G -t 12:00:00"` | on a SLURM cluster: every model run is started on a compute node |
+| `GOODAM_MODELS_DIR=/path/to/folder` | take the three model files from another folder instead of `models/` (still checked against `models/MODELS.json`) |
 | `./install.sh --selftest` | also run the SAEM kernel's own test suite (about 3 minutes) |
 
 A `Dockerfile` is provided, with a GitHub Actions workflow (`.github/workflows/docker-selftest.yml`)
@@ -229,11 +230,12 @@ Every run folder (`runs/<date>_<name>/`) contains:
 
 ## Model files
 
-Three small XGBoost models are part of the method. They are **not stored in git**, and are
-attached to the GitHub release [`models-v1.6.8`](https://github.com/rberrah/GOOD-AM/releases/tag/models-v1.6.8).
-`models/MODELS.json` lists them with their SHA-256 hashes, which are the hashes published for the
-article campaign. Download the three files into one directory, then run
-`scripts/install_models.sh <that directory>`: it refuses any file whose hash differs.
+Three small XGBoost models are part of the method. They are **stored in git**, in `models/`
+(16.7 MB in total), so a clone already has them. `models/MODELS.json` lists them with their
+SHA-256 hashes, which are the hashes published for the article campaign. `./install.sh` copies
+them into `engine/artifacts/…`, where the engine loads them, and checks each hash. To do this step
+alone, run `scripts/install_models.sh` (or `scripts/install_models.sh <folder>` to take them from
+another folder). It refuses any file whose hash differs, and does not copy it.
 
 | file | stage | trained on |
 |---|---|---|
@@ -241,10 +243,9 @@ article campaign. Download the three files into one directory, then run
 | `repair_policy_v8.joblib` (11.6 MB) | M2 repair policy | simulated datasets only |
 | `adjudicator_julia_kb.joblib` (2.0 MB) | M2 adjudicator | simulated datasets only |
 
-`./install.sh` (with `GOODAM_MODELS_DIR`) or `scripts/install_models.sh <folder>` copies them into
-`engine/artifacts/…` and checks each hash. **The interface refuses to start a run if a file is
-missing or altered.** Without these files the engine does not stop. It silently falls back to
-trying the structures in a fixed order, which is a weaker method. On the thesis' simulated
+**The interface refuses to start a run if a file is missing or altered.** Without these files the
+engine does not stop. It silently falls back to trying the structures in a fixed order, which is a
+weaker method. On the thesis' simulated
 benchmark (KB v8, 480 datasets), the fixed order found the generating structure in 16 % of
 datasets, against 43 % for the full method (thesis `docs/ROADMAP_PILLAR_B.md`). After every run, GOOD AM
 also reads the status that each model bridge wrote, and flags any fallback in red on the Results

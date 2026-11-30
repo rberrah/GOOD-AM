@@ -72,8 +72,9 @@ the campaign's structures, FOCEi) does not depend on this.
 
 ## Setting up
 
-1. Install GOOD AM (`../install.sh`) and its three model files: the campaign needs them. Then add
-   the extras: `.venv/bin/pip install -r paper/env/requirements-paper.txt` (matplotlib, PyYAML).
+1. Install GOOD AM (`../install.sh`; it also installs the three model files from `models/`, which
+   the campaign needs). Then add the extras:
+   `.venv/bin/pip install -r paper/env/requirements-paper.txt` (matplotlib, PyYAML).
 2. For the discovery layer (Table 2, 2B, Figure 2): `paper/env/setup_pysr_env.sh <venv>`. It builds a
    Python 3.10 environment with the exact packages of the article (pysr 1.5.10, juliacall 0.9.26;
    `env/requirements-pysr.lock.txt`) and PySR's pinned Julia environment (SymbolicRegression 1.11.3,
