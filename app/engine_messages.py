@@ -56,6 +56,10 @@ _LINES = [
      "M2: candidate budget used up WITHOUT ANY ADMISSIBLE CANDIDATE — extending until the first admissible one, at most {n} more", None),
     ("m2_km", rf"^\[M2\] (?P<s>{S}) : η_Km écarté · NON ÉVALUÉE dans le budget par candidat \((?P<b>{N}) s\) — un BIC tronqué n'est pas comparable à celui d'une optimisation convergée · ΔBIC n/a · (?P<t>{N}) s$",
      "M2: {s}: η on Km set aside · NOT EVALUATED within the per-candidate budget ({b} s) — a truncated BIC is not comparable to that of a converged optimisation · ΔBIC n/a · {t} s", None),
+    ("m2_km_kept", rf"^\[M2\] (?P<s>{S}) : η_Km RETENU · convergé ET améliore le BIC : η_Km retenu · ΔBIC (?P<d>{N}) · (?P<t>{N}) s$",
+     "M2: {s}: η on Km RETAINED · converged AND improves the BIC: η on Km retained · ΔBIC {d} · {t} s", None),
+    ("m2_km_lost", rf"^\[M2\] (?P<s>{S}) : η_Km écarté · (?P<m>ajustement avec η_Km échoué|non convergé — c'est le cas ATTENDU \(7/16 mesuré\)|convergé mais n'améliore pas le BIC) · ΔBIC (?P<d>{N}|n/a) · (?P<t>{N}) s$",
+     "M2: {s}: η on Km set aside · {m_txt} · ΔBIC {d} · {t} s", None),
     ("m2_len_pen", rf"^\[M2\] longueur de chaîne : pénalité de (?P<p>{N}) par transfert \(log\(nobs\), nobs=(?P<n>\d+)\) — BIC comparé = BIC_n \+ n×pénalité$",
      "M2: transit chain length: penalty of {p} per transfer (log(nobs), nobs={n}) — compared BIC = BIC_n + n×penalty", None),
     ("m2_len_fit", rf"^\[M2\] longueur (?P<l>n\d+) · départ (?P<d>{S}) : OFV (?P<o>{N}) · BIC (?P<b>{N}) · converged=(?P<c>\w+) · (?P<t>{N}) s$",
@@ -109,6 +113,10 @@ _LINES = [
 ]
 _LINES = [(i, re.compile(rx), en, note) for i, rx, en, note in _LINES]
 
+_KM_B_NOTE = ("GOOD AM note: rule (b) of M2: if one probe of η on Km in the arbitration was cut by the clock, η on Km is "
+              "applied to no candidate of that arbitration, so that all candidates are compared after the same "
+              "exploration.")
+
 _WARNINGS = [
     ("w_m2_loop", r"^M2 : BOUCLE SÉQUENTIELLE — (?P<a>\d+) structure\(s\) ajustée\(s\) sur (?P<b>\d+) disponibles ; (?P<c>\d+) n'ont PAS été essayées \((?P<l>[^)]*)\)\. La structure retenue est la meilleure du CHEMIN parcouru, pas le meilleur des \d+",
      "M2: SEQUENTIAL LOOP — {a} structure(s) fitted out of {b} available; {c} were NOT tried ({l}). The retained "
@@ -127,6 +135,20 @@ _WARNINGS = [
      "M9: bootstrap stability NOT measured ({r_txt}). `bootstrap_stability` will be empty. This is NOT a verdict of "
      "zero stability.",
      "GOOD AM note: the engine's sentence also mentions 'Pillar C', a later stage of the thesis that GOOD AM does not include."),
+    ("w_m2_km_b_unkept", r"^M2/η_Km : règle \(b\) NON appliquée à (?P<s>\S+) — l'ajustement d'avant la sonde n'a pas été gardé, et le refaire coûterait un ajustement que cette règle ne doit pas payer\.",
+     "M2 (η on Km): rule (b) NOT applied to {s} — the fit from before the probe was not kept, and redoing it would cost "
+     "a fit that this rule must not pay for.",
+     _KM_B_NOTE),
+    ("w_m2_km_b_half", r"^M2/η_Km : règle \(b\) NON appliquée à (?P<s>\S+) — présent dans (?P<w>la table seule|l'arbitrage seul)\. Retirer η_Km d'un seul des deux ferait dire deux choses à l'étage\.",
+     "M2 (η on Km): rule (b) NOT applied to {s} — present in {w_txt}. Removing η on Km from only one of the two would make "
+     "the stage say two different things.",
+     _KM_B_NOTE),
+    ("w_m2_km_b_applied", r"^M2/η_Km : règle \(b\) APPLIQUÉE — sonde\(s\) coupée\(s\) : (?P<k>.*?) — η_Km retiré de (?P<r>.*?) pour que l'arbitrage compare des candidats explorés de la même façon\. Mesuré sur apod_drug_08 \(03/11\) : une sonde coupée sur deux avait fait basculer la structure retenue de 2cmt_iv_mm à 1cmt_iv_mm\.",
+     "M2 (η on Km): rule (b) APPLIED — probe(s) cut: {k} — η on Km removed from {r} so that the arbitration compares "
+     "candidates explored in the same way. Measured on apod_drug_08 (03/11): one cut probe out of two had switched "
+     "the retained structure from 2cmt_iv_mm to 1cmt_iv_mm. CONSEQUENCE TO READ: this arm loses the η on Km probe "
+     "on ALL its candidates — it is the per-candidate budget that must avoid this, not this rule.",
+     _KM_B_NOTE),
 ]
 _WARNINGS = [(i, re.compile(rx, re.S), en, note) for i, rx, en, note in _WARNINGS]
 
@@ -143,6 +165,11 @@ _WORDS = {"convergé": "converged", "non convergé": "not converged", "inadmissi
           "jeu": "dataset", "aveugle": "blind", "dictionnaire_absent": "dictionary absent"}
 
 
+_KM_MOTIFS = {"ajustement avec η_Km échoué": "the fit with η on Km failed",
+              "non convergé — c'est le cas ATTENDU (7/16 mesuré)": "not converged — this is the EXPECTED case (7/16 measured)",
+              "convergé mais n'améliore pas le BIC": "converged but does not improve the BIC"}
+
+
 def _fill(template: str, g: dict) -> str:
     g = {k: ("" if v is None else v) for k, v in g.items()}
     for k in ("c", "a", "o", "m"):
@@ -157,6 +184,10 @@ def _fill(template: str, g: dict) -> str:
     if "{t_txt}" in template:
         t = g.get("t", "")
         g["t_txt"] = "clean" if t == "clean" else t.replace("encore périmées : ", "still outdated: ")
+    if "{m_txt}" in template:
+        g["m_txt"] = _KM_MOTIFS.get(g.get("m", ""), g.get("m", ""))
+    if "{w_txt}" in template:
+        g["w_txt"] = {"la table seule": "the table only", "l'arbitrage seul": "the arbitration only"}.get(g.get("w"), g.get("w"))
     if "{nl_txt}" in template:
         g["nl_txt"] = " · nonlinear" if g.get("nl") else ""
     if "{c_txt}" in template:

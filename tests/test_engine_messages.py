@@ -2,7 +2,8 @@
 
 1. Every stage line in the shipped example run is known (a real log of the frozen engine).
 2. Every warning in its model_state.json is known.
-3. Templates printed by run_all.jl but absent from that run translate as expected.
+3. Templates printed by run_all.jl but absent from that run translate as expected (stage lines and
+   warnings; the η_Km lines are written from the format strings of m2_structure.jl).
 4. An unknown message comes back unchanged and marked unknown; nothing is invented.
 """
 import json
@@ -38,14 +39,42 @@ cases = {
         "M3 (proposition): iteration 1: 1 covariate→parameter pair(s) proposed without SAEM: CYP->CL",
     "[M2] candidat 2cmt_transit_mm_Ffix : coupé par l'horloge après 911 s (budget 900 s) — REPRISE avec 14400 s":
         "M2: candidate 2cmt_transit_mm_Ffix: cut by the clock after 911 s (budget 900 s) — RETRY with 14400 s",
+    "[M2] 1cmt_iv_mm_Ffix : η_Km RETENU · convergé ET améliore le BIC : η_Km retenu · ΔBIC -627.86 · 412.3 s":
+        "M2: 1cmt_iv_mm_Ffix: η on Km RETAINED · converged AND improves the BIC: η on Km retained · ΔBIC -627.86 · 412.3 s",
+    "[M2] 2cmt_iv_mm_Ffix : η_Km écarté · non convergé — c'est le cas ATTENDU (7/16 mesuré) · ΔBIC 3.25 · 118.0 s":
+        "M2: 2cmt_iv_mm_Ffix: η on Km set aside · not converged — this is the EXPECTED case (7/16 measured) · ΔBIC 3.25 · 118.0 s",
+    "[M2] 2cmt_fo_mm_Ffix : η_Km écarté · ajustement avec η_Km échoué · ΔBIC n/a · 2.1 s":
+        "M2: 2cmt_fo_mm_Ffix: η on Km set aside · the fit with η on Km failed · ΔBIC n/a · 2.1 s",
+}
+warning_cases = {
+    "M2/η_Km : règle (b) NON appliquée à 1cmt_iv_mm_Ffix — l'ajustement d'avant la sonde n'a pas été gardé, et le "
+    "refaire coûterait un ajustement que cette règle ne doit pas payer.":
+        "M2 (η on Km): rule (b) NOT applied to 1cmt_iv_mm_Ffix — the fit from before the probe was not kept, and redoing "
+        "it would cost a fit that this rule must not pay for.",
+    "M2/η_Km : règle (b) NON appliquée à 2cmt_iv_mm_Ffix — présent dans l'arbitrage seul. Retirer η_Km d'un seul des "
+    "deux ferait dire deux choses à l'étage.":
+        "M2 (η on Km): rule (b) NOT applied to 2cmt_iv_mm_Ffix — present in the arbitration only. Removing η on Km from only "
+        "one of the two would make the stage say two different things.",
+    "M2/η_Km : règle (b) APPLIQUÉE — sonde(s) coupée(s) : 2cmt_iv_mm_Ffix — η_Km retiré de 1cmt_iv_mm_Ffix pour que "
+    "l'arbitrage compare des candidats explorés de la même façon. Mesuré sur apod_drug_08 (03/11) : une sonde coupée "
+    "sur deux avait fait basculer la structure retenue de 2cmt_iv_mm à 1cmt_iv_mm. ⚠️ CONSÉQUENCE À LIRE : ce bras "
+    "perd la sonde η_Km sur TOUS ses candidats — c'est le budget par candidat qui doit l'éviter, pas cette règle.":
+        "M2 (η on Km): rule (b) APPLIED — probe(s) cut: 2cmt_iv_mm_Ffix — η on Km removed from 1cmt_iv_mm_Ffix so that the "
+        "arbitration compares candidates explored in the same way. Measured on apod_drug_08 (03/11): one cut probe "
+        "out of two had switched the retained structure from 2cmt_iv_mm to 1cmt_iv_mm. CONSEQUENCE TO READ: this arm "
+        "loses the η on Km probe on ALL its candidates — it is the per-candidate budget that must avoid this, not this rule.",
 }
 for src, want in cases.items():
     got = em.translate_line(src)
     assert got["known"] and got["english"] == want, (src, got["english"])
+for src, want in warning_cases.items():
+    got = em.translate_warning(src)
+    assert got["known"] and got["english"] == want and got["note"].startswith("GOOD AM note"), (src, got["english"])
 
 for odd in ["[M2] une phrase que la table ne connait pas", "texte libre", "[M99] ??"]:
     got = em.translate_line(odd)
     assert not got["known"] and got["english"] == odd and got["original"] == odd, got
 assert not em.translate_warning("M5 : un avertissement inconnu")["known"]
 assert em.translate_bridge_note("aucune politique en /x/y.joblib — la boucle doit se replier sur le BIC")["known"]
-print(f"OK: {len(lines)} real stage lines, {len(cases)} templates, unknown messages left untranslated")
+print(f"OK: {len(lines)} real stage lines, {len(cases)} line templates, {len(warning_cases)} warning templates, "
+      "unknown messages left untranslated")
