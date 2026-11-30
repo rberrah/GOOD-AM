@@ -80,6 +80,17 @@ that builds the image and runs `./install.sh --selftest` inside it on every push
 pushes of 30/11/2026: the three model files OK, the SAEM kernel's test suite 473/473. Starting the
 interface or a model run inside the image has not been tested.
 
+**Checks after installing**, from the repository root:
+
+- `.venv/bin/python tests/apptest_pages.py` walks through every page of the interface headlessly
+  (Streamlit AppTest) and starts no run: about 15 s.
+- `.venv/bin/python tests/test_engine_messages.py` and `.venv/bin/python tests/test_post_checks.py`
+  check the translation table and the post-run model-bridge checks, in seconds.
+- `.venv/bin/python scripts/smoke_test.py` runs the demo dataset end to end through the same code
+  as the interface. It is a real model run (about 1.5 h with *Quick* settings, see
+  [How long a run takes](#how-long-a-run-takes)); on a cluster, set `GOODAM_LAUNCH_PREFIX` first.
+  Its exit code is 0 only if the chain finished, wrote its manifest and no model bridge fell back.
+
 To check the interface by hand, follow `docs/BROWSER_TEST_CHECKLIST.md` (about 10 minutes).
 
 ## Tutorial on the demo dataset
