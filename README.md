@@ -33,8 +33,8 @@ structures are tried. The choice between fitted candidates is still made on BIC.
 
 ## Install (3 steps)
 
-You need Linux or macOS, Python 3.10 to 3.12, about 2 GB of disk space and an internet connection
-for the first install. Julia does not need to be installed already: the installer finds Julia 1.10
+You need Linux or macOS, Python 3.10 to 3.12, about 2.5 GB of disk space (a full install measured
+2.2 GB) and an internet connection for the first install. Julia does not need to be installed already: the installer finds Julia 1.10
 if you have it, and downloads it otherwise.
 
 ```bash
