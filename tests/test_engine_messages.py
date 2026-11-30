@@ -30,9 +30,9 @@ cases = {
         "M7: structure = 1cmt_oral_Ffix · basis: bic · status: still outdated: M4, M6",
     "[M4] IOV = true · 2 κ · IIV active = 3": "M4: inter-occasion variability (IOV) = true · parameters with between-subject variability (IIV): 3",
     "[M8] diagnostic flux = signal · nonlinéaire": "M8: residual flux diagnostic = signal · nonlinear",
-    "[M10] manifeste B→C = out/PIPE_V2_B_MODEL_MANIFEST.json · composé = tacrolimus (operator_declared) · "
+    "[M10] manifeste B→C = out/PIPE_V2_B_MODEL_MANIFEST.json · composé = warfarin (operator_declared) · "
     "estimabilité par paramètre = Dict()":
-        "M10: model manifest written: out/PIPE_V2_B_MODEL_MANIFEST.json · compound: tacrolimus (operator_declared) · "
+        "M10: model manifest written: out/PIPE_V2_B_MODEL_MANIFEST.json · compound: warfarin (operator_declared) · "
         "estimability by parameter: Dict()",
     "[M3/proposition] itération 1 : 1 paire(s) proposée(s) sans SAEM — CYP->CL":
         "M3 (proposition): iteration 1: 1 covariate→parameter pair(s) proposed without SAEM: CYP->CL",

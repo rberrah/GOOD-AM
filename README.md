@@ -94,7 +94,7 @@ names, categorical covariates coded 0/1, and one value per subject.
 
 **Screen 2 · Run options.** Two choices, with the durations that were measured:
 **Quick** (the default; about 1.5 h on this demo, and it may exclude saturable or transit
-structures) or **Article settings** (hours; it did not finish within 2 h on this demo). The
+structures) or **Article settings** (hours: median 3.0 h on the article's datasets). The
 screen lists what Quick gives up. Keep **Quick**. Set the concentration unit (`mg/L` for
 the demo), the dose unit (`mg`) and the route (`oral`). Each option has a one-line explanation
 when you hover over it. *What will be run* shows the exact command. Click **Start the run**.
@@ -138,9 +138,7 @@ them is a guarantee for your data or your computer.
 | what | measured | where it comes from |
 |---|---|---|
 | Demo dataset, **Quick** settings (this interface, 4 threads) | **1 h 26 min**: M0+M1 4 min, M2 35 min, M3 to M6 1 min, M7 46 min, M8 to M10 4 s | GOOD AM smoke test, 28/11/2026, one cluster node (Intel, 4 CPUs). Most of the time went into 4 saturable/transit candidates that each ran 300 to 590 s and were then reported as not evaluated |
-| Demo dataset, **article** time budgets (900 s per candidate, 4-hour retry) | stopped at its 2-hour limit while stage M2 was still retrying one candidate | GOOD AM exploratory run (24/11/2026): the third candidate, a transit model with saturable elimination at steady state, was cut after 911 s and retried with a 14,400 s budget |
 | Article campaign, 16 discovery datasets (article settings) | median **3.0 h**, range **6 min to 10.7 h** | thesis repository, `docs/paper_pillar_b/RESULTATS_v1.6.md`, section 000 |
-| One real tacrolimus dataset (186 profiles, article settings) | **10.7 h** | same file |
 | Tobramycin tutorial dataset (article settings) | **6.4 h** | same file |
 
 What makes a run slow:
@@ -154,8 +152,6 @@ What makes a run slow:
   candidate may be reported as *not evaluated*, so Quick can miss a structure that the article
   settings would have found.
 
-On the exploratory run, about one CPU core was busy on average over two hours (4 were reserved).
-More threads do not make a run proportionally faster.
 
 ## Data format
 
@@ -280,9 +276,8 @@ engine with its code unchanged.
    **"C1"**: an exact matrix steady state for transit models, plus a counter and a warning
    whenever the cap is hit. That fix is **not** in this engine. Its measured effect on the
    article's results is **null**. No dataset of the article campaign reached the cap: the worst
-   case needed 413 terms, and the final tacrolimus model at most 149. At the article's final
-   tacrolimus model, the objective function changes by 4.8 × 10⁻⁷ between the old and fixed
-   kernels. On the simulated benchmark used to train the repair policy, the policy's score is
+   case needed 413 terms. At the article's final real-data model, the objective function changes
+   by 4.8 × 10⁻⁷ between the old and fixed kernels. On the simulated benchmark used to train the repair policy, the policy's score is
    unchanged under C1 at both a lower and an upper bound. Sources (thesis repository):
    `docs/pillar_b_measurements/C0_B0_troncature_equilibre_mur_chaine_2026-11-20.md`,
    `plafond_ss_article_resultats_2026-11-23.md`,

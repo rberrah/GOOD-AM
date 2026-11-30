@@ -211,8 +211,7 @@ def page_options():
                 st.markdown(f"- {t}")
     else:
         st.warning("Article settings, as in the published campaign. Measured: "
-                   f"{gc.MEASURED_TIMES['article_campaign']}. On the 40-subject demo: "
-                   f"{gc.MEASURED_TIMES['article_demo']}. A single slow candidate can take more than 4 hours.")
+                   f"{gc.MEASURED_TIMES['article_campaign']}. A single slow candidate can take more than 4 hours.")
     p = dict(gc.PRESETS[preset])
     a, b, c = st.columns(3)
     dv_units = a.selectbox("Unit of the concentrations (DV) *", gc.DV_UNITS,

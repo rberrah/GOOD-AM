@@ -66,8 +66,7 @@ PRESETS = {
 }
 PRESET_LABELS = {
     "quick": "Quick (about 1.5 h on the 40-subject demo, measured; may exclude saturable or transit structures)",
-    "article": "Article settings (hours: median 3.0 h, up to 10.7 h on the article's datasets; did not finish "
-               "within 2 h on the demo)",
+    "article": "Article settings (hours: median 3.0 h, up to 10.7 h on the article's datasets)",
 }
 #: What the Quick preset gives up, shown on screen 2. Each sentence is a setting above or a measurement.
 QUICK_TRADEOFFS = [
@@ -84,8 +83,6 @@ QUICK_TRADEOFFS = [
 #: Measured wall times quoted on screen 2 (sources: README, "How long a run takes").
 MEASURED_TIMES = {
     "quick_demo": "1 h 26 min (smoke test of 28/11/2026, one 4-CPU node: M2 35 min, M7 46 min)",
-    "article_demo": "not finished after 2 h (exploratory run of 24/11/2026: stage M2 was retrying one candidate "
-                    "with a 4-hour budget)",
     "article_campaign": "median 3.0 h, from 6 min to 10.7 h over the article's 16 discovery datasets",
 }
 
