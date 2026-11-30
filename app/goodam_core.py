@@ -208,10 +208,12 @@ def preflight() -> list:
     for r in check_models():
         if not r["present"]:
             problems.append(f"Model file missing ({r['name']}, used by {r['stage']}): {r['path']}. "
-                            "See README, section 'Model files'.")
+                            "Run scripts/install_models.sh: it installs the files shipped in models/ "
+                            "and checks their SHA-256 (README, section 'Model files').")
         elif not r["sha256_ok"]:
             problems.append(f"Model file {r['name']} does not match its published SHA-256 "
-                            f"(expected {r['expected'][:12]}..., found {r['found'][:12]}...).")
+                            f"(expected {r['expected'][:12]}..., found {r['found'][:12]}...). "
+                            "Run scripts/install_models.sh to reinstall it from models/.")
     try:
         import joblib  # noqa: F401
         import xgboost  # noqa: F401

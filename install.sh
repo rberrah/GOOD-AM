@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # GOOD AM installer: Python environment, Julia 1.10, the engine's Julia packages, model files.
 #
-#   ./install.sh                         # everything, in this directory
-#   GOODAM_MODELS_DIR=/path ./install.sh # also copy and verify the three model files from /path
+#   ./install.sh                         # everything, in this directory, including the three
+#                                        # model files from models/ (SHA-256 checked)
+#   GOODAM_MODELS_DIR=/path ./install.sh # take the model files from /path instead of models/
 #   ./install.sh --selftest              # also run the SAEM kernel's own test suite (~3 min)
 #
 # Optional environment:
@@ -87,9 +88,8 @@ EOF
 
 # ── 4. Model files ───────────────────────────────────────────────────────────────────────────
 say "4/4 Model files"
-if [ -n "${GOODAM_MODELS_DIR:-}" ]; then
-  scripts/install_models.sh "$GOODAM_MODELS_DIR" || echo "    (some model files could not be installed: see above)"
-fi
+scripts/install_models.sh "${GOODAM_MODELS_DIR:-$HERE/models}" \
+  || echo "    (some model files could not be installed: see above)"
 .venv/bin/python - <<'PYEOF'
 import sys
 sys.path.insert(0, "app")
@@ -100,7 +100,8 @@ for r in gc.check_models():
     bad += not ok
     print(f"    {'OK     ' if ok else 'MISSING' if not r['present'] else 'ALTERED'}  {r['name']:30s} {r['path']}")
 if bad:
-    print("\n    The interface will REFUSE to run until these files are in place (README, 'Model files').")
+    print("\n    The interface will REFUSE to run until these files are in place: run scripts/install_models.sh"
+          "\n    (it installs them from models/ and checks each SHA-256; README, 'Model files').")
 PYEOF
 
 if [ "$SELFTEST" = 1 ]; then

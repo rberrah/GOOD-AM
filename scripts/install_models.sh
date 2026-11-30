@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
-# Copy the three GOOD AM model files from a directory and check their SHA-256.
-#   scripts/install_models.sh /path/to/downloaded/models
+# Install the three GOOD AM model files into engine/artifacts/ and check their SHA-256.
+#   scripts/install_models.sh             # from models/ in this clone (the files are in git)
+#   scripts/install_models.sh /some/dir   # from another directory
 # A file is looked for at <dir>/<path from models/MODELS.json> and then at <dir>/<file name>.
+# A file whose SHA-256 differs from models/MODELS.json is REFUSED (not copied); exit code 1.
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-SRC="${1:?usage: scripts/install_models.sh <directory holding the model files>}"
+SRC="${1:-$HERE/models}"
 PY="$HERE/.venv/bin/python"; [ -x "$PY" ] || PY=python3
 "$PY" - "$HERE" "$SRC" <<'PYEOF'
 import hashlib, json, shutil, sys
