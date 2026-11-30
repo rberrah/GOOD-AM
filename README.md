@@ -253,8 +253,10 @@ engine does not stop. It silently falls back to trying the structures in a fixed
 weaker method. On the thesis' simulated
 benchmark (KB v8, 480 datasets), the fixed order found the generating structure in 16 % of
 datasets, against 43 % for the full method (thesis `docs/ROADMAP_PILLAR_B.md`). After every run, GOOD AM
-also reads the status that each model bridge wrote, and flags any fallback in red on the Results
-screen.
+also reads the status that each of the three model bridges wrote (`out/XGB_structural_response.json`,
+`out/M2_policy_response.json`, `out/ADJ_response.json`), and flags any fallback in red on the Results
+screen. An adjudicator file that was never written means that M2 did not call the adjudicator, which
+is not a fallback, unless `run.log` records that the call failed.
 
 A fourth model that the engine knows about, the elimination classifier, is **deliberately not
 shipped**. The frozen article runs never loaded it, so without it GOOD AM behaves as the article

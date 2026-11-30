@@ -20,3 +20,5 @@ jobs:
         run: docker run --rm goodam:ci ./install.sh --selftest
       - name: Translation-table checks
         run: docker run --rm goodam:ci .venv/bin/python tests/test_engine_messages.py
+      - name: Post-run bridge checks
+        run: docker run --rm goodam:ci .venv/bin/python tests/test_post_checks.py

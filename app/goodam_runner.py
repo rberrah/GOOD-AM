@@ -26,20 +26,35 @@ def _write(p: Path, d: dict) -> None:
     tmp.replace(p)
 
 
+BRIDGES = (("XGB_structural_response.json", "proposer (M1)"),
+           ("M2_policy_response.json", "repair policy (M2)"),
+           ("ADJ_response.json", "adjudicator (M2)"))
+
+
 def post_checks(out: Path) -> dict:
     """The engine falls back SILENTLY to a weaker method when a model bridge fails. Each bridge
-    writes a `status`; read it instead of trusting the log."""
+    writes a `status` (and a `note`); read it instead of trusting the log.
+
+    The adjudicator's file is written only when M2 calls it (`adjudicate_structure` in the
+    engine's stages.jl), so its absence means "not called", not a fallback, unless run.log records
+    that the call failed before the bridge could write it ("adjudicateur: appel échoué")."""
     res = {}
-    for name, role in (("XGB_structural_response.json", "proposer (M1)"),
-                       ("M2_policy_response.json", "repair policy (M2)")):
+    for name, role in BRIDGES:
         p = out / name
         try:
             d = json.loads(p.read_text())
             res[role] = {"status": d.get("status"), "note": str(d.get("note", ""))[:300]}
         except Exception:
             res[role] = {"status": "absent", "note": f"{name} was not written"}
+    if not (out / "ADJ_response.json").exists():
+        try:
+            failed = "adjudicateur: appel échoué" in (out.parent / "run.log").read_text(errors="replace")
+        except OSError:
+            failed = False
+        res["adjudicator (M2)"] = {"status": "call failed (see run.log)" if failed else "not called", "note": ""}
     res["manifest_written"] = (out / "PIPE_V2_B_MODEL_MANIFEST.json").is_file()
-    res["fallback_used"] = any(v.get("status") != "ok" for k, v in res.items() if isinstance(v, dict))
+    res["fallback_used"] = any(v.get("status") not in ("ok", "not called")
+                               for v in res.values() if isinstance(v, dict))
     return res
 
 
