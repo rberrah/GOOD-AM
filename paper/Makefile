@@ -14,7 +14,9 @@ REPO       := $(abspath ..)
 WORK       ?= $(abspath work)
 PY_MAIN    ?= $(REPO)/.venv/bin/python
 PY_PYSR    ?=
-JULIA      ?= $(shell command -v julia)
+# Julia: the one ../install.sh recorded in goodam.env (GOODAM_JULIA), then julia on PATH.
+JULIA_ENV  := $(shell f=$$(sed -n 's/^GOODAM_JULIA=//p' '$(REPO)/goodam.env' 2>/dev/null | tail -1); [ -x "$$f" ] && echo "$$f")
+JULIA      ?= $(or $(JULIA_ENV),$(shell command -v julia))
 PARALLEL   ?= 1
 RUN_PREFIX ?=
 export WORK PY_MAIN PY_PYSR JULIA
