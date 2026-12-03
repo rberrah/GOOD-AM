@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use GOOD-AM, please cite the article below and this software release."
+title: "GOOD-AM"
+type: software
+authors:
+  - family-names: Berrah
+    given-names: Racym
+  - family-names: Woillard
+    given-names: Jean-Baptiste
+license: PolyForm-Noncommercial-1.0.0
+repository-code: "https://github.com/rberrah/GOOD-AM"
+abstract: "Research prototype (clinical_use=false) for automated population pharmacokinetic model building. The engine is an unmodified export of the frozen article tag pillar-b-paper-v1.6.8 (commit 59bed89c)."
+keywords:
+  - pharmacometrics
+  - population pharmacokinetics
+  - NLME
+  - model building
+  - symbolic regression
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Berrah
+      given-names: Racym
+    - family-names: Woillard
+      given-names: Jean-Baptiste
+  title: "GOOD-AM: Automated Population Pharmacokinetic Model Building with Machine Learning and Symbolic Regression"
+  journal: "CPT: Pharmacometrics & Systems Pharmacology"
+  status: submitted

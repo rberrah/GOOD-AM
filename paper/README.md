@@ -1,6 +1,6 @@
 # Reproduction package: the Pillar B article
 
-> Berrah R, Woillard JB. *(title to be confirmed)*. CPT: Pharmacometrics & Systems Pharmacology, in
+> Berrah R, Woillard JB. *GOOD-AM: Automated Population Pharmacokinetic Model Building with Machine Learning and Symbolic Regression*. CPT: Pharmacometrics & Systems Pharmacology, in
 > preparation. The reference and an archived DOI (Zenodo) will be added on publication.
 
 This directory holds what is needed to regenerate the article's tables and figures from public or

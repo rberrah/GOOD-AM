@@ -384,7 +384,7 @@ published ones. Run `./install.sh` first: `make -C paper smoke` uses the Python 
 
 If you use GOOD AM, please cite:
 
-> Berrah R, Woillard JB. *(title to be confirmed)*. CPT: Pharmacometrics & Systems
+> Berrah R, Woillard JB. *GOOD-AM: Automated Population Pharmacokinetic Model Building with Machine Learning and Symbolic Regression*. CPT: Pharmacometrics & Systems
 > Pharmacology, in preparation. The final reference and an archived DOI (Zenodo) will be added on
 > publication.
 

@@ -1,0 +1,12 @@
+{
+  "title": "GOOD-AM: software release accompanying the CPT:PSP article",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Berrah, Racym"},
+    {"name": "Woillard, Jean-Baptiste"}
+  ],
+  "description": "Research prototype (clinical_use=false) for automated population pharmacokinetic model building, released with the article \"GOOD-AM: Automated Population Pharmacokinetic Model Building with Machine Learning and Symbolic Regression\" (CPT: Pharmacometrics & Systems Pharmacology, submitted). The engine is an unmodified export of the frozen article tag pillar-b-paper-v1.6.8 (commit 59bed89c). The paper/ directory regenerates the article's tables and figures from public or simulated data; results on private clinical cohorts are not reproducible from this archive.",
+  "license": {"id": "PolyForm-Noncommercial-1.0.0"},
+  "keywords": ["pharmacometrics", "population pharmacokinetics", "NLME", "model building", "symbolic regression"],
+  "access_right": "open"
+}
