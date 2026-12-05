@@ -17,6 +17,12 @@ cp "$HERE/../snapshots/pysr_env_39686332/docs/pillar_b_measurements/pysr_julia_e
 J_ENV="$(sed -n 's/^GOODAM_JULIA=//p' "$HERE/../../goodam.env" 2>/dev/null | tail -1 || true)"
 [ -x "$J_ENV" ] || J_ENV=""
 J="${JULIA:-${J_ENV:-$(command -v julia)}}"
+# The Julia depot: the SAME rule as ../run/common.sh ($JULIA_DEPOT_PATH, else goodam.env, else <repo>/.julia_depot).
+# The runners export that depot; instantiating anywhere else leaves PythonCall and SymbolicRegression
+# where the runners never look, and every discovery step then dies on "Package PythonCall ... is required".
+D_ENV="$(sed -n 's/^JULIA_DEPOT_PATH=//p' "$HERE/../../goodam.env" 2>/dev/null | tail -1 || true)"
+export JULIA_DEPOT_PATH="${JULIA_DEPOT_PATH:-${D_ENV:-$(cd "$HERE/../.." && pwd)/.julia_depot}}"
+echo "Julia depot: $JULIA_DEPOT_PATH"
 "$J" --project="$V/julia_env" -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
 cmp "$V/julia_env/Manifest.toml" "$HERE/../snapshots/pysr_env_39686332/docs/pillar_b_measurements/pysr_julia_env_2026-11-10/Manifest.toml" \
   || { echo "REFUSED: the Manifest changed during instantiation"; exit 3; }
