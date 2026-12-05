@@ -24,5 +24,5 @@ preferred-citation:
     - family-names: Woillard
       given-names: Jean-Baptiste
   title: "GOOD-AM: Automated Population Pharmacokinetic Model Building with Machine Learning and Symbolic Regression"
-  journal: "CPT: Pharmacometrics & Systems Pharmacology"
-  status: submitted
+  journal: "Clinical Pharmacokinetics"
+  status: in-preparation
