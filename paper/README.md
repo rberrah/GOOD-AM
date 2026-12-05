@@ -87,6 +87,10 @@ the campaign's structures, FOCEi) does not depend on this.
 4. Optional: `PARALLEL=n` runs n replicates at a time. `RUN_PREFIX="srun -p cpu -c 4 --mem=12G
    -t 2-00:00:00"` wraps each replicate (on a shared cluster, heavy work must not run on the login
    node; `cpu` is a partition name of the authors' cluster, use one of yours).
+5. Optional: `REPS='01 11'` runs a subset of the 20 replicates of `table2-f1`, `table2-f4` and
+   `table2-f1-60`. It is honoured by the discovery step only: transfer and scoring read all 20
+   replicates, so with a subset they are skipped and the make target says so. Compare the
+   replicates it produced with the article's artifacts instead.
 
 Each runner in `run/` repeats the command sequence of the launcher that was actually submitted. The
 originals are kept verbatim in `launchers/submitted/`; the excluded ones are listed in
