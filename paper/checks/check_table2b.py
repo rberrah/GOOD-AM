@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Table 2B: regenerated ablation (raw modes, ridge) and matched-reference results against the published ones.
+"""Supplementary Section S4.10 (draft Table 2B): regenerated ablation (raw modes, ridge) and matched-reference results against the published ones.
 
     python paper/checks/check_table2b.py <ablation|matched> <regenerated results json> [out dir]
 

@@ -36,11 +36,11 @@ Cost = allocated CPU-hours of the original runs (CPUs reserved × wall time, rea
 | Table 1A, APOD | `fetch-apod`, `table1-apod`, `check-table1` | part of 352.3 (32-arm campaign) | structure, structures visited, covariates exact; BIC ±1.0 | yes, after fetching APOD |
 | Table 1B, public rows | `fetch-monolix`, `table1-public`, `check-table1` | part of 352.3 | same | yes, with your Monolix demo copies |
 | Table 1B, Woillard and AADAPT | — | part of 352.3 | — | **no** (private) |
-| Table 2A, F1 at 120 subjects | `data`, `table2-f1`, `check-table2` | 140.9 | counts exact; per replicate ±1e-6 | yes, on Intel 4214R |
-| Table 2A, F4 | `data`, `table2-f4`, `check-table2` | 59.8 | same | yes, on Intel 4214R |
-| Table 2A, 60-subject column | `data`, `table2-f1-60` | 107.9 | compare with `published/measurements/f1_iiv_corrigee_table_2026-11-07.json` | yes, on Intel 4214R |
-| Table 2B, matched reference | `table2b-matched`, `check-table2b` | 11.9 | counts exact, p-values ±1e-9 | yes (re-insertion script without a public twin, see PROVENANCE §1) |
-| Table 2B, ablation (raw modes, ridge) | `table2b-ablation`, `check-table2b` | 158.6 | same | yes, on Intel 4214R |
+| Table 2, F1 at 120 subjects | `data`, `table2-f1`, `check-table2` | 140.9 | counts exact; per replicate ±1e-6 | yes, on Intel 4214R |
+| Table 2, F4 | `data`, `table2-f4`, `check-table2` | 59.8 | same | yes, on Intel 4214R |
+| Supplementary S4.2, F1 at 60 subjects | `data`, `table2-f1-60` | 107.9 | compare with `published/measurements/f1_iiv_corrigee_table_2026-11-07.json` | yes, on Intel 4214R |
+| Supplementary S4.10, matched reference | `table2b-matched`, `check-table2b` | 11.9 | counts exact, p-values ±1e-9 | yes (re-insertion script without a public twin, see PROVENANCE §1) |
+| Supplementary S4.10, ablation (raw modes, ridge) | `table2b-ablation`, `check-table2b` | 158.6 | same | yes, on Intel 4214R |
 | Table 3, tacrolimus final models | `table3` (prints why) | 103.0 (bootstraps) | — | **no** (private) |
 | Table 4, public rows | `table4-public`, `check-table4` | part of 52.2 | −2LL ±0.05 | partly: nlmixr2 and this engine yes, Monolix no |
 | Figure 1 | `figure1` | < 0.01 | file present | yes |
@@ -113,9 +113,14 @@ originals are kept verbatim in `launchers/submitted/`; the excluded ones are lis
   utility B, the AADAPT layer): listed with their cost in the map, not packaged.
 - **The Monolix column of Table 4**: Monolix is licensed software, and the projects are not tracked.
 
+Numbering follows the submitted manuscript (Tables 1–4). An earlier draft had a Table 2A, now Table 2 (its
+60-subject column is now Supplementary Section S4.2), and a Table 2B (matched reference, ablation), now
+reported in Supplementary Section S4.10. The make targets and the keys of `published/tables_published.json`
+keep the draft names.
+
 ## Known limitations of the package (details in PROVENANCE.md)
 
-- The re-insertion script of the matched reference (Table 2B) has no public twin: it ran at
+- The re-insertion script of the matched reference (Supplementary Section S4.10) has no public twin: it ran at
   75e1f547 (F1) and a63abbde (F4), and no commit reachable from a remote branch or a tag carries
   it. The package uses its copy exported from 75e1f547, with comments redacted,
   `snapshots/pair_reinsert_75e1f547_NO_PUBLIC_TWIN/`. No tag is pushed on those commits.

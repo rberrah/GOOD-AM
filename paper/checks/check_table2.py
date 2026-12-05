@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Table 2A and Figure 2A: regenerated scoring of the discovery layer against the published scoring.
+"""Table 2 (draft Table 2A) and Figure 2A: regenerated scoring of the discovery layer against the published scoring.
 
     python paper/checks/check_table2.py <F1|F4> <regenerated seuil6 json> [regenerated seuil10 json] [out dir]
 
 Compared with the published notation files (paper/published/measurements/), which are the source of
-Table 2A, and with the published table cells.
+Table 2, and with the published table cells.
 Tolerances (declared): counts of successes and transfers EXACT; per replicate, nn_cv_r2, bic_z,
 delta_vs_fixed and r with the true function within 1e-6 absolute. That is bit reproduction on the
 article's CPU type (Intel Xeon 4214R); on another CPU, the network and PySR differ and this check is
@@ -43,5 +43,5 @@ for thr, regen in (("6", s6), ("10", s10)):
 tab = {r[0].split(",")[0]: r for r in load(PUB / "tables_published.json")["blocks"]["Table 2A discovery at 120 subjects"]["rows"]}
 for sc, row in tab.items():
     if sc.startswith(fam):
-        print(f"  published Table 2A {sc}: re-insertion {row[2]} · transfer {row[3]} · median ΔBIC {row[4]} · r {row[5]}")
+        print(f"  published Table 2 {sc}: re-insertion {row[2]} · transfer {row[3]} · median ΔBIC {row[4]} · r {row[5]}")
 rep.finish(out)

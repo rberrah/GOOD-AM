@@ -48,9 +48,9 @@ Each directory holds the repository layout of its commit, restricted to the file
 | snapshot | commit | files | used for |
 | --- | --- | ---: | --- |
 | `v1.6.8_59bed89c` | 59bed89c | 66 | campaign (Table 1), F4 data simulator, APOD preparation |
-| `v1.6.7_a4bce596` | a4bce596 | 60 | F1 at 120 subjects (Table 2A), F1 data simulator, engine of the F1 matched pair and ablation re-insertion |
-| `v1.6.6_4b685bd8` | 4b685bd8 | 60 | F1 at 60 subjects (Table 2A, first column) |
-| `f4_ee0c5ebf` | ee0c5ebf | 60 | F4 (Table 2A), engine of the F4 matched pair and ablation re-insertion |
+| `v1.6.7_a4bce596` | a4bce596 | 60 | F1 at 120 subjects (Table 2), F1 data simulator, engine of the F1 matched pair and ablation re-insertion |
+| `v1.6.6_4b685bd8` | 4b685bd8 | 60 | F1 at 60 subjects (Supplementary S4.2) |
+| `f4_ee0c5ebf` | ee0c5ebf | 60 | F4 (Table 2), engine of the F4 matched pair and ablation re-insertion |
 | `f4_oracle_97f6b4b6` | 97f6b4b6 | 1 | `f1_oracle.py` of the F4 oracle |
 | `ablation_274bb338` | 274bb338 | 62 | ablation discovery (`--surface`), `figures_article.py` (Figure 2), `f4_qualification.py` |
 | `ablation_reseau_5f233ad8` | 5f233ad8 | 15 | matched-pair, network-utility and ablation launchers and readers (tracked after the runs) |
@@ -106,7 +106,11 @@ uses.
 
 - `tables_published.json`: the six table blocks of `docs/paper_pillar_b/final_v2/Tables.docx` at
   6c885daa (docx SHA-256 inside). Rows on private data are the aggregates the article publishes.
-- `measurements/`: the 12 tracked measurement files that carry Tables 2 and 2B and Figure 2, all on
+  Checked on 2026-12-05 against the submitted tables (final_v3 Tables.docx, MD5
+  a2878beebd78d53a0243c512a1ff7a81): every number of the submitted Tables 1–4 is present in this file;
+  only layout and labels changed (draft Table 2A = Table 2, its 60-subject column now Supplementary S4.2;
+  draft Table 2B, matched reference and ablation = Supplementary S4.10).
+- `measurements/`: the 12 tracked measurement files that carry Table 2, Supplementary S4.10 and Figure 2, all on
   simulated data, read at 32f55ff4 (`measurements/INDEX.json` gives each file's last commit and
   SHA-256).
 - `campaign_v168_public_arms.json`: for each PUBLIC arm of the frozen campaign (job 1745810), the

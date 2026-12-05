@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One replicate of the network ablation (Table 2B, raw modes or ridge): same steps as the submitted
+# One replicate of the network ablation (Supplementary S4.10, draft Table 2B; raw modes or ridge): same steps as the submitted
 # _chk/paper_b/ablation/bras.sbatch. Inputs are the published F1/F4 replicate states (copied, NN outputs
 # excluded, checked by sha256); discovery by the ablation code (snapshot ablation_274bb338, option
 # --surface); re-insertion by the family's engine (v1.6.7 for F1, f4 snapshot for F4).

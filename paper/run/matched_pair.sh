@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# One replicate of the matched reference (Table 2B): re-insertion of the retained candidate with
+# One replicate of the matched reference (Supplementary S4.10, draft Table 2B): re-insertion of the retained candidate with
 # --references C1,C2, as the tracked scripts/pillar_b/ablation_reseau/paire_appariee.sbatch (snapshot
 # ablation_reseau_5f233ad8). The re-insertion script is the 75e1f547 blob, which has NO public twin
 # (paper/PROVENANCE.md); it is placed over the family engine for this call only, in a copy.

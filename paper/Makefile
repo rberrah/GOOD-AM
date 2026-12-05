@@ -99,7 +99,7 @@ check-table2:
 	$(PY_MAIN) checks/check_table2.py F1 $(RES)/f1_n120_notation_seuil6.json $(RES)/f1_n120_notation_seuil10.json $(CHK)
 	$(PY_MAIN) checks/check_table2.py F4 $(RES)/f4_n120_notation_seuil6.json "" $(CHK)
 
-# ── Table 2B ────────────────────────────────────────────────────────────────────────────────────
+# ── Supplementary S4.10 (draft Table 2B) ──────────────────────────────────────────────────────────
 table2b-matched:
 	printf '%s %s\n' $(foreach s,F1b F1bp F1d F1e,$(foreach r,$(REPS),F1 $(s)_r$(r))) | xargs -P $(PARALLEL) -L1 bash -c \
 	  '$(RUN_PREFIX) run/matched_pair.sh $$0 $$1 $(RES)/f1_n120 $(DATA)/sim_f1_n120 $(RES)/f1_n120_notation_seuil6.json $(RES)/pair_f1'
