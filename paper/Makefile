@@ -83,17 +83,17 @@ check-table1:
 table2-f1:
 	printf '%s\n' $(foreach s,$(F1S),$(foreach r,$(REPS),$(s)_r$(r))) | xargs -P $(PARALLEL) -I{} \
 	  $(RUN_PREFIX) run/discovery_replicate.sh v1.6.7_a4bce596 $(DATA)/sim_f1_n120 $(RES)/f1_n120 {}
-	if [ "$(strip $(REPS))" != "$(strip $(ALLREPS))" ]; then $(SUBSET_MSG); else \
+	if [ "$(sort $(REPS))" != "$(sort $(ALLREPS))" ]; then $(SUBSET_MSG); else \
 	  run/transfer_and_score.sh v1.6.7_a4bce596 $(DATA)/sim_f1_n120 $(RES)/f1_n120 F1b,F1bp,F1d,F1e $(RES)/f1_n120_notation; fi
 table2-f4:
 	printf '%s\n' $(foreach s,$(F4S),$(foreach r,$(REPS),$(s)_r$(r))) | xargs -P $(PARALLEL) -I{} \
 	  $(RUN_PREFIX) run/discovery_replicate.sh f4_ee0c5ebf $(DATA)/sim_f4_n120 $(RES)/f4_n120 {}
-	if [ "$(strip $(REPS))" != "$(strip $(ALLREPS))" ]; then $(SUBSET_MSG); else \
+	if [ "$(sort $(REPS))" != "$(sort $(ALLREPS))" ]; then $(SUBSET_MSG); else \
 	  run/transfer_and_score.sh f4_ee0c5ebf $(DATA)/sim_f4_n120 $(RES)/f4_n120 F4a,F4b $(RES)/f4_n120_notation f4_oracle_97f6b4b6; fi
 table2-f1-60:
 	printf '%s\n' $(foreach s,$(F1S),$(foreach r,$(REPS),$(s)_r$(r))) | xargs -P $(PARALLEL) -I{} \
 	  $(RUN_PREFIX) run/discovery_replicate.sh v1.6.6_4b685bd8 $(DATA)/sim_f1_iiv $(RES)/f1_60 {}
-	if [ "$(strip $(REPS))" != "$(strip $(ALLREPS))" ]; then $(SUBSET_MSG); else \
+	if [ "$(sort $(REPS))" != "$(sort $(ALLREPS))" ]; then $(SUBSET_MSG); else \
 	  run/transfer_and_score.sh v1.6.6_4b685bd8 $(DATA)/sim_f1_iiv $(RES)/f1_60 F1b,F1bp,F1d,F1e $(RES)/f1_60_notation; fi
 check-table2:
 	$(PY_MAIN) checks/check_table2.py F1 $(RES)/f1_n120_notation_seuil6.json $(RES)/f1_n120_notation_seuil10.json $(CHK)
