@@ -366,8 +366,10 @@ and `ENGINE_SOURCE.json` itself. The interface (`app/`) never imports the engine
 folder and starts `engine/pillars/pillar_B_appjp/julia/scripts/stages/run_all.jl` as a separate
 process.
 
-Not included: the symbolic-discovery layer (PySR/neural-network scripts used for some analyses in
-the thesis; `run_all.jl` does not call it) and the nlmixr2 reference engine (R). The
+Not part of the engine (`engine/`): the symbolic-discovery layer (PySR/neural-network scripts;
+`run_all.jl` does not call it) and the nlmixr2 reference engine (R). Both are packaged with the
+article's reproduction package instead, under `paper/` (snapshots in `paper/snapshots/`, runners in
+`paper/run/`, environment in `paper/env/`; see `paper/README.md`). The
 literature-derived covariate priors of the thesis are not included either. Without them the
 covariate search is "blind", a mode the engine supports by design, and it is how the article
 reports covariate discovery from data alone.
