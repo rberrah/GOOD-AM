@@ -74,7 +74,7 @@ the campaign's structures, FOCEi) does not depend on this.
 
 1. Install GOOD AM (`../install.sh`; it also installs the three model files from `models/`, which
    the campaign needs). Then add the extras:
-   `.venv/bin/pip install -r paper/env/requirements-paper.txt` (matplotlib, PyYAML).
+   `.venv/bin/pip install -r paper/env/requirements-paper.txt` (matplotlib, PyYAML, SymPy).
    The Makefile, the runners in `run/` and `env/setup_pysr_env.sh` use the Julia that `install.sh`
    recorded in `goodam.env` (`GOODAM_JULIA`; the runners also take its `JULIA_DEPOT_PATH`), and
    only then `julia` on your PATH. Set `JULIA=/path/to/julia` to override both.
