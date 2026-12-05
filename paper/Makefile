@@ -95,14 +95,14 @@ check-table2:
 
 # ── Table 2B ────────────────────────────────────────────────────────────────────────────────────
 table2b-matched:
-	printf '%s\n' $(foreach s,F1b F1bp F1d F1e,$(foreach r,$(REPS),F1 $(s)_r$(r))) | xargs -P $(PARALLEL) -L1 bash -c \
+	printf '%s %s\n' $(foreach s,F1b F1bp F1d F1e,$(foreach r,$(REPS),F1 $(s)_r$(r))) | xargs -P $(PARALLEL) -L1 bash -c \
 	  '$(RUN_PREFIX) run/matched_pair.sh $$0 $$1 $(RES)/f1_n120 $(DATA)/sim_f1_n120 $(RES)/f1_n120_notation_seuil6.json $(RES)/pair_f1'
-	printf '%s\n' $(foreach s,$(F4S),$(foreach r,$(REPS),F4 $(s)_r$(r))) | xargs -P $(PARALLEL) -L1 bash -c \
+	printf '%s %s\n' $(foreach s,$(F4S),$(foreach r,$(REPS),F4 $(s)_r$(r))) | xargs -P $(PARALLEL) -L1 bash -c \
 	  '$(RUN_PREFIX) run/matched_pair.sh $$0 $$1 $(RES)/f4_n120 $(DATA)/sim_f4_n120 $(RES)/f4_n120_notation_seuil6.json $(RES)/pair_f4'
 	@echo "Then read with snapshots/ablation_reseau_5f233ad8/scripts/pillar_b/ablation_reseau/lecture_paire_appariee.py (its paths are the thesis'; see README)"
 table2b-ablation:
 	for arm in ridge modes; do \
-	  printf '%s\n' $(foreach s,$(F1S),$(foreach r,$(REPS),F1 $(s)_r$(r))) $(foreach s,$(F4S),$(foreach r,$(REPS),F4 $(s)_r$(r))) | \
+	  printf '%s %s\n' $(foreach s,$(F1S),$(foreach r,$(REPS),F1 $(s)_r$(r))) $(foreach s,$(F4S),$(foreach r,$(REPS),F4 $(s)_r$(r))) | \
 	  xargs -P $(PARALLEL) -L1 bash -c '$(RUN_PREFIX) run/ablation_arm.sh '$$arm' $$0 $$1 $(RES)/$${0,,}_n120 $(DATA)/sim_$${0,,}_n120 $(RES)/ablation_'$$arm'_$${0,,}'; \
 	done
 	@echo "Then score each arm with score_f1.py and read with ablation_reseau/lecture_ablation.py (see README)"
