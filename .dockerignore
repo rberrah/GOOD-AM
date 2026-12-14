@@ -1,0 +1,7 @@
+.venv
+.julia_depot
+.julia_bin
+runs
+logs
+engine/artifacts
+goodam.env

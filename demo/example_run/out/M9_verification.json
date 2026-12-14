@@ -1,0 +1,203 @@
+{
+    "checks": [
+        {
+            "status": "pass",
+            "threshold": "n_subjects>0,n_obs>0",
+            "gate": "model_state",
+            "message": "taille du jeu dans l'état",
+            "value": "40/360"
+        },
+        {
+            "status": "pass",
+            "threshold": "same length, finite",
+            "gate": "parameter_vector",
+            "message": "vecteur theta final cohérent",
+            "value": "params=3, theta=3"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "objective",
+            "message": "diagnostic numérique présent",
+            "value": "-3140.685841683722"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "BIC",
+            "message": "diagnostic numérique présent",
+            "value": "-3099.483113463571"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "AIC",
+            "message": "diagnostic numérique présent",
+            "value": "-3126.685841683722"
+        },
+        {
+            "status": "pass",
+            "threshold": "true",
+            "gate": "fit_converged",
+            "message": "critère de convergence du moteur",
+            "value": "true"
+        },
+        {
+            "status": "pass",
+            "threshold": "<=100.0%",
+            "gate": "rse",
+            "message": "RSE max theta/beta disponible pour qualification",
+            "value": "4.939504814615976"
+        },
+        {
+            "status": "pass",
+            "threshold": "true",
+            "gate": "covariance_usable",
+            "message": "covariance post-fit exploitable",
+            "value": "true"
+        },
+        {
+            "status": "pass",
+            "threshold": "<=1.0e10",
+            "gate": "fim_condition",
+            "message": "conditionnement de la matrice d'information",
+            "value": "3.2047799896223284"
+        },
+        {
+            "status": "pass",
+            "threshold": "true",
+            "gate": "cwres_available",
+            "message": "CWRES présents dans le contrat final",
+            "value": "true"
+        },
+        {
+            "status": "pass",
+            "threshold": "abs <= 0.5",
+            "gate": "cwres_mean",
+            "message": "biais moyen des CWRES",
+            "value": "-0.025280732023104175"
+        },
+        {
+            "status": "pass",
+            "threshold": ">=0.7",
+            "gate": "iwres_within2",
+            "message": "fraction des IWRES dans [-2,2]",
+            "value": "0.9638888888888889"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "vpc_coverage_90",
+            "message": "diagnostic simulationnel disponible",
+            "value": "0.8972222222222223"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "pcvpc_coverage_90",
+            "message": "diagnostic simulationnel disponible",
+            "value": "0.8972222222222223"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "has_steady_state",
+            "message": "diagnostic numérique présent",
+            "value": "1.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_steady_state_events",
+            "message": "diagnostic numérique présent",
+            "value": "40.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_steady_state_with_ii",
+            "message": "diagnostic numérique présent",
+            "value": "40.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_infusion_events",
+            "message": "diagnostic numérique présent",
+            "value": "0.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_lagged_dose_events",
+            "message": "diagnostic numérique présent",
+            "value": "0.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_lag_time_events",
+            "message": "diagnostic numérique présent",
+            "value": "40.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_dvid",
+            "message": "diagnostic numérique présent",
+            "value": "1.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "has_multiple_dvid",
+            "message": "diagnostic numérique présent",
+            "value": "0.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_censored",
+            "message": "diagnostic numérique présent",
+            "value": "0.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "finite",
+            "gate": "n_reset_events",
+            "message": "diagnostic numérique présent",
+            "value": "0.0"
+        },
+        {
+            "status": "pass",
+            "threshold": "0 missing",
+            "gate": "xgboost_schema",
+            "message": "toutes les features attendues sont présentes",
+            "value": "missing=0/356"
+        }
+    ],
+    "xgboost": {
+        "strict": true,
+        "missing": [
+        ],
+        "required_count": 356,
+        "missing_count": 0,
+        "schema_path": "<GOODAM>/engine/engines/saem_ude_julia/xgb_features_schema.json"
+    },
+    "status": "pass",
+    "n_pass": 25,
+    "n_fail": 0,
+    "comparability_key": {
+        "n_conv": 50,
+        "dataset_fingerprint": "n40_o360_t1040.0_y8.872",
+        "n_burnin": 30,
+        "iov": false,
+        "n_subjects": 40,
+        "n_obs": 360,
+        "engine": "saemude"
+    },
+    "stage": "M9",
+    "schema_version": "pillar_b_m9_verification_v0.1",
+    "reference_ready": true,
+    "n_warn": 0
+}

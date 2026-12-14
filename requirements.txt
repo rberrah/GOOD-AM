@@ -1,0 +1,12 @@
+# GOOD AM Python requirements (Python 3.10).
+# The four model bridges load XGBoost models that were trained and served with these exact
+# versions in the thesis environment; keep them pinned so the pickled models load unchanged.
+xgboost==3.2.0
+scikit-learn==1.7.2
+joblib==1.5.3
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+# User interface
+streamlit==1.58.0
+plotly==6.8.0

@@ -1,0 +1,7 @@
+{
+    "manifest_path": "<GOODAM>/runs/20261128-104832_smoke_quick/out/PIPE_V2_B_MODEL_MANIFEST.json",
+    "m9_status": "pass",
+    "schema_version": "pillar_b_m10_export_v0.1",
+    "summary_path": "<GOODAM>/runs/20261128-104832_smoke_quick/out/PIPE_V2_SUMMARY.json",
+    "reference_ready": true
+}

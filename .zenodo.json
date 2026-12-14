@@ -1,0 +1,25 @@
+{
+  "title": "GOOD-AM: automated population pharmacokinetic model building (software)",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Berrah, Racym"
+    },
+    {
+      "name": "Woillard, Jean-Baptiste"
+    }
+  ],
+  "description": "Research prototype (clinical_use=false) for automated population pharmacokinetic model building, released with the article \"GOOD-AM: Automated Population Pharmacokinetic Model Building and Covariate Discovery Using Machine Learning and Symbolic Regression\" (Clinical Pharmacokinetics, in preparation).",
+  "license": {
+    "id": "PolyForm-Noncommercial-1.0.0"
+  },
+  "keywords": [
+    "pharmacometrics",
+    "population pharmacokinetics",
+    "NLME",
+    "model building",
+    "symbolic regression"
+  ],
+  "access_right": "open",
+  "version": "1.0.0"
+}

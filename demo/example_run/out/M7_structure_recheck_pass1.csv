@@ -1,0 +1,11 @@
+structure,courante,status,bic,bic_courante_meme_effets,gain_vs_courante,n_effets,effets_perdus,motif_reference,bic_etat_courant,origine_reference_sortant
+1cmt_oral_Ffix,true,convergé,-3101.0382128720744,-3101.0382128720744,0.0,0,,,-3100.886362708175,reajustement
+2cmt_lag_Ffix,false,non convergé,-3067.850733120526,-3101.0382128720744,-33.18747975154838,0,,,NaN,
+2cmt_lag_mm_Ffix,false,échec,NaN,-3101.0382128720744,NaN,0,,,NaN,
+2cmt_oral_Ffix,false,convergé,-3084.8339235592707,-3101.0382128720744,-16.204289312803667,0,,,NaN,
+2cmt_transit_mm_Ffix,false,échec,NaN,-3101.0382128720744,NaN,0,,,NaN,
+2cmt_fo_mm_Ffix,false,échec,NaN,-3101.0382128720744,NaN,0,,,NaN,
+1cmt_transit_mm_Ffix,false,échec,NaN,-3101.0382128720744,NaN,0,,,NaN,
+2cmt_zero_Ffix,false,convergé,-2945.6684129069386,-3101.0382128720744,-155.36979996513583,0,,,NaN,
+1cmt_transit_Ffix_n2,false,convergé,-3033.5422656108462,-3101.0382128720744,-67.49594726122814,0,,,NaN,
+1cmt_fo_mm_Ffix,false,non convergé,-2386.088905968479,-3101.0382128720744,-714.9493069035952,0,,,NaN,

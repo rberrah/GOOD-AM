@@ -1,0 +1,18 @@
+{
+  "file": "demo_sim_1cmt_oral.csv",
+  "sha256": "79edc72e90853038ffa35c8ac6ada90fd836a474d0b34351b337c1861529b84e",
+  "kind": "SIMULATED data. No real subject, no patient data.",
+  "generator": "engine/pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl (exported unmodified from tag pillar-b-paper-v1.6.8)",
+  "command": "julia --project=engine/pillars/pillar_B_appjp/julia engine/pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl 40 2026",
+  "run": "2026-11-24, SLURM job 1784974 (compute node), Julia 1.10.9; the script writes six scenarios, this is 'sim_1cmt_oral', renamed",
+  "truth": {
+    "structure": "1cmt_oral_Ffix (one compartment, first-order absorption, linear elimination)",
+    "typical_parameters": {"KA_per_h": 1.5, "CL_L_per_h": 20.0, "V_L": 100.0},
+    "covariate_effect": "CL = 20 * exp(0.405 * CYP), i.e. x1.5 for CYP = 1 (about 40 % of subjects)",
+    "between_subject_variability": "log-normal, SD 0.2 on KA, CL and V",
+    "residual_error": "proportional, 10 %",
+    "design": "40 subjects, 5 mg every 12 h at steady state (one dose record with SS=1, II=12), 9 samples at 0.5-12 h",
+    "covariates_without_effect": ["WT", "ST", "HT", "SEX", "AGE", "NOISE (pure noise)"]
+  },
+  "units": {"TIME": "h", "AMT": "mg", "DV": "mg/L"}
+}

@@ -1,0 +1,2 @@
+# The model files must reach the SHA-256 check byte for byte: never convert line endings.
+models/*.joblib binary

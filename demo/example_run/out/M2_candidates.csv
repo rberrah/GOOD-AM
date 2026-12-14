@@ -1,0 +1,10 @@
+model,status,bic,bic_brut,ofv,iiv_level,core_rse,iwres,vpc,converged,admissible,motifs
+1cmt_oral_Ffix,convergé,-3095.52,-3095.52,-3142.61,full_km_si_converge,5.0,0.961,0.9,true,false,rse_erreur = 50.57 > 50.0
+2cmt_lag_Ffix,convergé,-3054.85,-3054.85,-3137.25,full_km_si_converge,35.5,0.964,0.917,true,false,rse_effets_fixes = 122.25 > 30.0
+2cmt_lag_mm_Ffix,convergé,-3030.02,-3030.02,-3118.31,full_km_si_converge,104.7,0.964,0.914,true,false,rse_effets_fixes = 104.73 > 30.0 · rse_erreur = 606.34 > 50.0
+2cmt_oral_Ffix,convergé,-3058.93,-3058.93,-3129.56,full_km_si_converge,15.2,0.972,0.889,true,false,rse_effets_fixes = 44.05 > 30.0
+2cmt_transit_mm_Ffix,not_evaluated_within_budget,NaN,NaN,NaN,-,NaN,NaN,NaN,false,false,NON ÉVALUÉ DANS LE BUDGET — aucune admissibilité calculée
+2cmt_fo_mm_Ffix,convergé,-3044.58,-3044.58,-3121.1,full_km_si_converge,37.9,0.975,0.908,true,false,rse_effets_fixes = 37.95 > 30.0
+1cmt_transit_mm_Ffix,not_evaluated_within_budget,NaN,NaN,NaN,-,NaN,NaN,NaN,false,false,NON ÉVALUÉ DANS LE BUDGET — aucune admissibilité calculée
+2cmt_zero_Ffix,convergé,-2907.87,-2907.87,-2978.5,full_km_si_converge,20.8,0.975,0.892,true,false,rse_effets_fixes = 145.36 > 30.0 · rse_erreur = 82.73 > 50.0
+1cmt_transit_Ffix_n2,convergé,-3025.33,-3031.22,-3078.31,full_km_si_converge,5.0,0.961,0.894,true,true,

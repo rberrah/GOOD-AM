@@ -1,0 +1,6 @@
+# GOOD AM: this file is intentionally empty of settings. It is a ROOT MARKER, not a package.
+#
+# The Python bridges under pillars/pillar_B_appjp/bridges/ locate the model files by walking up
+# from their own location to the first directory that contains a `pyproject.toml`, then reading
+# `artifacts/...` below it. Without this marker that walk could stop in an unrelated parent
+# directory. Do not delete it, and do not `pip install` this directory.
