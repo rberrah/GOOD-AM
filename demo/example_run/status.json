@@ -1,13 +1,13 @@
 {
-  "launcher_pid": 3781606,
+  "launcher_pid": 799921,
   "state": "finished",
-  "pid": 3346265,
+  "pid": 799921,
   "host": "<node>",
-  "started": 1795859314.3126147,
-  "julia_pid": 3346272,
-  "ended": 1795864477.4929209,
+  "started": 1797266980.4300315,
+  "julia_pid": 799922,
+  "ended": 1797272167.5377975,
   "exit_code": 0,
-  "wall_s": 5163.2,
+  "wall_s": 5187.1,
   "post_checks": {
     "proposer (M1)": {
       "status": "ok",

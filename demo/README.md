@@ -37,6 +37,6 @@ The simulator writes six files into `engine/pillars/pillar_B_appjp/data/` (not t
 `sim_1cmt_oral.csv`. `cmp` leaves the tracked file as it is. Measured on 30/11/2026 from a fresh
 clone: identical to the byte (SHA-256 `79edc72e…`), in about 2 minutes on 2 CPUs.
 
-`example_run/` is a finished Quick run on this dataset (the smoke test of 28/11/2026), shipped so that
+`example_run/` is a finished Quick run on this dataset (the smoke test of 14/12/2026), shipped so that
 the interface's *See an example result* button works without computing. Absolute paths and host
 names in it are anonymised; see `example_run/README.md`.

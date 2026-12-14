@@ -24,7 +24,7 @@
       "column": "CYP",
       "kind": "categorical",
       "unit": "",
-      "meaning": "CYP genotype (simulated)",
+      "meaning": "CYP genotype carrier (simulated)",
       "reference": "0"
     },
     {

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use GOOD-AM, please cite the article below and this software release."
 title: "GOOD-AM"
 type: software
-version: "1.0.0"
+version: "1.0.1"
 authors:
   - family-names: Berrah
     given-names: Racym

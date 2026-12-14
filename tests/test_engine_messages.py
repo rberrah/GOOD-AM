@@ -37,6 +37,14 @@ cases = {
         "estimability by parameter: Dict()",
     "[M3/proposition] itération 1 : 1 paire(s) proposée(s) sans SAEM — CYP->CL":
         "M3 (proposition): iteration 1: 1 covariate→parameter pair(s) proposed without SAEM: CYP->CL",
+    "[M3/proposition] itération 2 : RETIRE WT->V · coût 0.41 (forcé)":
+        "M3 (proposition): iteration 2: REMOVED WT->V · cost 0.41 (forced)",
+    "[M3] ⛔ LIGNE 8 : le modèle de covariables ajusté ENSEMBLE (CYP->CL, WT->V) rend un BIC de 330.5, PIRE que son "
+    "modèle de départ (324.12 — reçu de M2 : 324.12 · référence (c1) : 324.2). Les effets passaient chacun leur seuil ; "
+    "l'ajustement JOINT, non. Le modèle de base est retenu.":
+        "M3: ⛔ LINE 8: the covariate model fitted TOGETHER (CYP->CL, WT->V) gives a BIC of 330.5, WORSE than its "
+        "starting model (324.12 — received from M2: 324.12 · reference (c1): 324.2). Each effect passed its own "
+        "threshold; the JOINT fit did not. The base model is retained.",
     "[M2] candidat 2cmt_transit_mm_Ffix : coupé par l'horloge après 911 s (budget 900 s) — REPRISE avec 14400 s":
         "M2: candidate 2cmt_transit_mm_Ffix: cut by the clock after 911 s (budget 900 s) — RETRY with 14400 s",
     "[M2] 1cmt_iv_mm_Ffix : η_Km RETENU · convergé ET améliore le BIC : η_Km retenu · ΔBIC -627.86 · 412.3 s":

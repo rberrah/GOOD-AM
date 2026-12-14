@@ -1,0 +1,4 @@
+effect,covariate,parameter,transform,eta_corr,beta,se_beta,rse_beta_pct,delta_bic_vs_current,bic,decision,prior_supported,note
+AGE->V,AGE,V,log_ratio,,-0.1891432982030018,0.09038687852560102,47.78751316295199,-1.846093768605897,-3144.5253292037146,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
+CYP->CL,CYP,CL,binary,,0.5473381986279601,0.050477785405201495,9.222412309562293,52.111568300615545,-3146.3714229723205,KEPT_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
+CYP->CL,CYP,CL,binary,,0.5473381986279601,0.050477785405201495,9.222412309562293,52.111568300615545,-3146.3714229723205,SELECTED_PROPOSITION,false,retenu après 2 itération(s) de proposition et de retrait

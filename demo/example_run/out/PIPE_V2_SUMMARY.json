@@ -1,14 +1,20 @@
 {
     "M_FINAL_effects": [
+        "CYP->CL"
     ],
     "structural_candidates_not_evaluated_within_budget": [
         {
-            "secondes": 591.3,
+            "secondes": 560.8,
             "model": "2cmt_transit_mm_Ffix",
             "a_rendu_un_ajustement": true
         },
         {
-            "secondes": 301.5,
+            "secondes": 599.9,
+            "model": "2cmt_lag_mm_Ffix",
+            "a_rendu_un_ajustement": true
+        },
+        {
+            "secondes": 302.7,
             "model": "1cmt_transit_mm_Ffix",
             "a_rendu_un_ajustement": false
         }
@@ -33,13 +39,41 @@
         "tolerance_m2ll_similaire": 3.84,
         "rse_parametre_max_pct": 50,
         "max_candidates": 12,
-        "n_ajustements": 0,
-        "n_iterations": 1,
+        "n_ajustements": 3,
+        "n_iterations": 2,
         "corr_threshold": 0.15,
         "journal": [
             {
                 "agregation": "aucune : un sujet par patient",
                 "iteration": 1,
+                "paires": [
+                    "AGE->V",
+                    "CYP->CL"
+                ],
+                "sens": "proposition",
+                "n_patients": 40
+            },
+            {
+                "iteration": 1,
+                "retire": true,
+                "sens": "arriere",
+                "force": false,
+                "effet": "AGE->V",
+                "prefere": false,
+                "cout_retrait": -1.846093768605897
+            },
+            {
+                "iteration": 1,
+                "retire": false,
+                "sens": "arriere",
+                "force": false,
+                "effet": "CYP->CL",
+                "prefere": false,
+                "cout_retrait": 52.111568300615545
+            },
+            {
+                "agregation": "aucune : un sujet par patient",
+                "iteration": 2,
                 "paires": [
                 ],
                 "sens": "proposition",
@@ -70,19 +104,20 @@
         "n_added_by_prior": 0,
         "prior_path": ""
     },
-    "source_dataset": "<GOODAM>/runs/20261128-104832_smoke_quick/data.csv",
+    "source_dataset": "<GOODAM>/runs/20261214-174940_smoke_quick/data.csv",
     "M_FINAL_betas": {
+        "CYP->CL": 0.5497540520489055
     },
     "M_FINAL_sigma": {
         "residual_error": "proportional",
-        "sigma_prop": 0.09278384324177251,
+        "sigma_prop": 0.09329486051165108,
         "sigma_add": 0
     },
     "stopped_by_rule": false,
     "parallel_structural_model": null,
     "marginal_truncated": false,
     "completed_budget": false,
-    "bic": -3099.483113463571,
+    "bic": -3151.5808409678525,
     "mm_not_identified": false,
     "dataset_id": "data",
     "structural_candidate_time_budget_s": 300,
@@ -153,7 +188,7 @@
             }
         }
     },
-    "ofv": -3140.685841683722,
+    "ofv": -3196.4724486421173,
     "converged": true,
     "at_bound": false,
     "compound_source": "dataset_stem_heuristic",
@@ -166,9 +201,9 @@
         "regle": "L32 (O, 2026-10-31) : au-delà du seuil de divergence, la référence est la MEILLEURE des deux, c'est-à-dire le BIC le plus BAS — donc le ΔBIC est resserré quel que soit le signe de l'écart. Générique, pas « si MM ».",
         "origine": "point_fixe_eta_map",
         "seuil_de_divergence": 0.001,
-        "ecart": -4.092726157978177e-12,
-        "bic_retenu": -3094.683454705621,
-        "bic_point_fixe": -3094.683454705621,
-        "bic_optimisation_separee": -3094.683454705617
+        "ecart": 0,
+        "bic_retenu": -3094.259854671705,
+        "bic_point_fixe": -3094.259854671705,
+        "bic_optimisation_separee": -3094.259854671705
     }
 }

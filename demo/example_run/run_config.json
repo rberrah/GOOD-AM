@@ -1,5 +1,5 @@
 {
-  "created": "2026-11-28T10:48:32+0100",
+  "created": "2026-12-14T17:49:40+0100",
   "options": {
     "n_burnin": 30,
     "n_conv": 50,
@@ -23,9 +23,9 @@
     "--project=<GOODAM>/engine/pillars/pillar_B_appjp/julia",
     "<GOODAM>/engine/pillars/pillar_B_appjp/julia/scripts/stages/run_all.jl",
     "--dataset",
-    "<GOODAM>/runs/20261128-104832_smoke_quick/data.csv",
+    "<GOODAM>/runs/20261214-174940_smoke_quick/data.csv",
     "--outdir",
-    "<GOODAM>/runs/20261128-104832_smoke_quick/out",
+    "<GOODAM>/runs/20261214-174940_smoke_quick/out",
     "--engine",
     "saemude",
     "--max-loops",
@@ -59,34 +59,23 @@
     "JULIA_DEPOT_PATH": "<GOODAM>/.julia_depot"
   },
   "cwd": "<GOODAM>/engine/pillars/pillar_B_appjp/julia",
-  "launch_prefix": [
-    "srun",
-    "--partition=gold-umr1248-rtx6000",
-    "--cpus-per-task=4",
-    "--mem=8G",
-    "--time=4:00:00",
-    "--job-name=goodam_smoke"
-  ],
+  "launch_prefix": [],
   "engine_source": {
-    "source_repository": "pk-digital-twin-thesis (private thesis repository, Pillar B only)",
+    "source_repository": "thesis repository of the first author (private)",
     "tag": "pillar-b-paper-v1.6.8",
     "commit": "59bed89c0f7313a1a203b949748e4718318ac5a5",
     "how": "git archive <tag> <paths> | tar -x ; files are byte-identical to the tag (git blob ids below). The tag's 'pillars/pillar_B_appjp/bridges' is a symlink to 'src/pkdt/pillar_b/bridges'; the five bridge files used by the chain are stored here as real files at the symlink's path.",
-    "not_modified": true,
+    "not_modified": false,
     "added_by_goodam": [
       "pyproject.toml (root marker read by the bridges, no settings)",
-      "ENGINE_SOURCE.json (this file)"
+      "ENGINE_SOURCE.json (this file)",
+      "src/pkdt/pillar_b/__init__.py (empty package marker; the original imports modules GOOD AM does not ship)"
     ],
     "files": [
       {
         "path": "engines/saem_ude_julia/Project.toml",
         "tag_path": "engines/saem_ude_julia/Project.toml",
         "git_blob": "935ef91b5832165cceb943c30c6bfcad1cfc2a24"
-      },
-      {
-        "path": "engines/saem_ude_julia/README.md",
-        "tag_path": "engines/saem_ude_julia/README.md",
-        "git_blob": "65adec451f68a62c609808d2acf92e07194d22f6"
       },
       {
         "path": "engines/saem_ude_julia/src/SaemUDE.jl",
@@ -139,11 +128,6 @@
         "git_blob": "4846759aae136e4e81ccb3116da925d89c4cd973"
       },
       {
-        "path": "pillars/pillar_B_appjp/julia/README.md",
-        "tag_path": "pillars/pillar_B_appjp/julia/README.md",
-        "git_blob": "bbedef8eb60f8b93b1369c54c14ed1761183075e"
-      },
-      {
         "path": "pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl",
         "tag_path": "pillars/pillar_B_appjp/julia/scripts/simulate_pk.jl",
         "git_blob": "8d7c7e973dc0f6b258fc9c82d08069e40d0d6e39"
@@ -171,7 +155,8 @@
       {
         "path": "pillars/pillar_B_appjp/julia/src/base_utils.jl",
         "tag_path": "pillars/pillar_B_appjp/julia/src/base_utils.jl",
-        "git_blob": "bc41d9b0a39d3b7af4a643000bcee8bbd2d1d00d"
+        "git_blob": "ad72899c412acfd976483f35d47ec3c6af357f7c",
+        "note": "comments redacted by GOOD AM (see comment_redactions)"
       },
       {
         "path": "pillars/pillar_B_appjp/julia/src/diagnostics_appliques.jl",
@@ -191,7 +176,8 @@
       {
         "path": "pillars/pillar_B_appjp/julia/src/engine/adapter.jl",
         "tag_path": "pillars/pillar_B_appjp/julia/src/engine/adapter.jl",
-        "git_blob": "a8aff661d86b615b19c6469eee388c87c0ce0527"
+        "git_blob": "9f0d88d59953c0187c838105d5911af250e46285",
+        "note": "comments redacted by GOOD AM (see comment_redactions)"
       },
       {
         "path": "pillars/pillar_B_appjp/julia/src/engine/bootstrap.jl",
@@ -261,7 +247,8 @@
       {
         "path": "pillars/pillar_B_appjp/julia/src/stages/m0_base.jl",
         "tag_path": "pillars/pillar_B_appjp/julia/src/stages/m0_base.jl",
-        "git_blob": "b26e25d03de0383659fef7d1cebf1c40bd4aedeb"
+        "git_blob": "482e7d47ef6324a769fabb2bdda18d1a5355b518",
+        "note": "comments redacted by GOOD AM (see comment_redactions)"
       },
       {
         "path": "pillars/pillar_B_appjp/julia/src/stages/m10_export.jl",
@@ -327,10 +314,68 @@
         "path": "pillars/pillar_B_appjp/structural_discovery/scripts/add_loglinear_profile_features_v078.py",
         "tag_path": "pillars/pillar_B_appjp/structural_discovery/scripts/add_loglinear_profile_features_v078.py",
         "git_blob": "0e5a482d257061a643964fa1de00b3abffbca7ea"
+      },
+      {
+        "path": "scripts/pillar_b/export_ebe.jl",
+        "tag_path": "scripts/pillar_b/export_ebe.jl",
+        "git_blob": "c0ed9da3747c063905c8d55229ad861abe7e6de3",
+        "note": "comments redacted by GOOD AM (see comment_redactions)"
+      },
+      {
+        "path": "scripts/pillar_b/reinsert_discovered.jl",
+        "tag_path": "scripts/pillar_b/reinsert_discovered.jl",
+        "git_blob": "8b9204d161abeb012b6b4f4347c0fdba30c4dc20",
+        "note": "comments redacted by GOOD AM (see comment_redactions)"
+      },
+      {
+        "path": "src/pkdt/__init__.py",
+        "tag_path": "src/pkdt/__init__.py",
+        "git_blob": "cb3e74dceff6e5bba4ebc25f91304bb19478545b"
+      },
+      {
+        "path": "src/pkdt/pillar_b/discovery/__init__.py",
+        "tag_path": "src/pkdt/pillar_b/discovery/__init__.py",
+        "git_blob": "04eeae856052b3d64f1ecb518914e3c72c43a281"
+      },
+      {
+        "path": "src/pkdt/pillar_b/discovery/nn_pysr_covariates.py",
+        "tag_path": "src/pkdt/pillar_b/discovery/nn_pysr_covariates.py",
+        "git_blob": "693e95afbfb747425bad3ed33c3f331d1b34b398",
+        "note": "comments redacted by GOOD AM (see comment_redactions)"
       }
     ],
     "clinical_use": false,
-    "research_poc_only": true
+    "research_poc_only": true,
+    "modification": "COMMENTS ONLY. Comment passages that described individual patients of real (private) datasets were rewritten without the individual details, and one small count was bounded. No code line changed (every changed line is a '#' comment). All other files are byte-identical to the tag.",
+    "comment_redactions": [
+      {
+        "path": "pillars/pillar_B_appjp/julia/src/base_utils.jl",
+        "goodam_blob": "ad72899c412acfd976483f35d47ec3c6af357f7c"
+      },
+      {
+        "path": "pillars/pillar_B_appjp/julia/src/engine/adapter.jl",
+        "goodam_blob": "9f0d88d59953c0187c838105d5911af250e46285"
+      },
+      {
+        "path": "pillars/pillar_B_appjp/julia/src/stages/m0_base.jl",
+        "goodam_blob": "482e7d47ef6324a769fabb2bdda18d1a5355b518"
+      },
+      {
+        "path": "scripts/pillar_b/export_ebe.jl",
+        "goodam_blob": "c0ed9da3747c063905c8d55229ad861abe7e6de3"
+      },
+      {
+        "path": "scripts/pillar_b/reinsert_discovered.jl",
+        "goodam_blob": "8b9204d161abeb012b6b4f4347c0fdba30c4dc20"
+      },
+      {
+        "path": "src/pkdt/pillar_b/discovery/nn_pysr_covariates.py",
+        "goodam_blob": "693e95afbfb747425bad3ed33c3f331d1b34b398"
+      }
+    ],
+    "removed_by_goodam": [
+      "engines/saem_ude_julia/README.md and pillars/pillar_B_appjp/julia/README.md (developer notes)"
+    ]
   },
   "models": [
     {

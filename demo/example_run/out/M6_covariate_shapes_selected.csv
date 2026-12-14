@@ -1,1 +1,2 @@
 effect,covariate,parameter,shape,beta,rse_beta_pct,individual_delta_bic
+CYP->CL:binary,CYP,CL,binary,0.5451863738427426,9.464113390581096,53.299208397389975

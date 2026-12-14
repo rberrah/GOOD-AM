@@ -19,21 +19,21 @@
             "threshold": "finite",
             "gate": "objective",
             "message": "diagnostic numérique présent",
-            "value": "-3140.685841683722"
+            "value": "-3196.4724486421173"
         },
         {
             "status": "pass",
             "threshold": "finite",
             "gate": "BIC",
             "message": "diagnostic numérique présent",
-            "value": "-3099.483113463571"
+            "value": "-3151.5808409678525"
         },
         {
             "status": "pass",
             "threshold": "finite",
             "gate": "AIC",
             "message": "diagnostic numérique présent",
-            "value": "-3126.685841683722"
+            "value": "-3180.4724486421173"
         },
         {
             "status": "pass",
@@ -47,7 +47,7 @@
             "threshold": "<=100.0%",
             "gate": "rse",
             "message": "RSE max theta/beta disponible pour qualification",
-            "value": "4.939504814615976"
+            "value": "4.257715557501788"
         },
         {
             "status": "pass",
@@ -61,7 +61,7 @@
             "threshold": "<=1.0e10",
             "gate": "fim_condition",
             "message": "conditionnement de la matrice d'information",
-            "value": "3.2047799896223284"
+            "value": "7.594117790716003"
         },
         {
             "status": "pass",
@@ -75,14 +75,14 @@
             "threshold": "abs <= 0.5",
             "gate": "cwres_mean",
             "message": "biais moyen des CWRES",
-            "value": "-0.025280732023104175"
+            "value": "-0.02110105231545258"
         },
         {
             "status": "pass",
             "threshold": ">=0.7",
             "gate": "iwres_within2",
             "message": "fraction des IWRES dans [-2,2]",
-            "value": "0.9638888888888889"
+            "value": "0.9666666666666667"
         },
         {
             "status": "pass",

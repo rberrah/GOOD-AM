@@ -82,7 +82,7 @@ QUICK_TRADEOFFS = [
 ]
 #: Measured wall times quoted on screen 2 (sources: README, "How long a run takes").
 MEASURED_TIMES = {
-    "quick_demo": "1 h 26 min (smoke test of 28/11/2026, one 4-CPU node: M2 35 min, M7 46 min)",
+    "quick_demo": "1 h 26 min (smoke test of 14/12/2026, one 4-CPU node: M2 30 min, M7 53 min)",
     "article_campaign": "median 3.0 h, from 6 min to 10.7 h over the article's 16 discovery datasets",
 }
 
@@ -473,7 +473,11 @@ def prepare(df: pd.DataFrame, roles: dict, covs: list) -> tuple:
             out = pd.concat([out, pd.DataFrame(extra)], ignore_index=True)
         out = out.drop(columns=["ADDL"])
     out["_order"] = range(len(out))
-    out = out.sort_values(["ID", "TIME", "_order"], kind="stable").drop(columns="_order")
+    # Integer IDs are sorted as numbers (1, 2, ..., 10), not as text (1, 10, 2): the engine reads its
+    # subjects in file order and groups integer IDs in numeric order, and the two orders must agree.
+    num = pd.to_numeric(out["ID"], errors="coerce")
+    out["_id"] = num if num.notna().all() else out["ID"]
+    out = out.sort_values(["_id", "TIME", "_order"], kind="stable").drop(columns=["_order", "_id"])
     lead = ["ID", "TIME", "DV", "AMT", "EVID", "MDV", "CMT"] + [k for k in ("SS", "II", "RATE") if k in out]
     out = out[lead + passed].reset_index(drop=True)
     return out, passed, notes

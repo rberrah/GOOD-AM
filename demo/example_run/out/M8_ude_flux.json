@@ -2,11 +2,11 @@
     "note": "diagnostic post-hoc uniquement; aucune modification de structure",
     "stage": "M8",
     "basis": "native_residuals_lasso_distillation",
-    "max_abs_relative_ires": 0.2882765102656603,
+    "max_abs_relative_ires": 0.2732441886964273,
     "engine": "saemude",
     "min_ipred_abs": 1.0e-6,
     "kind": "posthoc_flux_screen",
-    "mean_abs_relative_ires": 0.07149900095892693,
+    "mean_abs_relative_ires": 0.07135160190141267,
     "reinjected": false,
     "expression": "0",
     "status": "no_signal",
@@ -20,11 +20,11 @@
     ],
     "n_points": 360,
     "source_fit": {
-        "bic": -3100.0245953758003,
+        "bic": -3152.3224041750104,
         "residual_error": "proportional",
         "iov": false,
         "structure": "1cmt_oral_Ffix",
         "converged": true,
-        "n_covariate_effects": 0
+        "n_covariate_effects": 1
     }
 }

@@ -21,6 +21,22 @@ import re
 N = r"-?[0-9][0-9.eE+-]*"            # a number as the engine prints it
 S = r"[^\s·]+"                        # one token without spaces or the "·" separator
 
+# Line 8 of M3 and M6 (a final model is never worse than the model the stage received): printed as a
+# stage line and kept as a warning, with the same body.
+_M3_LINE8 = (rf"le modèle de covariables ajusté ENSEMBLE \((?P<nm>.*?)\) rend un BIC de (?P<b1>{N}), PIRE que son "
+             rf"modèle de départ \((?P<b2>\S+) — reçu de M2 : (?P<b3>\S+) · référence \(c1\) : (?P<b4>[^)\s]+)\)\. "
+             r"Les effets passaient chacun leur seuil ; l'ajustement JOINT, non\. Le modèle de base est retenu\.$")
+_M3_LINE8_EN = ("the covariate model fitted TOGETHER ({nm}) gives a BIC of {b1}, WORSE than its starting model ({b2} — "
+                "received from M2: {b3} · reference (c1): {b4}). Each effect passed its own threshold; the JOINT fit "
+                "did not. The base model is retained.")
+_M6_LINE8 = (rf"les formes retenues ajustées ENSEMBLE \((?P<nm>.*?)\) rendent un BIC de (?P<b1>{N}), PIRE que le "
+             rf"modèle REÇU de M3 \((?P<b2>{N})\)\. Cet étage n'applique RIEN : le modèle de M3, covariables "
+             rf"comprises, est conservé tel quel\. \(La base de criblage de M6, sans covariable, vaut (?P<b3>\S+) et "
+             r"n'est PAS le repli\.\)$")
+_M6_LINE8_EN = ("the retained shapes fitted TOGETHER ({nm}) give a BIC of {b1}, WORSE than the model RECEIVED from M3 "
+                "({b2}). This stage applies NOTHING: the M3 model, covariates included, is kept as it is. (The "
+                "screening base of M6, without covariates, is {b3} and is NOT the fallback.)")
+
 # (id, regex, English template, optional GOOD AM note)
 _LINES = [
     ("units", rf"^\[unités\] DV ×(?P<f>{N}) → mg/L\s+\(unité : (?P<u>[^,]*), source du facteur : (?P<src>[^)]*)\)$",
@@ -87,6 +103,12 @@ _LINES = [
      "M3 (proposition): start with {n} effect(s) carried over{rest}", None),
     ("m3_p_iter", r"^\[M3/proposition\] itération (?P<i>\d+) : (?P<n>\d+) paire\(s\) proposée\(s\) sans SAEM — ?(?P<l>.*)$",
      "M3 (proposition): iteration {i}: {n} covariate→parameter pair(s) proposed without SAEM{l_txt}", None),
+    ("m3_p_drop_forced", rf"^\[M3/proposition\] itération (?P<i>\d+) : RETIRE (?P<pr>\S+) · coût (?P<k>{N}) \(forcé\)$",
+     "M3 (proposition): iteration {i}: REMOVED {pr} · cost {k} (forced)", None),
+    ("m3_p_drop", rf"^\[M3/proposition\] itération (?P<i>\d+) : RETIRE (?P<pr>\S+) · coût (?P<k>{N})$",
+     "M3 (proposition): iteration {i}: REMOVED {pr} · cost {k}", None),
+    ("m3_line8", r"^\[M3\] ⛔ LIGNE 8 : " + _M3_LINE8, "M3: ⛔ LINE 8: " + _M3_LINE8_EN, None),
+    ("m6_line8", r"^\[M6\] ⛔ LIGNE 8 : " + _M6_LINE8, "M6: ⛔ LINE 8: " + _M6_LINE8_EN, None),
     ("m3_p_stop", r"^\[M3/proposition\] arrêt : (?P<m>\S+) · (?P<n>\d+) terme\(s\) retenu\(s\) en (?P<i>\d+) itération\(s\) et (?P<a>\d+) ajustement\(s\)$",
      "M3 (proposition): stop ({m}) · {n} term(s) retained after {i} iteration(s) and {a} fit(s)", None),
     ("m3", rf"^\[M3\] covariables retenues = (?P<n>\d+) · BIC = (?P<b>{N})$",
@@ -149,6 +171,8 @@ _WARNINGS = [
      "the retained structure from 2cmt_iv_mm to 1cmt_iv_mm. CONSEQUENCE TO READ: this arm loses the η on Km probe "
      "on ALL its candidates — it is the per-candidate budget that must avoid this, not this rule.",
      _KM_B_NOTE),
+    ("w_m3_line8", r"^M3/ligne 8 : " + _M3_LINE8, "M3 (line 8): " + _M3_LINE8_EN, None),
+    ("w_m6_line8", r"^M6/ligne 8 : " + _M6_LINE8, "M6 (line 8): " + _M6_LINE8_EN, None),
 ]
 _WARNINGS = [(i, re.compile(rx, re.S), en, note) for i, rx, en, note in _WARNINGS]
 
