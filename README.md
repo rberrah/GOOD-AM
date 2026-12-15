@@ -162,9 +162,7 @@ simulated datasets it ranked the true structure first in 24 % of cases and in it
 3. **`ADDL` and irregular dosing.** GOOD AM writes `ADDL` doses out as dose rows before the run, but
    some stages summarise each subject's dosing as one dose and one interval. Changing doses or
    intervals within a subject are then only partly represented; the interface warns about it.
-4. **The covariate step can miss a real effect**, as on the demo (`CYP` on clearance is not
-   retained). Check the covariate diagnostics before trusting a "no covariate" result.
-5. **The engine logs in French.** The interface translates the messages it shows; an unknown
+4. **The engine logs in French.** The interface translates the messages it shows; an unknown
    message is shown as is, marked `[untranslated]`. One M2 warning quotes an outdated proposer
    figure (36 %); the current one is given under [Model files](#model-files).
 
