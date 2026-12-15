@@ -23,13 +23,14 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_messages as em  # noqa: E402
 import goodam_core as gc  # noqa: E402
+import history  # noqa: E402
 import ui  # noqa: E402
 
 st.set_page_config(page_title="GOOD AM", page_icon="💊", layout="wide")
 ui.style()
 
 RESULTS, PROGRESS = ("Model", "Build history") if gc.DEMO_MODE else ("4 · Results", "3 · Progress")
-PAGES = (["Overview", RESULTS, PROGRESS, "About"] if gc.DEMO_MODE
+PAGES = (["Overview", PROGRESS, RESULTS, "About"] if gc.DEMO_MODE
          else ["1 · Data", "2 · Run options", PROGRESS, RESULTS, "About"])
 
 
@@ -304,10 +305,13 @@ def page_progress():
         state = stt.get("state", "unknown")
         elapsed = (stt.get("ended") or time.time()) - stt.get("started", time.time())
         st.subheader(f"Status: {STATE_TEXT.get(state, state)} · {elapsed / 60:.0f} min"
-                     + (f" · on {stt['host']}" if stt.get("host") else ""))
+                     + (f" · on {stt['host']}" if stt.get("host") and not gc.is_example(run) else ""))
         if stt.get("note"):
             st.warning(stt["note"])
         done = set(stt["stages_done"])
+        if state == "finished":
+            history.render(run, done)
+            return state
         nxt = next((s for s in gc.STAGE_IDS if s not in done), None)
         rows = []
         for sid, title, expl in gc.STAGES:

@@ -18,8 +18,17 @@ assert all(gc.run_from_label(gc.run_label(r)) == r for r in runs)
 at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=90)
 at.run()
 assert not at.exception, [e.value for e in at.exception]
-assert list(at.sidebar.radio[0].options) == ["Overview", "Model", "Build history", "About"]
+assert list(at.sidebar.radio[0].options) == ["Overview", "Build history", "Model", "About"]
 assert len([b for b in at.button if b.label == "Open"]) == len(runs)
+at.sidebar.radio[0].set_value("Model")
+at.run()
+for r in runs:                                     # every shipped run renders its Build history page
+    at.sidebar.radio[0].set_value("Build history")
+    at.run()
+    at.selectbox(key="run_pick").set_value(gc.run_label(r))
+    at.run()
+    assert not at.exception, ("history", r.name, [e.value for e in at.exception])
+    assert any(h.value == "BIC as the model was built" for h in at.subheader), r.name
 at.sidebar.radio[0].set_value("Model")
 at.run()
 assert not [b for b in at.button if b.label == "Start the run"]
