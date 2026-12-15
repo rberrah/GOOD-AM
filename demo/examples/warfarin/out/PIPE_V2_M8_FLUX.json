@@ -1,0 +1,42 @@
+{
+    "note": "signal non lineaire detecte; l'homologue saturable A ETE TESTE par le re-controle M7 a jeu d'effets egal et REJETE (gain -228.19 BIC, seuil 10)",
+    "stage": "M8",
+    "basis": "native_residuals_lasso_distillation",
+    "max_abs_relative_ires": 1.7772171823122334,
+    "engine": "saemude",
+    "min_ipred_abs": 1.0e-6,
+    "kind": "posthoc_flux_screen",
+    "mean_abs_relative_ires": 0.07853984166556925,
+    "reinjected": false,
+    "expression": "-0.0429*CONC + -4.6995*CONC/(CONC+1.606) + 4.5925*CONC/(CONC+4.817)",
+    "status": "nonlinear_signal",
+    "trainable_ude": false,
+    "r2": 0.33511287262773215,
+    "nonlinear_detected": true,
+    "mm_axis_examined": "teste_par_m7",
+    "target_flux": "elimination",
+    "schema_version": "pillar_b_m8_flux_v0.1",
+    "terms": [
+        {
+            "feature": "CONC",
+            "coefficient": -0.0429
+        },
+        {
+            "feature": "CONC/(CONC+1.606)",
+            "coefficient": -4.6995
+        },
+        {
+            "feature": "CONC/(CONC+4.817)",
+            "coefficient": 4.5925
+        }
+    ],
+    "n_points": 241,
+    "source_fit": {
+        "bic": 685.5120445276641,
+        "residual_error": "combined",
+        "iov": false,
+        "structure": "1cmt_lag_Ffix",
+        "converged": true,
+        "n_covariate_effects": 1
+    }
+}

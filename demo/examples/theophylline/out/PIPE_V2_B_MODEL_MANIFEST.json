@@ -1,0 +1,1791 @@
+{
+    "selected_models": {
+        "final": {
+            "parameter": "",
+            "score": {
+                "bic": 333.3023738010395,
+                "rse_max_pct": 22.941204006004025,
+                "cwres_mean": -0.03545870585687523,
+                "cwres_sd": 1.0786743879246825,
+                "ofv": 285.18053024731535,
+                "verification_status": "pass"
+            },
+            "structural_model": "1cmt_lag_Ffix",
+            "residual_error": {
+                "sigma_prop": 0.056147217545366085,
+                "sigma_add": 0.2611786674462952,
+                "form": "combined"
+            },
+            "covariate_effects": [
+            ],
+            "parameters": [
+                {
+                    "parameter": "KA",
+                    "iov_cv_pct": null,
+                    "rse_pct": 22.941204006004025,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "rate",
+                    "theta": 2.471330104664522,
+                    "omega": 0.5839172558023309,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "1/h",
+                    "omega_cv_pct": 76.41447871982972
+                },
+                {
+                    "parameter": "TLAG",
+                    "iov_cv_pct": null,
+                    "rse_pct": 20.185719667745314,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "time",
+                    "theta": 0.11943298699952382,
+                    "omega": 0.3050034669175007,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "h",
+                    "omega_cv_pct": 55.22711896500674
+                },
+                {
+                    "parameter": "CL",
+                    "iov_cv_pct": null,
+                    "rse_pct": 7.643325815244389,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "clearance",
+                    "theta": 2.680324691912877,
+                    "omega": 0.0667399260202038,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "L/h (apparent, /F)",
+                    "omega_cv_pct": 25.834071692283388
+                },
+                {
+                    "parameter": "V",
+                    "iov_cv_pct": null,
+                    "rse_pct": 4.366972662926895,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "volume",
+                    "theta": 32.80518584585594,
+                    "omega": 0.02055207646970096,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "L (apparent, /F)",
+                    "omega_cv_pct": 14.335995420514392
+                }
+            ],
+            "absorption_rate_limiting": false,
+            "model_id": "B_FINAL",
+            "covariate": ""
+        }
+    },
+    "not_testable_appu_modules": [
+    ],
+    "pillar_b_version": "2.0.0-staged",
+    "base_fit_mode_quality_is_first_fit": "`base_fit_diagnostics` (prefixe `base_`) decrit le PREMIER ajustement de M0, pas le modele retenu ; `retained_fit_*` ci-dessus decrit le modele que ce manifeste publie.",
+    "omega_rse_method": "sample_variance_wishart_approx_function_of_n_subjects_only",
+    "models_sha256": {
+        "proposer": "a2d3b97c109b79a71eab01b0db0e7f18e61368f53446413c6efe94b4eaf5b639",
+        "policy": "01600e2be5c74812f389270b1eec8e1e186b2fd14d5887bfda16f75bb17e7421",
+        "adjudicator": "e19d075448f2d3ecabb598974aa08985650f19c1a62e0f00305c9724fa9af62b"
+    },
+    "covariate_model_origin": "none",
+    "retained_fit_mode_quality": {
+        "marginal_modes_au_dessus_1e4": 2,
+        "marginal_truncated": false,
+        "marginal_grad_inf_median": 5.447442052997076e-6,
+        "marginal_modes_au_dessus_1e2": 0,
+        "marginal_modes_not_converged": 11,
+        "marginal_grad_inf_max": 0.00016319385132135267,
+        "marginal_newton_cap": 50,
+        "marginal_grad_inf_q90": 0.0001120987609404267,
+        "marginal_n_grads_finis": 12,
+        "marginal_n_subjects": 12
+    },
+    "validation_status": "schema_validated",
+    "xgboost_features": {
+        "n_time_varying_covariates": 0,
+        "n_lag_time_events": 12,
+        "n_covariates_loaded": 0,
+        "s_add": 0.2611786674462952,
+        "frac_obs_before_2h_proxy": 0.3333333333333333,
+        "vpc_occasion_coverage_90_min": 0.8455284552845529,
+        "covariance_param_count": 4,
+        "cwres_sd_x_terminal_window": 1.0786743879246825,
+        "pcvpc_dvid_low_miss_max_frac": 0.03333333333333333,
+        "vpc_occasion_median_abs_error_max": 0.8548179515058711,
+        "AIC_x_terminal_window": 305.18053024731535,
+        "pcvpc_bin_max_n": 15,
+        "n_lagged_dose_events": 12,
+        "n_dose_rows_log1p": 2.5649493574615367,
+        "vpc_bin_method": "equal_count_time",
+        "design_multilevel_dose_proxy": 1,
+        "ss_appels_pas_e": 0,
+        "n_occasion_varying_covariates": 0,
+        "n_iov_cv_gt200": 0,
+        "vpc_occasion_coverage_90_rmse": 0.05447154471544713,
+        "has_occasion_varying_covariates": 0,
+        "cwres_distribution_mean": -0.19075171926966186,
+        "rse_median": 21.56346183687467,
+        "admissibilite_statut": "admissible",
+        "rse_KA": 22.941204006004025,
+        "lag_time_max": 0.11943298699952382,
+        "cwres_time_slope_x_absorption_poor": 0,
+        "cwres_time_slope_x_terminal_window": -0.0007184902536001219,
+        "se_available": 1,
+        "n_obs_per_subject": 10.25,
+        "dose_levels_count_proxy": 11,
+        "omega_CL": 0.0667399260202038,
+        "se_KA": 0.5669528809728808,
+        "cwres_abs_mean_x_absorption_poor": 0,
+        "logLik": -142.59026512365767,
+        "omega_condition": 28.411594159995214,
+        "vpc_dvid_high_miss_max_frac": 0.12195121951219512,
+        "vpc_occasion_max_n": 123,
+        "pcvpc_rmse_median": 1.9327702887887839,
+        "rse_max_pct_x_sparse_design": 0,
+        "vpc_bin_high_miss_max_frac": 0.2,
+        "cwres_pred_slope_x_terminal_window": 0.05794834590820059,
+        "curve_decline_slope_ratio": 0.02453489334034981,
+        "curve_terminal_slope": -2.7002943410751574,
+        "delta_bic_vs_best": 0,
+        "design_single_dose_proxy": 0,
+        "theta_CL": 2.680324691912877,
+        "eta_shrinkage_V": 0.012672993578067615,
+        "ss_appels": 0,
+        "ofv": 285.18053024731535,
+        "se_OMEGA_V": 0.00876343485187106,
+        "design_absorption_dense_proxy": 1,
+        "eta_shrinkage_available": 1,
+        "objective_x_absorption_poor": 0,
+        "subjects_per_dose_log1p": 0.7375989431307791,
+        "design_multidose_proxy": 1,
+        "cv_TLAG": 55.22711896500674,
+        "fim_ill_conditioned": 0,
+        "vpc_dvid_coverage_90_rmse": 0.05447154471544713,
+        "marginal_grad_inf_median": 5.447442052997076e-6,
+        "vpc_coverage_50": 0.4715447154471545,
+        "pcvpc_dvid_coverage_90_max": 0.85,
+        "vpc_coverage": 0.8455284552845529,
+        "cwres_abs_mean_x_terminal_window": 0.7984566121586282,
+        "pcvpc_dvid_n_groups": 1,
+        "omega_cv_max_pct_x_absorption_informative": 76.41447871982972,
+        "frac_eta_shrinkage_under_30": 1,
+        "pcvpc_bin_coverage_90_rmse": 0.10540925533894598,
+        "iiv_TLAG": 1,
+        "objective_x_terminal_window": 285.18053024731535,
+        "pcvpc_occasion_high_miss_max_frac": 0.11666666666666667,
+        "omega_cv_max_pct_x_terminal_window": 76.41447871982972,
+        "design_sparse_proxy": 0,
+        "n_obs_before_3h_proxy": 51,
+        "rse_V": 4.366972662926895,
+        "marginal_objective_truncated": 0,
+        "rse_OMEGA_CL": 42.640143271122085,
+        "vpc_bin_min_n": 15,
+        "n_dvid": 1,
+        "n_params": 4,
+        "n_censored_interval": 0,
+        "n_sujets_eta_evaluables": 12,
+        "pcvpc_n_bins": 8,
+        "median_obs_per_subject": 10,
+        "has_absorption_window_proxy": 1,
+        "pcvpc_dvid_coverage_90_rmse": 0.050000000000000044,
+        "pcvpc_bin_coverage_90_min": 0.6666666666666666,
+        "iwres_mean": -0.07233341092928741,
+        "n_lag_time_unresolved": 0,
+        "covariance_rank_proxy": 4,
+        "logLik_x_absorption_informative": -142.59026512365767,
+        "rse_median_pct_x_sparse_design": 0,
+        "n_obs_2_8h_proxy": 46,
+        "vpc_occasion_coverage_50_rmse": 0.028455284552845517,
+        "pcvpc_dvid_max_n": 120,
+        "sigma_median": 0.056147217545366085,
+        "pred_error_distribution_rmse": 0.2977071004593767,
+        "covariance_projected_spd": 0,
+        "residual_error_model": "combined",
+        "pcvpc_nsim": 500,
+        "objective_x_multidose_design": 0,
+        "n_infusion_events": 0,
+        "rse_sigma_prop": 12.678725713997435,
+        "rel_observation_span_over_tmax": 21.71806167400881,
+        "cwres_pred_slope": 0.05794834590820059,
+        "vpc_iov_enabled": 0,
+        "cv_CL": 25.834071692283388,
+        "omega_diag_max": 0.5839172558023309,
+        "cwres_absorption_sd": 1.4208571008596587,
+        "raw_TLAG": -2.124999843152163,
+        "BIC_x_sparse_design": 0,
+        "n_obs_before_2h_proxy": 41,
+        "cwres_abs_mean_x_multidose_design": 0,
+        "rse_max_pct": 22.941204006004025,
+        "n_observations": 123,
+        "n_dose_events_per_subject": 1,
+        "n_steady_state_unresolved": 0,
+        "n_censored": 0,
+        "omega_cl": 0.0667399260202038,
+        "pcvpc_dvid_coverage_50_min": 0.475,
+        "vpc_n_subjects_done": 12,
+        "AIC_x_absorption_poor": 0,
+        "rse_median_pct_x_multidose_design": 0,
+        "design_rich_proxy": 1,
+        "cwres_abs_median": 0.6400930213780883,
+        "pcvpc_dvid_coverage_90_min": 0.85,
+        "n_steady_state_events": 0,
+        "cwres_absorption_mean": 0.0028273883452414744,
+        "vpc_n_bins": 8,
+        "sigma": 0.2611786674462952,
+        "sigma_se_available": 1,
+        "eta_shrinkage_max_pct": 8.42357148976589,
+        "vpc_coverage_90": 0.8455284552845529,
+        "n_omega_cv_gt200": 0,
+        "mode_horloge": "cout",
+        "rse_median_pct_x_absorption_poor": 0,
+        "rse_max_pct_x_multidose_design": 0,
+        "pcvpc_ref_pred": 5.744809399872938,
+        "pcvpc_dvid_coverage_50_rmse": 0.025000000000000022,
+        "AIC_x_multidose_design": 0,
+        "logLik_x_sparse_design": 0,
+        "pcvpc_bin_coverage_50_min": 0.3333333333333333,
+        "curve_frac_before_tmax": 0.23076923076923078,
+        "vpc_rmse_median": 1.4371322783347542,
+        "fim_log10_condition": 1.458160721431119,
+        "cwres_absorption_abs_mean": 1.066462499528311,
+        "design_absorption_hourly_proxy": 0,
+        "se_TLAG": 0.024108407946538582,
+        "cwres_distribution_sd": 0.8632520942454412,
+        "n_occasions": 12,
+        "frac_obs_after_8h_proxy": 0.2926829268292683,
+        "cwres_elimination_time_slope": -0.04347565199985107,
+        "cwres_sd_x_absorption_poor": 0,
+        "cwres_mean_x_sparse_design": 0,
+        "frac_sujets_eta_immobiles": 0,
+        "rel_n_obs_after_2tmax_per_subject": 6,
+        "n_obs_before_1h_proxy": 29,
+        "cwres_distribution_time_slope": 0.19414880280792804,
+        "rse_max_pct_x_absorption_informative": 42.64014327112209,
+        "design_realistic_jittered_proxy": 1,
+        "vpc_high_miss_frac": 0.12195121951219512,
+        "cwres_mean_x_multidose_design": 0,
+        "n_obs_after_8h_proxy": 36,
+        "fim_cond": 28.718431821009904,
+        "se_CL": 0.20486594910934655,
+        "se_OMEGA_TLAG": 0.13005391527551177,
+        "pcvpc_coverage": 0.85,
+        "omega_diag_max_x_terminal_window": 0.5839172558023309,
+        "rse_OMEGA_KA": 42.640143271122085,
+        "raw_V": 3.4905866079493943,
+        "n_steady_state_additive_events": 0,
+        "pcvpc_dvid_min_n": 120,
+        "s_prop": 0.056147217545366085,
+        "vpc_bin_median_abs_error_max": 1.764478071555902,
+        "eta_shrinkage_median": 0.004419832374776722,
+        "n_dose_rows": 12,
+        "vpc_occasion_coverage_90_max": 0.8455284552845529,
+        "vpc_dvid_coverage_50_rmse": 0.028455284552845517,
+        "eta_shrinkage_max": 0.08423571489765891,
+        "covariance_min_eigen": 0.0005735160600007214,
+        "candidate": "one_cmt_oral_lag",
+        "n": 123,
+        "iiv_CL": 1,
+        "frac_rse_under_50": 1,
+        "n_iov_active": 0,
+        "n_steady_state_modeled_rate_events": 0,
+        "iov_available": 0,
+        "vpc_low_miss_frac": 0.032520325203252036,
+        "se_sigma_prop": 0.007118751708618409,
+        "vpc_bin_coverage_50_rmse": 0.0812633536035087,
+        "omega_cv_median_pct": 40.53059532864506,
+        "sigma_rse_max_pct": 13.48777117894745,
+        "logLik_x_absorption_poor": 0,
+        "eta_shrinkage_pct_KA": -0.3833328828514171,
+        "rse_OMEGA_TLAG": 42.64014327112209,
+        "vpc_bin_coverage_50_min": 0.3333333333333333,
+        "vpc_dvid_coverage_50_min": 0.4715447154471545,
+        "design_late_only_proxy": 0,
+        "parameter_jitter_sd": 0,
+        "iov_matrix_max_abs_corr": null,
+        "pred_error_absorption_rmse": 0.5784238086240703,
+        "include_iiv": 1,
+        "has_steady_state": 0,
+        "pcvpc_occasion_coverage_50_min": 0.475,
+        "iov_size": 0,
+        "cwres_sd_x_multidose_design": 0,
+        "AIC_x_sparse_design": 0,
+        "fit_valid_for_bic": 1,
+        "vpc_dvid_coverage_90_max": 0.8455284552845529,
+        "covariance_diag_max": 2.0523241302565642,
+        "admissibilite_motifs": "",
+        "eta_shrinkage_pct_V": 1.2672993578067615,
+        "omega_v": 0.02055207646970096,
+        "omega_diag_max_x_absorption_informative": 0.5839172558023309,
+        "observation_horizon": 24.65,
+        "logLik_x_terminal_window": -142.59026512365767,
+        "objective": 285.18053024731535,
+        "cwres_distribution_abs_mean": 0.6787073280994778,
+        "vpc_status": "ok",
+        "cwres_pred_slope_x_absorption_poor": 0,
+        "covariance_status": "ok",
+        "covariance_converged": 1,
+        "BIC_x_absorption_informative": 333.3023738010395,
+        "n_rse_gt50": 0,
+        "vpc_dvid_coverage_90_min": 0.8455284552845529,
+        "marginal_modes_au_dessus_1e2": 0,
+        "sigma_available": 1,
+        "curve_elim_n_breaks": 2,
+        "correlation_ill_conditioned": 0,
+        "n_steady_state_replace_events": 0,
+        "cwres_time_corr": -0.004651012864886856,
+        "max_occasion_covariate_range": null,
+        "omega_rse_max_pct": 42.64014327112209,
+        "AIC": 305.18053024731535,
+        "residual_cv_x_sparse": 0,
+        "curve_Cmax": 10.5,
+        "seed": 2028,
+        "marginal_n_grads_finis": 12,
+        "pcvpc_bin_coverage_50_rmse": 0.07453559924999299,
+        "n_iiv_active": 4,
+        "se_OMEGA_KA": 0.24898315445891833,
+        "ss_non_converges_pas_e": 0,
+        "n_obs_absorption": 48,
+        "cwres_time_slope_x_absorption_informative": -0.0007184902536001219,
+        "n_omega_cv_gt150": 0,
+        "pcvpc_n_obs": 120,
+        "iwres_sd": 0.954626525283486,
+        "cwres_absorption_time_slope": 0.09829264012612564,
+        "raw_CL": 0.9859379408830834,
+        "omega_TLAG": 0.3050034669175007,
+        "n_iov_cv_gt100": 0,
+        "BIC_x_multidose_design": 0,
+        "pcvpc_bin_low_miss_max_frac": 0.2,
+        "pcvpc_bin_high_miss_max_frac": 0.2,
+        "vpc_bin_max_n": 16,
+        "pcvpc_dvid_high_miss_max_frac": 0.11666666666666667,
+        "omega_diag_max_x_sparse_design": 0,
+        "n_sujets_eta_immobiles": 0,
+        "vpc_dvid_coverage_50_max": 0.4715447154471545,
+        "rse_max_pct_x_absorption_poor": 0,
+        "iiv_V": 1,
+        "pcvpc_bin_method": "equal_count_time",
+        "cwres_time_slope_x_multidose_design": 0,
+        "vpc_occasion_min_n": 123,
+        "cv_V": 14.335995420514392,
+        "n_reset_events": 0,
+        "pcvpc_occasion_coverage_90_max": 0.85,
+        "se_V": 1.4325934979108919,
+        "n_censored_right": 0,
+        "vpc_n_obs": 123,
+        "covariance_diag_min": 0.0005812153337167247,
+        "pcvpc_occasion_median_abs_error_max": 1.0511978387837368,
+        "omega_V": 0.02055207646970096,
+        "sparse_design_proxy": 0,
+        "raw_KA": 0.9047565096114477,
+        "completed_iterations": 50,
+        "sigma_npar": 2,
+        "cwres_pred_slope_x_absorption_informative": 0.05794834590820059,
+        "iov_cv_max_pct": null,
+        "vpc_occasion_n_groups": 1,
+        "marginal_truncated": false,
+        "omega_size": 4,
+        "pcvpc_high_miss_frac": 0.11666666666666667,
+        "ss_backfill_max": 0,
+        "omega_KA": 0.5839172558023309,
+        "ss_non_converges_marginal": 0,
+        "rel_n_obs_pre_peak_per_subject": 3.1666666666666665,
+        "iov_cv_median_pct": null,
+        "pcvpc_coverage_50": 0.475,
+        "sigma_max": 0.2611786674462952,
+        "omega_matrix_min_eigen": 0.02055207646970096,
+        "marginal_modes_au_dessus_1e4": 2,
+        "eta_shrinkage_pct_TLAG": 8.42357148976589,
+        "design_absorption_informative_proxy": 1,
+        "pcvpc_low_miss_frac": 0.03333333333333333,
+        "se_sigma_add": 0.035227181033380406,
+        "ss_appels_marginal": 0,
+        "logLik_x_multidose_design": 0,
+        "n_rse_gt100": 0,
+        "ss_portee": "marginale_et_apres",
+        "cwres_frac_within_2": 0.9349593495934959,
+        "iiv_KA": 1,
+        "pcvpc_dvid_median_abs_error_max": 1.0511978387837368,
+        "eta_shrinkage_CL": -0.01581807398523316,
+        "covariance_max_abs_corr": 0.10912020779634107,
+        "iov_matrix_min_eigen": null,
+        "omega_se_available": 1,
+        "covariance_not_computed": 0,
+        "sigma_add": 0.2611786674462952,
+        "has_time_varying_covariates": 0,
+        "absorption_vs_elimination_bias": -0.03423821413801519,
+        "rse_median_pct": 13.914522741494851,
+        "vpc_bin_coverage_90_max": 0.9375,
+        "vpc_nsim": 500,
+        "n_observations_log1p": 4.820281565605037,
+        "cwres_mean_x_terminal_window": -0.03545870585687523,
+        "objective_x_absorption_informative": 285.18053024731535,
+        "omega_diag_max_x_absorption_poor": 0,
+        "iwres_within2": 0.9512195121951219,
+        "fit_converged": 1,
+        "BIC_x_terminal_window": 333.3023738010395,
+        "iov_npar": 0,
+        "cwres_sd": 1.0786743879246825,
+        "pred_error_elimination_mean": 0.04050938909917131,
+        "cwres_elimination_mean": 0.08172726640415469,
+        "vpc_bin_coverage_90_rmse": 0.09957592371318146,
+        "vpc_occasion_high_miss_max_frac": 0.12195121951219512,
+        "pcvpc_occasion_low_miss_max_frac": 0.03333333333333333,
+        "vpc_occasion_coverage_50_max": 0.4715447154471545,
+        "n_censored_left": 0,
+        "sigma_inference_status": "approx_hessian",
+        "theta_KA": 2.471330104664522,
+        "n_par": 10,
+        "pcvpc_occasion_coverage_50_rmse": 0.025000000000000022,
+        "n_steady_state_iterative_eligible": 0,
+        "vpc_dvid_low_miss_max_frac": 0.032520325203252036,
+        "cwres_pred_slope_x_sparse_design": 0,
+        "cwres_abs_mean_x_sparse_design": 0,
+        "frac_shrinkage_under_30": 1,
+        "has_multiple_dvid": 0,
+        "max_time_covariate_range": null,
+        "eta_shrinkage_min": -0.01581807398523316,
+        "mh_acceptance": 0.08322222222222223,
+        "pred_error_elimination_rmse": 0.19803008260194233,
+        "pcvpc_occasion_coverage_90_rmse": 0.050000000000000044,
+        "pcvpc_occasion_coverage_50_max": 0.475,
+        "omega_cv_max_pct_x_sparse_design": 0,
+        "vpc_bin_coverage_50_max": 0.5625,
+        "omega_cv_max_pct_x_absorption_poor": 0,
+        "curve_rise_slope": 2.067022146413627,
+        "correlation_condition_number": 1.2847212786943447,
+        "pcvpc_bin_median_abs_error_max": 1.8868035371711342,
+        "early_vs_late_rmse_ratio": 2.920888589370295,
+        "iwres_mean_bias": -0.07233341092928741,
+        "has_lag_time": 1,
+        "cwres_abs_mean": 0.7984566121586282,
+        "rse_median_pct_x_terminal_window": 21.56346183687467,
+        "marginal_newton_cap": 50,
+        "n_eta_shrinkage_available": 4,
+        "n_table_rows": 123,
+        "eta_shrinkage_KA": -0.003833328828514171,
+        "n_subjects": 12,
+        "curve_rise_curvature": -3.9946441623230844,
+        "n_eta_shrinkage_gt30": 0,
+        "cwres_time_slope_x_sparse_design": 0,
+        "vpc_dvid_n_groups": 1,
+        "rse_CL": 7.643325815244389,
+        "observation_jitter_sd_h": 0,
+        "cwres_pred_slope_x_multidose_design": 0,
+        "cwres_mean_x_absorption_poor": 0,
+        "success": 1,
+        "sigma_prop": 0.056147217545366085,
+        "vpc_kind": "parametric_population_vpc",
+        "parameter_recovery_error": null,
+        "omega_cv_max_pct_x_multidose_design": 0,
+        "pcvpc_occasion_min_n": 120,
+        "theta_V": 32.80518584585594,
+        "omega_ka": 0.5839172558023309,
+        "marginal_n_subjects": 12,
+        "curve_Tmax": 1.12,
+        "n_iov_cv_gt150": 0,
+        "acceptance": 0.08322222222222223,
+        "rel_frac_obs_pre_peak": 0.3089430894308943,
+        "curve_elim_n_segments": 3,
+        "population_iiv_sd": 0.40530595328645064,
+        "pcvpc_kind": "prediction_corrected_population_vpc",
+        "pcvpc_bin_coverage_50_max": 0.5333333333333333,
+        "BIC_x_absorption_poor": 0,
+        "pred_error_distribution_mean": -0.11901632412866447,
+        "covariance_failed": 0,
+        "n_steady_state_with_ii": 0,
+        "pred_error_absorption_mean": 0.006271174961156115,
+        "pcvpc_coverage_90": 0.85,
+        "marginal_modes_not_converged": 11,
+        "pcvpc_occasion_n_groups": 1,
+        "iov_condition": null,
+        "covariance_available": 1,
+        "subjects_per_dose": 1,
+        "pcvpc_dvid_coverage_50_max": 0.475,
+        "eta_shrinkage_abs_max": 0.08423571489765891,
+        "omega_available": 1,
+        "vpc_dvid_min_n": 123,
+        "pcvpc_occasion_coverage_90_min": 0.85,
+        "BIC": 333.3023738010395,
+        "n_steady_state_finite_backfill_only": 0,
+        "bic": 333.3023738010395,
+        "cwres_mean_x_absorption_informative": -0.03545870585687523,
+        "eta_shrinkage_pct_CL": -1.581807398523316,
+        "fixed_rse_max_pct": 22.941204006004025,
+        "vpc_dvid_max_n": 123,
+        "vpc_dvid_median_abs_error_max": 0.8548179515058711,
+        "AIC_x_absorption_informative": 305.18053024731535,
+        "has_distribution_window_proxy": 1,
+        "vpc_median_abs_error": 0.8548179515058711,
+        "rse_OMEGA_V": 42.640143271122085,
+        "residual_additive": 0.2611786674462952,
+        "cwres_time_slope": -0.0007184902536001219,
+        "omega_matrix_pd": 1,
+        "median_tmax": 1.135,
+        "cwres_elimination_sd": 0.7019042997722109,
+        "marginal_grad_inf_max": 0.00016319385132135267,
+        "has_lag_parameter": 1,
+        "iwres_abs_mean": 0.6884904999806986,
+        "sigma_size": 2,
+        "vpc_bin_coverage_90_min": 0.6666666666666666,
+        "iwres_bias": -0.07233341092928741,
+        "covariance_pd": 1,
+        "eta_shrinkage_mean": 0.019314326415494798,
+        "vpc_occasion_coverage_50_min": 0.4715447154471545,
+        "n_occasion_covariates": 0,
+        "fim_condition_number": 28.718431821009904,
+        "n_obs_elimination": 36,
+        "cwres_abs_mean_x_absorption_informative": 0.7984566121586282,
+        "diagnostics_converged": 1,
+        "residual_error_undefined_at_zero_prediction": 0,
+        "pcvpc_bin_coverage_90_max": 1,
+        "cwres_pred_corr": 0.13804278759676425,
+        "cwres_elimination_abs_mean": 0.5708438200631304,
+        "objective_x_sparse_design": 0,
+        "n_obs_distribution": 39,
+        "theta_se_available": 1,
+        "max_rse_pct": 42.64014327112209,
+        "theta_TLAG": 0.11943298699952382,
+        "converged": 1,
+        "residual_cv": 0.056147217545366085,
+        "vpc_occasion_low_miss_max_frac": 0.032520325203252036,
+        "rse_sigma_add": 13.48777117894745,
+        "cwres_sd_x_sparse_design": 0,
+        "omega_cv_max_pct": 76.41447871982972,
+        "covariance_usable": 1,
+        "eta_shrinkage_TLAG": 0.08423571489765891,
+        "pcvpc_bin_min_n": 15,
+        "rse_TLAG": 20.185719667745314,
+        "iov_diag_max": null,
+        "se_OMEGA_CL": 0.02845800007405579,
+        "iov_enabled": 0,
+        "n_omega_cv_gt100": 0,
+        "pcvpc_status": "ok",
+        "cv_KA": 76.41447871982972,
+        "omega_matrix_max_abs_corr": 0,
+        "rse_median_pct_x_absorption_informative": 21.56346183687467,
+        "omega_tlag": 0.3050034669175007,
+        "n_eta_shrinkage_gt50": 0,
+        "curve_Cmax_over_AUC": 0.09651147774149803,
+        "vpc_n_subjects": 12,
+        "n_obs_per_dose_event_proxy": 123,
+        "has_terminal_window_proxy": 1,
+        "cwres_mean": -0.03545870585687523,
+        "cwres_available": 1,
+        "rse_max_pct_x_terminal_window": 42.64014327112209,
+        "omega_diag_max_x_multidose_design": 0,
+        "pcvpc_iov_enabled": 0,
+        "pcvpc_median_abs_error": 1.0511978387837368,
+        "n_steady_state_infusion_events": 0,
+        "completed_budget": 0,
+        "cwres_sd_x_absorption_informative": 1.0786743879246825,
+        "vpc_bin_low_miss_max_frac": 0.2,
+        "iwres_frac_within_2": 0.9512195121951219,
+        "ss_non_converges": 0,
+        "rse_available": 1,
+        "omega_inference_status": "approx_wishart_ebe",
+        "n_time_covariates": 0,
+        "pcvpc_occasion_max_n": 120,
+        "iov_rse_max_pct": null,
+        "curve_AUC_trapz": 108.79535000000001,
+        "eta_shrinkage_median_pct": 0.4419832374776722,
+        "marginal_grad_inf_q90": 0.0001120987609404267
+    },
+    "consumer": "pkdt.pillar_c",
+    "calibration_required": true,
+    "primary_structural_model": "1cmt_lag_Ffix",
+    "dose_units": "mg",
+    "dataset_id": "data",
+    "param_estimability": "identified",
+    "cohort_definition": null,
+    "residual_error_origin": "discovered",
+    "model_state_schema_version": 1,
+    "equivalent_or_alternative_models": [
+    ],
+    "residual_error_admissibility": "admissible",
+    "bic_selected_model": "1cmt_lag_Ffix",
+    "observations_excluded": {
+        "reason": "DV = 0 exactement : ecartee par les DEUX lecteurs (predicat `observation_retenue`). Un zero mesure qui doit entrer le fait comme donnee CENSUREE a gauche.",
+        "dv_zero": 9
+    },
+    "lower_metric_is_better": false,
+    "metric_name": "delta_bic",
+    "residual_error_admissibility_by_model": {
+        "combined": {
+            "bic": 333.3023738010395,
+            "lu": {
+                "fim_condition_number": 28.718431821009904,
+                "covariance_status": "ok",
+                "sigma_inference_status": "approx_hessian",
+                "sigma_rse_max_pct": 13.48777117894745,
+                "residual_error_undefined_at_zero_prediction": 0,
+                "fixed_rse_max_pct": 22.941204006004025,
+                "correlation_condition_number": 1.2847212786943447,
+                "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                "omega_inference_status": "approx_wishart_ebe",
+                "omega_rse_max_pct": 42.64014327112209
+            },
+            "observations_a_vraisemblance_indefinie": 0,
+            "motifs": [
+            ],
+            "admissible": true
+        }
+    },
+    "mock_status": "real_export",
+    "manifest_id": "B_TO_C_data",
+    "covariate_effects": [
+    ],
+    "retained_fit_steady_state": {
+        "ss_cycles_par_appel": null,
+        "ss_non_converges_pas_e": 0,
+        "ss_portee": "marginale_et_apres",
+        "ss_non_converges": 0,
+        "ss_appels": 0,
+        "ss_appels_pas_e": 0,
+        "ss_appels_marginal": 0,
+        "ss_non_converges_marginal": 0,
+        "ss_cycles_par_appel_pas_e": null
+    },
+    "source_dataset": "<GOODAM>/runs/20261215-184251_theophylline_quick/data.csv",
+    "models": [
+        {
+            "parameter": "",
+            "score": {
+                "bic": 333.3023738010395,
+                "rse_max_pct": 22.941204006004025,
+                "cwres_mean": -0.03545870585687523,
+                "cwres_sd": 1.0786743879246825,
+                "ofv": 285.18053024731535,
+                "verification_status": "pass"
+            },
+            "structural_model": "1cmt_lag_Ffix",
+            "residual_error": {
+                "sigma_prop": 0.056147217545366085,
+                "sigma_add": 0.2611786674462952,
+                "form": "combined"
+            },
+            "covariate_effects": [
+            ],
+            "parameters": [
+                {
+                    "parameter": "KA",
+                    "iov_cv_pct": null,
+                    "rse_pct": 22.941204006004025,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "rate",
+                    "theta": 2.471330104664522,
+                    "omega": 0.5839172558023309,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "1/h",
+                    "omega_cv_pct": 76.41447871982972
+                },
+                {
+                    "parameter": "TLAG",
+                    "iov_cv_pct": null,
+                    "rse_pct": 20.185719667745314,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "time",
+                    "theta": 0.11943298699952382,
+                    "omega": 0.3050034669175007,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "h",
+                    "omega_cv_pct": 55.22711896500674
+                },
+                {
+                    "parameter": "CL",
+                    "iov_cv_pct": null,
+                    "rse_pct": 7.643325815244389,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "clearance",
+                    "theta": 2.680324691912877,
+                    "omega": 0.0667399260202038,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "L/h (apparent, /F)",
+                    "omega_cv_pct": 25.834071692283388
+                },
+                {
+                    "parameter": "V",
+                    "iov_cv_pct": null,
+                    "rse_pct": 4.366972662926895,
+                    "iov": null,
+                    "iiv": true,
+                    "dimension": "volume",
+                    "theta": 32.80518584585594,
+                    "omega": 0.02055207646970096,
+                    "random_effect_convention": "variance_on_log_link_scale",
+                    "unit_basis": "DV ramenée en mg/L depuis « mg/L » (dv_scale), doses en mg, TEMPS SUPPOSÉ EN HEURES (aucun fichier NONMEM ne déclare l'unité de TIME) ; voie orale, donc paramètres APPARENTS (/F)",
+                    "unit": "L (apparent, /F)",
+                    "omega_cv_pct": 14.335995420514392
+                }
+            ],
+            "absorption_rate_limiting": false,
+            "model_id": "B_FINAL",
+            "covariate": ""
+        }
+    ],
+    "parallel_model": null,
+    "policy_origin": "repair_policy_classeur_skipped",
+    "flux_ude_diagnostic": {
+        "note": "diagnostic post-hoc uniquement; aucune modification de structure",
+        "stage": "M8",
+        "basis": "native_residuals_lasso_distillation",
+        "max_abs_relative_ires": 0.3447240449568729,
+        "engine": "saemude",
+        "min_ipred_abs": 1.0e-6,
+        "kind": "posthoc_flux_screen",
+        "mean_abs_relative_ires": 0.05894838214432443,
+        "reinjected": false,
+        "expression": "0.0076*CONC",
+        "status": "linear_signal",
+        "trainable_ude": false,
+        "r2": 0.05273770313551607,
+        "nonlinear_detected": false,
+        "mm_axis_examined": "teste_par_m7",
+        "target_flux": "elimination",
+        "schema_version": "pillar_b_m8_flux_v0.1",
+        "terms": [
+            {
+                "feature": "CONC",
+                "coefficient": 0.0076
+            }
+        ],
+        "n_points": 120,
+        "source_fit": {
+            "bic": 333.24769445601424,
+            "residual_error": "combined",
+            "iov": false,
+            "structure": "1cmt_lag_Ffix",
+            "converged": true,
+            "n_covariate_effects": 0
+        }
+    },
+    "comparability_key": {
+        "n_conv": 50,
+        "dataset_fingerprint": "n12_o123_t778.09_y654.78",
+        "n_burnin": 30,
+        "iov": false,
+        "n_subjects": 12,
+        "n_obs": 123,
+        "engine": "saemude"
+    },
+    "concentration_units": "mg/L",
+    "clinical_use": false,
+    "structural_candidates": [
+        {
+            "iiv_level": "full_km_si_converge",
+            "bic": 388.0077406014278,
+            "vpc90_coverage": 0.8780487804878049,
+            "iwres_frac_within_2": 0.926829268292683,
+            "is_primary": false,
+            "converged": true,
+            "is_parallel": false,
+            "bic_brut": 388.0077406014278,
+            "core_rse_pct": 19.001590587006937,
+            "model_id": "1cmt_oral_Ffix",
+            "admissibilite_motifs": [
+            ],
+            "admissible": true
+        },
+        {
+            "iiv_level": "full_km_si_converge",
+            "bic": 350.64020604391885,
+            "vpc90_coverage": 0.8536585365853658,
+            "iwres_frac_within_2": 0.9512195121951219,
+            "is_primary": false,
+            "converged": true,
+            "is_parallel": false,
+            "bic_brut": 350.64020604391885,
+            "core_rse_pct": 26.86945136938896,
+            "model_id": "2cmt_lag_Ffix",
+            "admissibilite_motifs": [
+                "rse_effets_fixes = 166.49 > 30.0"
+            ],
+            "admissible": false
+        },
+        {
+            "iiv_level": "full_km_si_converge",
+            "bic": 344.00174980123876,
+            "vpc90_coverage": 0.8699186991869918,
+            "iwres_frac_within_2": 0.959349593495935,
+            "is_primary": false,
+            "converged": true,
+            "is_parallel": false,
+            "bic_brut": 344.00174980123876,
+            "core_rse_pct": 61.431354546405174,
+            "model_id": "1cmt_lag_mm_Ffix",
+            "admissibilite_motifs": [
+                "rse_effets_fixes = 61.43 > 30.0"
+            ],
+            "admissible": false
+        },
+        {
+            "iiv_level": "full_km_si_converge",
+            "bic": 332.40454477063207,
+            "vpc90_coverage": 0.8617886178861789,
+            "iwres_frac_within_2": 0.959349593495935,
+            "is_primary": true,
+            "converged": true,
+            "is_parallel": false,
+            "bic_brut": 332.40454477063207,
+            "core_rse_pct": 23.00759109414988,
+            "model_id": "1cmt_lag_Ffix",
+            "admissibilite_motifs": [
+            ],
+            "admissible": true
+        },
+        {
+            "iiv_level": "full_km_si_converge",
+            "bic": 402.70549994151446,
+            "vpc90_coverage": 0.8699186991869918,
+            "iwres_frac_within_2": 0.926829268292683,
+            "is_primary": false,
+            "converged": true,
+            "is_parallel": false,
+            "bic_brut": 402.70549994151446,
+            "core_rse_pct": 76.00868753051947,
+            "model_id": "1cmt_fo_mm_Ffix",
+            "admissibilite_motifs": [
+                "rse_effets_fixes = 76.01 > 30.0"
+            ],
+            "admissible": false
+        },
+        {
+            "iiv_level": "full_km_si_converge",
+            "bic": 350.91072395867985,
+            "vpc90_coverage": 0.8536585365853658,
+            "iwres_frac_within_2": 0.9349593495934959,
+            "is_primary": false,
+            "converged": true,
+            "is_parallel": false,
+            "bic_brut": 346.0985396033074,
+            "core_rse_pct": 14.857667797184066,
+            "model_id": "1cmt_transit_Ffix_n2",
+            "admissibilite_motifs": [
+            ],
+            "admissible": true
+        }
+    ],
+    "candidats_par_etage": {
+        "M6": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 18,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 18
+        },
+        "M3": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 6,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 6
+        },
+        "M2": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 6,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 6
+        },
+        "M2_eta_km": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 2,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 2
+        },
+        "M4": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 2,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 2
+        },
+        "M7": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 6,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 6
+        },
+        "M5": {
+            "candidats_repris_apres_coupure": 0,
+            "candidats_coupes": 0,
+            "candidats_essayes": 1,
+            "candidats_en_echec": 0,
+            "candidats_sans_budget_arme": 0,
+            "candidats_evalues": 1
+        }
+    },
+    "equivalence_delta": 2,
+    "proposer_origin": "data_shape",
+    "dose_units_source": "operator_declared",
+    "concentration_units_source": "operator_declared",
+    "structural_basis": "bic_adjudicator_overruled",
+    "coefficient_status": "not_calibrated",
+    "transit_chain": null,
+    "producer": "pkdt.pillar_b",
+    "structural_rescued": [
+    ],
+    "bootstrap_stability": null,
+    "compound_source": "dataset_stem_heuristic",
+    "omega_rse_method_declaration": "La RSE des omega N'EST PAS une erreur-type de vraisemblance : elle vient d'une approximation de Wishart sur les EBE, se = sqrt(2*Omega^2/(n_sujets-1)), dont le RAPPORT a Omega s'annule exactement. Sur une Omega DIAGONALE elle vaut donc 100*sqrt(2/(n-1)), une fonction du SEUL nombre de sujets : elle ne mesure pas la precision de l'estimation de ce modele-ci et ne se compare pas a une RSE de FIM (Monolix, nlmixr2). Les termes HORS DIAGONALE d'une Omega pleine, eux, portent de l'information.",
+    "engine": "saemude",
+    "research_poc_only": true,
+    "engine_commit": "2a518fbc",
+    "diagnostics": {
+        "shrinkage_available": 1,
+        "cwres_available": 1,
+        "validation_status": "pass",
+        "reference_ready": true,
+        "rse_available": 1,
+        "xgboost_feature_count": 487
+    },
+    "verification": {
+        "m3_selection": {
+            "dbic_out": 1,
+            "rse_beta_max_pct": 50,
+            "max_select": 6,
+            "method": "proposition",
+            "rse_parametre_signal_pct": 30,
+            "critere_ligne9c": "un effet est retenu si ΔBIC > δ_in contre la MÊME base, si la RSE de son β est ≤ 50.0 %, et s'il ne fait passer AUCUN paramètre structurel au-dessus de 50.0 % ; au-dessus de 30.0 % le modèle est signalé, et un modèle non signalé de −2LL similaire lui est préféré",
+            "motif_arret": "stable",
+            "colonne_patient": "",
+            "selection": "proposition",
+            "dbic_in": 2,
+            "tolerance_m2ll_similaire": 3.84,
+            "rse_parametre_max_pct": 50,
+            "max_candidates": 12,
+            "n_ajustements": 3,
+            "n_iterations": 2,
+            "corr_threshold": 0.15,
+            "journal": [
+                {
+                    "agregation": "aucune : un sujet par patient",
+                    "iteration": 1,
+                    "paires": [
+                        "WT->KA",
+                        "WT->V"
+                    ],
+                    "sens": "proposition",
+                    "n_patients": 12
+                },
+                {
+                    "iteration": 1,
+                    "retire": true,
+                    "sens": "arriere",
+                    "force": true,
+                    "effet": "WT->KA",
+                    "prefere": false,
+                    "cout_retrait": 1.5355830124743193
+                },
+                {
+                    "iteration": 1,
+                    "retire": true,
+                    "sens": "arriere",
+                    "force": false,
+                    "effet": "WT->V",
+                    "prefere": false,
+                    "cout_retrait": 0.16766142015450214
+                },
+                {
+                    "agregation": "aucune : un sujet par patient",
+                    "iteration": 2,
+                    "paires": [
+                    ],
+                    "sens": "proposition",
+                    "n_patients": 12
+                }
+            ],
+            "effets_repris_au_depart": [
+            ],
+            "approximation": "retrait arrière : seul le terme le plus faible au Wald est testé par tour ; un terme sans erreur-type finie est testé en premier, et entre plusieurs tels termes l'ordre est celui du modèle",
+            "effets_perdus_au_depart": {
+            }
+        },
+        "checks": [
+            {
+                "status": "pass",
+                "threshold": "n_subjects>0,n_obs>0",
+                "gate": "model_state",
+                "message": "taille du jeu dans l'état",
+                "value": "12/123"
+            },
+            {
+                "status": "pass",
+                "threshold": "same length, finite",
+                "gate": "parameter_vector",
+                "message": "vecteur theta final cohérent",
+                "value": "params=4, theta=4"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "objective",
+                "message": "diagnostic numérique présent",
+                "value": "285.18053024731535"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "BIC",
+                "message": "diagnostic numérique présent",
+                "value": "333.3023738010395"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "AIC",
+                "message": "diagnostic numérique présent",
+                "value": "305.18053024731535"
+            },
+            {
+                "status": "pass",
+                "threshold": "true",
+                "gate": "fit_converged",
+                "message": "critère de convergence du moteur",
+                "value": "true"
+            },
+            {
+                "status": "pass",
+                "threshold": "<=100.0%",
+                "gate": "rse",
+                "message": "RSE max theta/beta disponible pour qualification",
+                "value": "22.941204006004025"
+            },
+            {
+                "status": "pass",
+                "threshold": "true",
+                "gate": "covariance_usable",
+                "message": "covariance post-fit exploitable",
+                "value": "true"
+            },
+            {
+                "status": "pass",
+                "threshold": "<=1.0e10",
+                "gate": "fim_condition",
+                "message": "conditionnement de la matrice d'information",
+                "value": "28.718431821009904"
+            },
+            {
+                "status": "pass",
+                "threshold": "true",
+                "gate": "cwres_available",
+                "message": "CWRES présents dans le contrat final",
+                "value": "true"
+            },
+            {
+                "status": "pass",
+                "threshold": "abs <= 0.5",
+                "gate": "cwres_mean",
+                "message": "biais moyen des CWRES",
+                "value": "-0.03545870585687523"
+            },
+            {
+                "status": "pass",
+                "threshold": ">=0.7",
+                "gate": "iwres_within2",
+                "message": "fraction des IWRES dans [-2,2]",
+                "value": "0.9512195121951219"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "vpc_coverage_90",
+                "message": "diagnostic simulationnel disponible",
+                "value": "0.8455284552845529"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "pcvpc_coverage_90",
+                "message": "diagnostic simulationnel disponible",
+                "value": "0.85"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "has_steady_state",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_steady_state_events",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_steady_state_with_ii",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_infusion_events",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_lagged_dose_events",
+                "message": "diagnostic numérique présent",
+                "value": "12.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_lag_time_events",
+                "message": "diagnostic numérique présent",
+                "value": "12.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_dvid",
+                "message": "diagnostic numérique présent",
+                "value": "1.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "has_multiple_dvid",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_censored",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "finite",
+                "gate": "n_reset_events",
+                "message": "diagnostic numérique présent",
+                "value": "0.0"
+            },
+            {
+                "status": "pass",
+                "threshold": "0 missing",
+                "gate": "xgboost_schema",
+                "message": "toutes les features attendues sont présentes",
+                "value": "missing=0/356"
+            }
+        ],
+        "voie_administration": {
+            "perfusion_documentee": false,
+            "n_structures_du_treillis": 16,
+            "origine": "declaree",
+            "intraveineux_lu_dans_la_donnee": false,
+            "voie": "oral",
+            "structures_zero": 4
+        },
+        "rse_parametre_signalee": [
+        ],
+        "m2_transit_contre_latence": {
+            "motif": "le jumeau transit a été opposé à la latence DANS l'arbitrage, à sa longueur cherchée et avec sa pénalité (voir `m2_longueur_avant_arbitrage`), et il a perdu. Refaire la comparaison ici facturerait log(nobs) une SECONDE fois sur le même candidat.",
+            "exercee": false,
+            "jumeau": "1cmt_transit_Ffix_n2",
+            "bic_jumeau_brut": 346.0985396033074,
+            "bic_latence": 332.40454477063207,
+            "penalite_deja_payee": true,
+            "bic_jumeau_dans_l_arbitrage": 350.91072395867985,
+            "latence": "1cmt_lag_Ffix"
+        },
+        "m5_admissibilite": {
+            "statut": "admissible",
+            "retenu": "combined",
+            "n_admissibles": 1,
+            "n_essayes": 1,
+            "par_modele": {
+                "combined": {
+                    "bic": 333.3023738010395,
+                    "lu": {
+                        "fim_condition_number": 28.718431821009904,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 13.48777117894745,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 22.941204006004025,
+                        "correlation_condition_number": 1.2847212786943447,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.64014327112209
+                    },
+                    "observations_a_vraisemblance_indefinie": 0,
+                    "motifs": [
+                    ],
+                    "admissible": true
+                }
+            }
+        },
+        "m7_reattribution": {
+            "motif": "la rivale ne retient aucun effet à déplacer",
+            "retenue": false,
+            "parametres_nouveaux": [
+            ],
+            "n_fits": 0,
+            "plafond_atteint": false,
+            "structure": "1cmt_transit_Ffix_n2",
+            "n_echecs": 0,
+            "fenetre": 30,
+            "plafond": 12,
+            "tentee": false,
+            "gain_avant": -13.581
+        },
+        "status": "pass",
+        "n_fail": 0,
+        "m2_longueur_avant_arbitrage": {
+            "candidat": "1cmt_transit_Ffix",
+            "n_retenu": 2,
+            "coupee_par_l_horloge": false,
+            "chemin": [
+                {
+                    "bic": 355.255115029029,
+                    "retenu": true,
+                    "ecart_departs": null,
+                    "raison": "point de départ, ajustement fourni par l'appelant",
+                    "depart": "",
+                    "n": 3
+                },
+                {
+                    "n": 2,
+                    "bic": 346.0985396033074,
+                    "gain_brut": 9.156575425721599,
+                    "retenu": true,
+                    "bic_pen": 355.72290831405223,
+                    "ecart_departs": 0.5212,
+                    "raison": "gain pénalisé 13.97 > tolérance 10.0 [brut 9.16 · pénalité -4.81]",
+                    "depart": "init_appelant",
+                    "gain_penalise": 13.968759781094015
+                },
+                {
+                    "n": 4,
+                    "bic": 379.8902608541143,
+                    "gain_brut": -24.63514582508526,
+                    "retenu": false,
+                    "bic_pen": 399.13899827560397,
+                    "ecart_departs": 0.9848,
+                    "raison": "gain pénalisé -29.45 ≤ tolérance 10.0 — bruit [brut -24.64 · pénalité 4.81]",
+                    "depart": "init_appelant",
+                    "gain_penalise": -29.447330180457676
+                },
+                {
+                    "bic": null,
+                    "retenu": false,
+                    "ecart_departs": null,
+                    "raison": "hors des bornes [2, 12] — la recherche s'arrête à la frontière",
+                    "depart": "",
+                    "n": 1
+                }
+            ],
+            "bic_arbitrage": 350.91072395867985,
+            "ajustement_repaye_a_froid": false,
+            "n_depart": 3,
+            "n_candidats_transit": 1,
+            "penalite_longueur": 4.812184355372417,
+            "applique": true,
+            "penalite_payee": true,
+            "bic_brut": 346.0985396033074,
+            "exercee": true,
+            "longueurs_autres_evaluees": [
+                2,
+                4
+            ],
+            "retenu": "1cmt_transit_Ffix_n2",
+            "regle": "+1 × log(nobs) sur le BIC de l'arbitrage dès qu'un transit est opposé à une structure sans transit (propriétaire, 02/11, étendu le 04/11) ; la règle du 13/10 (n × log(nobs)) reste celle du choix ENTRE longueurs, à l'intérieur de la recherche"
+        },
+        "comparability_key": {
+            "n_conv": 50,
+            "dataset_fingerprint": "n12_o123_t778.09_y654.78",
+            "n_burnin": 30,
+            "iov": false,
+            "n_subjects": 12,
+            "n_obs": 123,
+            "engine": "saemude"
+        },
+        "m2_sortant": {
+            "statut": "ajusté",
+            "hors_budget": true,
+            "pourquoi": "la base de M0 entre dans la comparaison comme SORTANT, réajustée sous la recette de M2 pour que le BIC soit comparable, et EN SUS du budget parce qu'un sortant n'est pas un candidat (défaut 3, O, 2026-10-31)",
+            "structure": "1cmt_oral_Ffix"
+        },
+        "m3_priors": {
+            "dictionary_origin": "absent",
+            "per_column": {
+                "WT": "dictionnaire_absent"
+            },
+            "prior_origin": "aveugle",
+            "n_supported_pairs": 0,
+            "dictionary_path": "",
+            "pairing_key": "pillar_a_covariate",
+            "n_domains": 0,
+            "n_explicit_pairs": 0,
+            "n_added_by_prior": 0,
+            "prior_path": ""
+        },
+        "m6_ligne8": {
+            "bic_formes_jointes": 331.9457701887055,
+            "declenchee": false,
+            "bic_entree_m3": 332.2305702267961,
+            "marge": 0.284800038090566
+        },
+        "reference_ready": true,
+        "m2_admissibilite": {
+            "condition_de_taille_etude": "rse_omega_max_pct (fonction du seul nombre de sujets sur une Ω diagonale ; équivaut à n ≥ 9)",
+            "statut": "tous_passent_le_filtre_covariance",
+            "n_passent_le_filtre_covariance": 6,
+            "convergence": "ETIQUETTE publiee par candidat, PAS un filtre (ligne 12 du gel) : le repli de `_utilisable` est desormais `isfinite(bic)`",
+            "seuils": {
+                "rse_omega_et_erreur_pct": 50,
+                "rse_effets_fixes_pct": 30,
+                "conditionnement_correlation": 1000
+            },
+            "par_candidat": {
+                "1cmt_transit_Ffix_n2": {
+                    "admissible": true,
+                    "lu": {
+                        "fim_condition_number": 12.625988174053655,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 17.875177419184553,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 14.857667797184066,
+                        "correlation_condition_number": 1.1272530956355196,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.640143271122085
+                    },
+                    "motifs": [
+                    ],
+                    "motifs_qualite": [
+                    ],
+                    "motifs_taille_etude": [
+                    ]
+                },
+                "1cmt_oral_Ffix": {
+                    "admissible": true,
+                    "lu": {
+                        "fim_condition_number": 19.47152682387556,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 23.990800151141713,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 19.001590587006937,
+                        "correlation_condition_number": 1.3438686716212842,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.64014327112209
+                    },
+                    "motifs": [
+                    ],
+                    "motifs_qualite": [
+                    ],
+                    "motifs_taille_etude": [
+                    ]
+                },
+                "2cmt_lag_Ffix": {
+                    "admissible": false,
+                    "lu": {
+                        "fim_condition_number": 1386.9360810943597,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 17.206021259441552,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 166.48706066915736,
+                        "correlation_condition_number": 53.72280550777559,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.64014327112209
+                    },
+                    "motifs": [
+                        "rse_effets_fixes = 166.49 > 30.0"
+                    ],
+                    "motifs_qualite": [
+                        "rse_effets_fixes = 166.49 > 30.0"
+                    ],
+                    "motifs_taille_etude": [
+                    ]
+                },
+                "1cmt_fo_mm_Ffix": {
+                    "admissible": false,
+                    "lu": {
+                        "fim_condition_number": 471.1555646900638,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 25.8605150944105,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 76.00868753051947,
+                        "correlation_condition_number": 234.93986433462783,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.64014327112209
+                    },
+                    "motifs": [
+                        "rse_effets_fixes = 76.01 > 30.0"
+                    ],
+                    "motifs_qualite": [
+                        "rse_effets_fixes = 76.01 > 30.0"
+                    ],
+                    "motifs_taille_etude": [
+                    ]
+                },
+                "1cmt_lag_Ffix": {
+                    "admissible": true,
+                    "lu": {
+                        "fim_condition_number": 27.728643885468653,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 15.887047989864907,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 23.00759109414988,
+                        "correlation_condition_number": 1.3453228668476467,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.64014327112209
+                    },
+                    "motifs": [
+                    ],
+                    "motifs_qualite": [
+                    ],
+                    "motifs_taille_etude": [
+                    ]
+                },
+                "1cmt_lag_mm_Ffix": {
+                    "admissible": false,
+                    "lu": {
+                        "fim_condition_number": 320.4651859969767,
+                        "covariance_status": "ok",
+                        "sigma_inference_status": "approx_hessian",
+                        "sigma_rse_max_pct": 14.032076316142502,
+                        "residual_error_undefined_at_zero_prediction": 0,
+                        "fixed_rse_max_pct": 61.431354546405174,
+                        "correlation_condition_number": 141.4499259870497,
+                        "omega_rse_nature": "sur une Ω diagonale, 100·√(2/(n−1)) = 42.6401 % pour n = 12 sujets : ce critère reflète la TAILLE DE L'ÉTUDE, pas l'ajustement (équivalent exact : n ≥ 9). Les termes HORS DIAGONALE d'une Ω pleine, eux, portent de l'information.",
+                        "omega_inference_status": "approx_wishart_ebe",
+                        "omega_rse_max_pct": 42.64014327112209
+                    },
+                    "motifs": [
+                        "rse_effets_fixes = 61.43 > 30.0"
+                    ],
+                    "motifs_qualite": [
+                        "rse_effets_fixes = 61.43 > 30.0"
+                    ],
+                    "motifs_taille_etude": [
+                    ]
+                }
+            },
+            "n_admissibles_toutes_etiquettes": 3,
+            "n_comparables": 6,
+            "filtre": "covariance_status == ok, et lui seul (mesure KB v8 du 27/10)",
+            "n_admissibles": 3,
+            "departage_mesure_puis_refuse": {
+                "fenetre_envisagee_bic": 4.194,
+                "mesure_dans": "docs/pillar_b_measurements/f3_ligne9_evaluation_kb_v8_2026-10-27.json",
+                "critere_ecrit_avant_la_mesure": "adopte si CHAQUE arbitre rend au moins autant de gains que de pertes",
+                "arbitre_i_bic_sur_les_16": {
+                    "paires_discordantes": 4,
+                    "exactitude_sans": 0.3833,
+                    "verdict": "adoptable",
+                    "gagnees": 3,
+                    "exactitude_avec": 0.3875
+                },
+                "decision": "REFUSE — les RSE restent une etiquette seule dans M2",
+                "arbitre_ii_chemin_de_production": {
+                    "paires_discordantes": 4,
+                    "exactitude_sans": 0.43125,
+                    "verdict": "defavorable",
+                    "gagnees": 1,
+                    "exactitude_avec": 0.4270833333333333
+                },
+                "puissance": "nulle a 4 paires discordantes : la donnee ne distingue pas le departage de son absence, c'est la regle pre-enregistree qui tranche"
+            },
+            "n_criteres_de_qualite": 4
+        },
+        "m7_iiv_traduite": [
+            {
+                "parametres_nouveaux_sans_eta": [
+                ],
+                "n_eta_rivale": 4,
+                "n_eta_courant": 4,
+                "eta_sans_role_chez_la_rivale": [
+                ],
+                "regle": "η traduit par rôle ; AUCUN η sur un paramètre nouveau (propriétaire via O, 02/11)",
+                "comptes_egaux": true,
+                "structure": "1cmt_lag_Ffix"
+            },
+            {
+                "parametres_nouveaux_sans_eta": [
+                ],
+                "n_eta_rivale": 3,
+                "n_eta_courant": 4,
+                "eta_sans_role_chez_la_rivale": [
+                    "TLAG"
+                ],
+                "regle": "η traduit par rôle ; AUCUN η sur un paramètre nouveau (propriétaire via O, 02/11)",
+                "comptes_egaux": false,
+                "structure": "1cmt_oral_Ffix"
+            },
+            {
+                "parametres_nouveaux_sans_eta": [
+                    "Q",
+                    "V2"
+                ],
+                "n_eta_rivale": 4,
+                "n_eta_courant": 4,
+                "eta_sans_role_chez_la_rivale": [
+                ],
+                "regle": "η traduit par rôle ; AUCUN η sur un paramètre nouveau (propriétaire via O, 02/11)",
+                "comptes_egaux": true,
+                "structure": "2cmt_lag_Ffix"
+            },
+            {
+                "parametres_nouveaux_sans_eta": [
+                    "Vmax",
+                    "Km"
+                ],
+                "n_eta_rivale": 3,
+                "n_eta_courant": 4,
+                "eta_sans_role_chez_la_rivale": [
+                    "CL"
+                ],
+                "regle": "η traduit par rôle ; AUCUN η sur un paramètre nouveau (propriétaire via O, 02/11)",
+                "comptes_egaux": false,
+                "structure": "1cmt_lag_mm_Ffix"
+            },
+            {
+                "parametres_nouveaux_sans_eta": [
+                    "Vmax",
+                    "Km"
+                ],
+                "n_eta_rivale": 2,
+                "n_eta_courant": 4,
+                "eta_sans_role_chez_la_rivale": [
+                    "TLAG",
+                    "CL"
+                ],
+                "regle": "η traduit par rôle ; AUCUN η sur un paramètre nouveau (propriétaire via O, 02/11)",
+                "comptes_egaux": false,
+                "structure": "1cmt_fo_mm_Ffix"
+            },
+            {
+                "parametres_nouveaux_sans_eta": [
+                ],
+                "n_eta_rivale": 3,
+                "n_eta_courant": 4,
+                "eta_sans_role_chez_la_rivale": [
+                    "TLAG"
+                ],
+                "regle": "η traduit par rôle ; AUCUN η sur un paramètre nouveau (propriétaire via O, 02/11)",
+                "comptes_egaux": false,
+                "structure": "1cmt_transit_Ffix_n2"
+            }
+        ],
+        "m2_budget_par_candidat_s": 300,
+        "n_pass": 25,
+        "m3_passages": [
+            {
+                "dbic_out": 1,
+                "loop_pass": 0,
+                "selection": "proposition",
+                "max_select": 6,
+                "motif_arret": "stable",
+                "n_ajustements": 3,
+                "dbic_in": 2,
+                "effets_repris_au_depart": [
+                ],
+                "n_termes_retenus": 0,
+                "effets_perdus_au_depart": {
+                }
+            }
+        ],
+        "stage": "M9",
+        "m2_chemin": [
+            "1cmt_oral_Ffix",
+            "2cmt_lag_Ffix",
+            "1cmt_lag_mm_Ffix",
+            "1cmt_transit_Ffix",
+            "1cmt_lag_Ffix",
+            "1cmt_fo_mm_Ffix"
+        ],
+        "n_warn": 0,
+        "xgboost": {
+            "strict": true,
+            "missing": [
+            ],
+            "required_count": 356,
+            "missing_count": 0,
+            "schema_path": "<GOODAM>/engine/engines/saem_ude_julia/xgb_features_schema.json"
+        },
+        "m3_reference_c1": {
+            "regle": "L32 (O, 2026-10-31) : au-delà du seuil de divergence, la référence est la MEILLEURE des deux, c'est-à-dire le BIC le plus BAS — donc le ΔBIC est resserré quel que soit le signe de l'écart. Générique, pas « si MM ».",
+            "origine": "point_fixe_eta_map",
+            "seuil_de_divergence": 0.001,
+            "ecart": 0,
+            "bic_retenu": 332.2305702267961,
+            "bic_point_fixe": 332.2305702267961,
+            "bic_optimisation_separee": 332.2305702267961
+        },
+        "m3_imputations": {
+            "seuil_part_imputee": 0.05,
+            "n_colonnes_retenues": 1,
+            "n_colonnes_avec_imputation": 0,
+            "regles": {
+                "aucune_donnee": "ecartee, aucune imputation",
+                "zscore": "mediane",
+                "log_ratio": "mediane",
+                "binary": "mode"
+            },
+            "n_colonnes_candidates": 1,
+            "par_colonne": {
+                "WT": {
+                    "retenue": true,
+                    "motif": "",
+                    "n_sujets": 12,
+                    "forme": "log_ratio",
+                    "part_imputee": 0,
+                    "regle_imputation": "mediane",
+                    "valeur_imputee": 70.5,
+                    "n_imputes": 0
+                }
+            }
+        },
+        "m2_prolongation_sans_admissible": {
+            "plafond": 3,
+            "candidats_ajoutes": [
+            ],
+            "pourquoi_pas_declenchee": "au moins un candidat du budget est ADMISSIBLE",
+            "regle": "budget épuisé sans aucun candidat admissible → la boucle continue jusqu'au premier admissible, plafond 3 (propriétaire et JB Woillard, 2026-11-02, protocole a76bfbad). Les candidats ajoutés entrent dans la MÊME comparaison et dans le chemin que M7 relit.",
+            "declenchee": false,
+            "un_admissible_a_ete_trouve": true
+        },
+        "m2_eta_km": [
+            {
+                "retenue": false,
+                "applique": false,
+                "candidat": "1cmt_oral_Ffix",
+                "tentee": false
+            },
+            {
+                "retenue": false,
+                "applique": false,
+                "candidat": "2cmt_lag_Ffix",
+                "tentee": false
+            },
+            {
+                "motif": "convergé ET améliore le BIC : η_Km retenu",
+                "retenue": true,
+                "budget_s": 300,
+                "delta_bic_emboite": -10.582,
+                "candidat": "1cmt_lag_mm_Ffix",
+                "bic_avec_eta_km": 344.00174980123876,
+                "bic_sans_eta_km": 354.5836024934802,
+                "applique": true,
+                "converge": true,
+                "tentee": true,
+                "duree_s": 10.7
+            },
+            {
+                "retenue": false,
+                "applique": false,
+                "candidat": "1cmt_transit_Ffix",
+                "tentee": false
+            },
+            {
+                "retenue": false,
+                "applique": false,
+                "candidat": "1cmt_lag_Ffix",
+                "tentee": false
+            },
+            {
+                "motif": "convergé ET améliore le BIC : η_Km retenu",
+                "retenue": true,
+                "budget_s": 300,
+                "delta_bic_emboite": -1.498,
+                "candidat": "1cmt_fo_mm_Ffix",
+                "bic_avec_eta_km": 402.70549994151446,
+                "bic_sans_eta_km": 404.2030771071056,
+                "applique": true,
+                "converge": true,
+                "tentee": true,
+                "duree_s": 7.2
+            },
+            {
+                "retenue": false,
+                "applique": false,
+                "candidat": "1cmt_transit_Ffix_n2",
+                "tentee": false
+            }
+        ],
+        "m2_eta_km_desarme_pour_symetrie": {
+            "motif": "aucune sonde coupée : l'arbitrage est déjà symétrique, rien à retirer",
+            "candidats_effectivement_retires": [
+            ],
+            "candidats_avec_eta_km_applique": [
+                "1cmt_lag_mm_Ffix",
+                "1cmt_fo_mm_Ffix"
+            ],
+            "regle": "si UNE sonde η_Km de l'arbitrage est coupée, η_Km n'est appliqué à AUCUN candidat de cette arbitrage (O, 2026-11-03) ; coût zéro ajustement",
+            "n_candidats_vus_par_la_sonde": 6,
+            "candidats_a_retirer": [
+            ],
+            "declenche": false,
+            "sondes_coupees": [
+            ]
+        },
+        "schema_version": "pillar_b_m9_verification_v0.1",
+        "m5_l17": {
+            "sigma_add_motif": "",
+            "sigma_add_mal_estime": false,
+            "echelle_sigma_add": 5.63,
+            "seuil_rse_pct": 50,
+            "sigma_prop_mal_estime": false,
+            "sigma_prop_motif": "",
+            "part_variance_proportionnelle": 0.594298413195206,
+            "pourquoi_aucune_reduction": "aucun σ n'est en cause : ni mal estimé, ni négligeable (parts 0.5943 / 0.4057)",
+            "retenu": "combined",
+            "part_variance_additive": 0.40570158680479396,
+            "seuil_part_negligeable": 0.05,
+            "garde_accepte": null,
+            "forme_reduite_proposee": null,
+            "sigma_prop_negligeable": false,
+            "sigma_add_negligeable": false,
+            "seuil_effondre": 0.001
+        }
+    },
+    "warnings": [
+        "M2 : BOUCLE SÉQUENTIELLE — 5 structure(s) ajustée(s) sur 16 disponibles ; 10 n'ont PAS été essayées (2cmt_fo_mm_Ffix, 2cmt_oral_Ffix, 2cmt_transit_mm_Ffix, 2cmt_transit_Ffix, 1cmt_zero_Ffix, 1cmt_zero_mm_Ffix, 2cmt_lag_mm_Ffix, 2cmt_zero_Ffix, 1cmt_transit_mm_Ffix, 2cmt_zero_mm_Ffix). La structure retenue est la meilleure du CHEMIN parcouru, pas le meilleur des 16 — la fiabilité du proposeur (vérité dans le top-3 : 0,36) rend cette distinction matérielle.",
+        "M9 : stabilité bootstrap NON mesurée (données ou options absentes à l'appel) — `bootstrap_stability` sera vide, donc le Pilier C ne pourra pas élever le modèle parallèle. Ce n'est PAS un verdict de stabilité nulle."
+    ],
+    "schema_version": "1.0.0",
+    "compound": "data",
+    "param_estimability_by_parameter": {
+        "KA": "identified",
+        "V": "identified",
+        "CL": "identified",
+        "TLAG": "identified"
+    }
+}

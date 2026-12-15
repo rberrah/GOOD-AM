@@ -1,0 +1,18 @@
+phase,step,candidate,combination,status,bic,delta_bic_vs_base,bic_gain,beta,rse_beta_pct,eta_corr,selected,note
+incumbent,0,WT->V:power,WT->V:power,converged,685.8970258863175,21.214547501488937,21.214547501488937,NaN,NaN,NaN,true,"modèle de M3, tenant du titre"
+forward,1,WT->V:emax,WT->V:emax,converged,686.0115923387275,21.099981049078906,-0.11456645241003116,3.622638004652437,NaN,0.7430768791103806,false,insufficient_bic_gain
+forward,1,WT->V:linear,WT->V:linear,converged,686.3381972676193,20.773376120187095,-0.4411713813018423,0.17540596496497785,NaN,0.7326078789705167,false,insufficient_bic_gain
+forward,1,WT->V:exp,WT->V:exp,converged,686.338197268422,20.773376119384352,-0.44117138210458506,0.9916404054304816,NaN,0.7326078789705166,false,insufficient_bic_gain
+forward,1,SEX->V:binary,WT->V:power+SEX->V:binary,converged,686.4673334999259,20.64423988788053,-0.5703076136084064,0.10236717256901888,NaN,0.6022836675020876,false,insufficient_bic_gain
+forward,1,WT->CL:power,WT->V:power+WT->CL:power,converged,684.6960907650883,22.41548262271806,1.2009351212291222,0.6500814976734977,NaN,0.3710270732815935,false,insufficient_bic_gain
+forward,1,WT->CL:emax,WT->V:power+WT->CL:emax,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.36863885212575764,false,une autre forme de cette covariable est deja dans le modele
+forward,1,WT->CL:exp,WT->V:power+WT->CL:exp,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.35581717928696904,false,une autre forme de cette covariable est deja dans le modele
+forward,1,WT->CL:linear,WT->V:power+WT->CL:linear,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.355817179286969,false,une autre forme de cette covariable est deja dans le modele
+forward,1,AGE->CL:power,WT->V:power+AGE->CL:power,converged,687.1963012735389,19.91527211426751,-1.299275387221428,0.30488145968707875,NaN,0.298237297022865,false,insufficient_bic_gain
+forward,1,AGE->CL:emax,WT->V:power+AGE->CL:emax,converged,686.1850823075026,20.926491080303776,-0.2880564211851606,1.3026595497309532,NaN,0.2978188825361182,false,insufficient_bic_gain
+forward,1,AGE->CL:linear,WT->V:power+AGE->CL:linear,converged,687.5479654610551,19.563607926751274,-1.650939574737663,0.09800933308082907,NaN,0.2962075411611956,false,insufficient_bic_gain
+forward,1,AGE->CL:exp,WT->V:power+AGE->CL:exp,converged,687.5479658096649,19.5636075781415,-1.6509399233474369,0.2566817228033467,NaN,0.2962075411611955,false,insufficient_bic_gain
+forward,1,AGE->KA:emax,WT->V:power+AGE->KA:emax,converged,688.9009621655086,18.210611222297757,-3.00393627919118,-3.2908367924185673,NaN,0.20547160915601775,false,insufficient_bic_gain
+forward,1,AGE->KA:power,WT->V:power+AGE->KA:power,converged,688.9948872320736,18.11668615573285,-3.097861345756087,-0.6569125105040275,NaN,0.20385549049748353,false,insufficient_bic_gain
+forward,1,AGE->KA:exp,WT->V:power+AGE->KA:exp,converged,688.5774406716309,18.534132716175463,-2.6804147853134737,-0.09823313170393456,NaN,0.18680189744314613,false,insufficient_bic_gain
+support,0,WT->V:power,WT->V:power,converged,707.1115733878064,0.0,21.214547501488937,NaN,NaN,NaN,true,individual_delta_bic_if_removed

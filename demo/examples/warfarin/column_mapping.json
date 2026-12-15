@@ -1,0 +1,46 @@
+{
+  "roles": {
+    "ID": "ID",
+    "TIME": "TIME",
+    "DV": "DV",
+    "AMT": "AMT",
+    "EVID": "EVID",
+    "MDV": "MDV",
+    "CMT": "CMT",
+    "SS": "SS",
+    "II": "II",
+    "RATE": "",
+    "ADDL": "ADDL"
+  },
+  "covariates": [
+    {
+      "column": "WT",
+      "kind": "continuous",
+      "unit": "kg",
+      "meaning": "body weight",
+      "reference": ""
+    },
+    {
+      "column": "AGE",
+      "kind": "continuous",
+      "unit": "years",
+      "meaning": "age",
+      "reference": ""
+    },
+    {
+      "column": "SEX",
+      "kind": "categorical",
+      "unit": "",
+      "meaning": "sex (1 = male)",
+      "reference": "0"
+    }
+  ],
+  "passed": [
+    "WT",
+    "AGE",
+    "SEX"
+  ],
+  "notes": [
+    "SEX: '0' coded 0 and '1' coded 1 (column SEX)."
+  ]
+}

@@ -1,0 +1,7 @@
+model,status,bic,bic_brut,ofv,iiv_level,core_rse,iwres,vpc,converged,admissible,motifs
+1cmt_oral_Ffix,convergé,843.93,843.93,799.99,full_km_si_converge,27.6,0.971,0.893,true,true,
+1cmt_transit_mm_Ffix,convergé,788.94,788.94,734.01,full_km_si_converge,35.2,0.938,0.897,true,false,rse_effets_fixes = 35.16 > 30.0
+1cmt_lag_Ffix,convergé,706.96,706.96,652.03,full_km_si_converge,36.9,0.959,0.889,true,false,rse_effets_fixes = 36.94 > 30.0
+2cmt_transit_Ffix,convergé,740.62,740.62,674.71,full_km_si_converge,27.0,0.955,0.877,true,false,rse_effets_fixes = 68.44 > 30.0
+1cmt_fo_mm_Ffix,convergé,895.09,895.09,840.16,full_km_si_converge,40.0,0.971,0.881,true,false,rse_effets_fixes = 39.96 > 30.0
+1cmt_transit_Ffix_n4,convergé,726.4,720.9,676.96,full_km_si_converge,19.6,0.942,0.877,true,true,

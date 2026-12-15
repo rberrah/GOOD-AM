@@ -171,6 +171,14 @@ _WARNINGS = [
      "the retained structure from 2cmt_iv_mm to 1cmt_iv_mm. CONSEQUENCE TO READ: this arm loses the η on Km probe "
      "on ALL its candidates — it is the per-candidate budget that must avoid this, not this rule.",
      _KM_B_NOTE),
+    ("w_m8_nl_sat", r"^M8 : signal non lineaire detecte et la structure retenue EST saturable \((?P<st>[^)]*)\) : residu restant, pas axe manquant$",
+     "M8: nonlinear signal detected and the retained structure IS saturable ({st}): a remaining residual, not a missing axis", None),
+    ("w_m8_nl_tested", rf"^M8 : signal non lineaire detecte; l'homologue saturable A ETE TESTE par le re-controle M7 a jeu d'effets egal et REJETE \(gain (?P<g>{N}) BIC, seuil 10\)$",
+     "M8: nonlinear signal detected; the saturable counterpart WAS TESTED by the M7 re-check with the same effects and REJECTED (gain {g} BIC, threshold 10)", None),
+    ("w_m8_nl_unread", r"^M8 : signal non lineaire detecte; l'homologue saturable a ete teste par M7 \(gain non lisible dans la trace\)$",
+     "M8: nonlinear signal detected; the saturable counterpart was tested by M7 (gain not readable in the trace)", None),
+    ("w_m8_nl_not", r"^M8 : signal non lineaire detecte; l'axe saturable N'A PAS ete examine \((?P<e>[^)]*)\) — M7 doit tourner pour que l'homologue MM entre dans les candidats$",
+     "M8: nonlinear signal detected; the saturable axis was NOT examined ({e}) — M7 must run for the MM counterpart to enter the candidates", None),
     ("w_m3_line8", r"^M3/ligne 8 : " + _M3_LINE8, "M3 (line 8): " + _M3_LINE8_EN, None),
     ("w_m6_line8", r"^M6/ligne 8 : " + _M6_LINE8, "M6 (line 8): " + _M6_LINE8_EN, None),
 ]

@@ -29,6 +29,8 @@ DEMO_CSV = REPO / "demo" / "demo_sim_1cmt_oral.csv"
 #: A finished run on the demo, shipped so that a first-time user can see the Results page at once.
 EXAMPLE_RUN = REPO / "demo" / "example_run"
 EXAMPLE_LABEL = "example_run (precomputed demo result)"
+EXAMPLES_DIR = REPO / "demo" / "examples"          # more precomputed runs, one folder each
+DEMO_MODE = os.environ.get("GOODAM_DEMO") == "1"   # read-only: precomputed runs, no data import, no run
 ENV_FILE = REPO / "goodam.env"          # written by install.sh
 RUNNER = Path(__file__).resolve().parent / "goodam_runner.py"
 
@@ -620,22 +622,29 @@ def stage_lines(path: Path) -> list:
     return out
 
 
+def example_runs() -> list:
+    """The shipped precomputed runs (read-only): the simulated demo, then demo/examples/*."""
+    extra = sorted(EXAMPLES_DIR.iterdir()) if EXAMPLES_DIR.is_dir() else []
+    return [d for d in [EXAMPLE_RUN, *extra] if (d / "run_config.json").exists()]
+
+
 def list_runs() -> list:
-    """The user's runs, newest first, then the shipped example (read-only)."""
-    runs = sorted([d for d in runs_dir().iterdir() if (d / "run_config.json").exists()],
-                  key=lambda d: d.name, reverse=True)
-    if (EXAMPLE_RUN / "run_config.json").exists():
-        runs.append(EXAMPLE_RUN)
-    return runs
+    """The user's runs, newest first, then the shipped examples. In demo mode, the examples only."""
+    runs = [] if DEMO_MODE else sorted([d for d in runs_dir().iterdir() if (d / "run_config.json").exists()],
+                                       key=lambda d: d.name, reverse=True)
+    return runs + example_runs()
 
 
 def run_label(d: Path) -> str:
-    return EXAMPLE_LABEL if Path(d).resolve() == EXAMPLE_RUN.resolve() else Path(d).name
+    d = Path(d).resolve()
+    if d == EXAMPLE_RUN.resolve():
+        return EXAMPLE_LABEL
+    return f"{d.name} (precomputed example)" if d.parent == EXAMPLES_DIR.resolve() else d.name
 
 
 def run_from_label(label: str) -> Path:
-    return EXAMPLE_RUN if label == EXAMPLE_LABEL else runs_dir() / label
+    return {run_label(d): d for d in example_runs()}.get(label, runs_dir() / label)
 
 
 def is_example(d: Path) -> bool:
-    return Path(d).resolve() == EXAMPLE_RUN.resolve()
+    return Path(d).resolve() in {e.resolve() for e in example_runs()}

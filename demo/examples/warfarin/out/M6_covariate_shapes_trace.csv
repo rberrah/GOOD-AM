@@ -1,0 +1,2 @@
+phase,step,action,effect,delta_bic_vs_base,bic_gain,n_effects
+incumbent,0,keep_m3,WT->V:power,21.214547501488937,21.214547501488937,1

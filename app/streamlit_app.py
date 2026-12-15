@@ -26,7 +26,8 @@ import goodam_core as gc  # noqa: E402
 
 st.set_page_config(page_title="GOOD AM", layout="wide")
 
-PAGES = ["1 · Data", "2 · Run options", "3 · Progress", "4 · Results", "About"]
+PAGES = (["4 · Results", "3 · Progress", "About"] if gc.DEMO_MODE
+         else ["1 · Data", "2 · Run options", "3 · Progress", "4 · Results", "About"])
 
 
 def disclaimer():
@@ -275,9 +276,9 @@ def pick_run(label="Run"):
         st.session_state["run_pick"] = q if q in names else names[0]
     choice = st.selectbox(label, names, key="run_pick")
     st.query_params["run"] = choice
-    if choice == gc.EXAMPLE_LABEL:
-        st.caption("Precomputed example: a finished Quick run on the demo dataset, shipped with GOOD AM "
-                   "(paths in it are anonymised). It cannot be resumed or stopped.")
+    if gc.is_example(gc.run_from_label(choice)):
+        st.caption("Precomputed example: a finished Quick run shipped with GOOD AM (paths in it are "
+                   "anonymised; its dataset and notes are in its folder). It cannot be resumed or stopped.")
     return gc.run_from_label(choice)
 
 

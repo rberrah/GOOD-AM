@@ -27,6 +27,10 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--preset", default="quick", choices=sorted(gc.PRESETS))
 ap.add_argument("--resume", default="", help="an existing run directory to resume")
 ap.add_argument("--threads", type=int, default=4)
+ap.add_argument("--dataset", default="", help="a CSV other than the demo dataset")
+ap.add_argument("--covariates", default="",
+                help="with --dataset: COLUMN:kind:unit:meaning[:reference], separated by ';'")
+ap.add_argument("--name", default="smoke", help="prefix of the run directory")
 ap.add_argument("--via-ui", action="store_true",
                 help="drive the interface itself (Streamlit AppTest): click 'Try the demo', then 'Start the run'")
 a = ap.parse_args()
@@ -61,9 +65,10 @@ elif a.resume:
     run = Path(a.resume).resolve()
     print(f"resuming {run}")
 else:
-    df = pd.read_csv(gc.DEMO_CSV)
+    df = pd.read_csv(a.dataset or gc.DEMO_CSV)
     roles = gc.guess_roles(df.columns)
-    covs = gc.demo_covariates()
+    covs = ([gc.CovariateSpec(*c.split(":")) for c in a.covariates.split(";") if c] if a.dataset
+            else gc.demo_covariates())
     chk = gc.validate(df, roles, covs)
     print("validation:", json.dumps(chk.summary), "| errors:", chk.errors, "| warnings:", chk.warnings)
     if chk.errors:
@@ -71,7 +76,7 @@ else:
     data, passed, notes = gc.prepare(df, roles, covs)
     opts = dict(gc.PRESETS[a.preset], preset=a.preset, seed=2026, dv_units="mg/L", dose_unit="mg",
                 route="oral", compound="", threads=a.threads)
-    run = gc.new_run_dir(f"smoke_{a.preset}")
+    run = gc.new_run_dir(f"{a.name}_{a.preset}")
     mapping = {"roles": roles, "covariates": [c.__dict__ for c in covs], "passed": passed, "notes": notes}
     cfg = gc.write_run(run, data, opts, mapping)
     print("run dir:", run)

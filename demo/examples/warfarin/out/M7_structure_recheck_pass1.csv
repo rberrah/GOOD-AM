@@ -1,0 +1,8 @@
+structure,courante,status,bic,bic_courante_meme_effets,gain_vs_courante,n_effets,effets_perdus,motif_reference,bic_etat_courant,origine_reference_sortant
+1cmt_lag_Ffix,true,convergé,685.5120445276641,685.5120445276641,0.0,1,,,685.7766373525415,reajustement
+1cmt_oral_Ffix,false,convergé,822.6009803561321,685.5120445276641,-137.08893582846804,1,,,NaN,
+1cmt_transit_mm_Ffix,false,non convergé,913.7003082975015,685.5120445276641,-228.18826376983736,1,,,NaN,
+2cmt_transit_Ffix,false,convergé,721.2140133202333,685.5120445276641,-35.70196879256923,1,,,NaN,
+1cmt_fo_mm_Ffix,false,non convergé,949.7763253845696,685.5120445276641,-264.26428085690554,1,,,NaN,
+1cmt_transit_Ffix_n4,false,convergé,700.2698889170894,685.5120445276641,-14.757844389425259,1,,,NaN,
+1cmt_lag_mm_Ffix,false,non convergé,922.8074489472289,685.5120445276641,-237.29540441956476,1,,,NaN,

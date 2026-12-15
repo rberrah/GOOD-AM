@@ -78,6 +78,20 @@ docker run -p 8501:8501 -v "$PWD/runs:/goodam/runs" goodam
 The demo has one true covariate effect (`CYP` on clearance, ×1.5); its true model is in
 `demo/PROVENANCE.json`.
 
+## Demo mode (no Julia)
+
+To explore precomputed results only, Python and three packages are enough:
+
+```bash
+pip install streamlit plotly pandas
+GOODAM_DEMO=1 streamlit run app/streamlit_app.py
+```
+
+The interface then shows the Results, Progress and About pages for the shipped runs: the simulated
+demo (`demo/example_run`) and the public datasets in [`demo/examples`](demo/examples/README.md)
+(theophylline, warfarin). Data import and new runs are disabled. The same command serves an online
+demo (for example on Streamlit Community Cloud, with `GOODAM_DEMO = "1"` among the app's secrets).
+
 ## How long a run takes
 
 Plan for hours on real data. Measured: the demo with *Quick* settings took 1 h 26 min on 4 CPUs;

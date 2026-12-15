@@ -1,0 +1,27 @@
+{
+  "launcher_pid": 1698064,
+  "state": "finished",
+  "pid": 1698064,
+  "host": "<node>",
+  "started": 1797356571.451285,
+  "julia_pid": 1698065,
+  "ended": 1797357290.362398,
+  "exit_code": 0,
+  "wall_s": 718.9,
+  "post_checks": {
+    "proposer (M1)": {
+      "status": "ok",
+      "note": ""
+    },
+    "repair policy (M2)": {
+      "status": "ok",
+      "note": ""
+    },
+    "adjudicator (M2)": {
+      "status": "ok",
+      "note": ""
+    },
+    "manifest_written": true,
+    "fallback_used": false
+  }
+}

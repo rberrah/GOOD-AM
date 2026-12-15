@@ -20,3 +20,5 @@ jobs:
         run: docker run --rm goodam:ci .venv/bin/python tests/test_post_checks.py
       - name: Subject order of the prepared dataset
         run: docker run --rm goodam:ci .venv/bin/python tests/test_prepare_order.py
+      - name: Demo mode
+        run: docker run --rm -e GOODAM_DEMO=1 goodam:ci .venv/bin/python tests/test_demo_mode.py

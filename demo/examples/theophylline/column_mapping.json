@@ -1,0 +1,28 @@
+{
+  "roles": {
+    "ID": "ID",
+    "TIME": "TIME",
+    "DV": "DV",
+    "AMT": "AMT",
+    "EVID": "EVID",
+    "MDV": "MDV",
+    "CMT": "CMT",
+    "SS": "SS",
+    "II": "II",
+    "RATE": "",
+    "ADDL": "ADDL"
+  },
+  "covariates": [
+    {
+      "column": "WT",
+      "kind": "continuous",
+      "unit": "kg",
+      "meaning": "body weight",
+      "reference": ""
+    }
+  ],
+  "passed": [
+    "WT"
+  ],
+  "notes": []
+}

@@ -1,0 +1,27 @@
+"""Demo mode (GOODAM_DEMO=1): precomputed runs only, no data import, no run. Run with:
+.venv/bin/python tests/test_demo_mode.py      (from the repository root)
+"""
+import os
+import sys
+from pathlib import Path
+
+os.environ["GOODAM_DEMO"] = "1"
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "app"))
+import goodam_core as gc  # noqa: E402
+from streamlit.testing.v1 import AppTest  # noqa: E402
+
+assert gc.DEMO_MODE
+runs = gc.list_runs()
+assert runs and all(gc.is_example(r) for r in runs), runs
+assert all(gc.run_from_label(gc.run_label(r)) == r for r in runs)
+at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=90)
+at.run()
+assert not at.exception, [e.value for e in at.exception]
+assert list(at.sidebar.radio[0].options) == ["4 · Results", "3 · Progress", "About"]
+assert not [b for b in at.button if b.label == "Start the run"]
+for r in runs:                                     # every shipped run renders its Results page
+    at.selectbox(key="run_pick").set_value(gc.run_label(r))
+    at.run()
+    assert not at.exception, (r.name, [e.value for e in at.exception])
+print(f"ok: {len(runs)} precomputed run(s), demo pages only")

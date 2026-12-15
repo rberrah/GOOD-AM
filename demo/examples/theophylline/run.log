@@ -1,0 +1,1823 @@
+
+### GOOD AM run start 2026-12-15T18:42:51 on <node>
+### command: <julia> -t 4 --project=<GOODAM>/engine/pillars/pillar_B_appjp/julia <GOODAM>/engine/pillars/pillar_B_appjp/julia/scripts/stages/run_all.jl --dataset <GOODAM>/runs/20261215-184251_theophylline_quick/data.csv --outdir <GOODAM>/runs/20261215-184251_theophylline_quick/out --engine saemude --max-loops 2 --budget 5 --fit-budget-s 300 --n-burnin 30 --n-conv 50 --seed 2026 --dv_units mg/L --python <GOODAM>/.venv/bin/python --resume --dose-unit mg --voie oral --stage-budget-s 1800
+### env: {'OPENBLAS_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'PKDT_B_REPRISE_BUDGET_S': '0', 'JULIA_DEPOT_PATH': '<GOODAM>/.julia_depot'}
+┌ Warning: Module Statistics with build ID fafbfcfd-33ac-62ee-0000-3d192fe10553 is missing from the cache.
+│ This may mean Statistics [10745b16-79ce-11e8-11f9-7d13ad32a3b2] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module SparseArrays with build ID fafbfcfd-5b73-a07b-0000-3d19476ef259 is missing from the cache.
+│ This may mean SparseArrays [2f01184e-e22b-5df5-ae63-d93ebab69eaf] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module SparseArrays with build ID fafbfcfd-5b73-a07b-0000-3d19476ef259 is missing from the cache.
+│ This may mean SparseArrays [2f01184e-e22b-5df5-ae63-d93ebab69eaf] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module SparseArrays with build ID fafbfcfd-5b73-a07b-0000-3d19476ef259 is missing from the cache.
+│ This may mean SparseArrays [2f01184e-e22b-5df5-ae63-d93ebab69eaf] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module SparseArrays with build ID fafbfcfd-5b73-a07b-0000-3d19476ef259 is missing from the cache.
+│ This may mean SparseArrays [2f01184e-e22b-5df5-ae63-d93ebab69eaf] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Statistics with build ID fafbfcfd-33ac-62ee-0000-3d192fe10553 is missing from the cache.
+│ This may mean Statistics [10745b16-79ce-11e8-11f9-7d13ad32a3b2] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Statistics with build ID fafbfcfd-33ac-62ee-0000-3d192fe10553 is missing from the cache.
+│ This may mean Statistics [10745b16-79ce-11e8-11f9-7d13ad32a3b2] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module PrecompileTools with build ID fafbfcfd-c10d-4f91-0000-3d1f6d9f62fb is missing from the cache.
+│ This may mean PrecompileTools [aea7be01-6a6a-4083-8856-8a6e6704d82a] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module PrecompileTools with build ID fafbfcfd-c10d-4f91-0000-3d1f6d9f62fb is missing from the cache.
+│ This may mean PrecompileTools [aea7be01-6a6a-4083-8856-8a6e6704d82a] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module DataAPI with build ID fafbfcfd-3fab-fa3b-0000-3d216a3703dd is missing from the cache.
+│ This may mean DataAPI [9a962f9c-6df0-11e9-0e5d-c546b8b5ee8a] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Parsers with build ID fafbfcfd-bdd6-5870-0000-3d1f1a5ab5d1 is missing from the cache.
+│ This may mean Parsers [69de0a69-1ddd-5017-9359-2bf0b02dc9f0] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Preferences with build ID fafbfcfd-860a-dc5a-0000-3d1f841e0f65 is missing from the cache.
+│ This may mean Preferences [21216c6a-2e73-6563-6e65-726566657250] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Preferences with build ID fafbfcfd-860a-dc5a-0000-3d1f841e0f65 is missing from the cache.
+│ This may mean Preferences [21216c6a-2e73-6563-6e65-726566657250] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Preferences with build ID fafbfcfd-860a-dc5a-0000-3d1f841e0f65 is missing from the cache.
+│ This may mean Preferences [21216c6a-2e73-6563-6e65-726566657250] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+┌ Warning: Module Preferences with build ID fafbfcfd-860a-dc5a-0000-3d1f841e0f65 is missing from the cache.
+│ This may mean Preferences [21216c6a-2e73-6563-6e65-726566657250] does not support precompilation but is imported by a module that does.
+└ @ Base loading.jl:2018
+[unités] DV ×1.0 → mg/L  (unité : mg/L, source du facteur : derive_de_operator_declared)
+══════════════════════════════════════════════════════════════════════════════
+PILIER B — pipeline par étapes · jeu = data.csv · moteur = saemude
+══════════════════════════════════════════════════════════════════════════════
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:13
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:16
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:16
+[M0] 1cmt_oral_Ffix · qualité des données = ok · BIC 388.01
+[M1] voie d'administration : oral · origine declaree · treillis de 16 structure(s)
+[M1] exposition normalisée : 8 trait(s) · pente AUC/dose = 0.1552
+[M1] 16 candidats disponibles · tête = 2cmt_lag_Ffix
+[M2] SORTANT (base de M0, hors budget) : 1cmt_oral_Ffix
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:33
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:33
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:34
+[M2] SORTANT : 1cmt_oral_Ffix · BIC 388.0 · convergé · IIV full_km_si_converge
+[M2] candidat 1/5 : 2cmt_lag_Ffix · départ t+0 s
+    [mh] propositions 46080 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:50
+    [mh] propositions 46080 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:52
+    [mh] propositions 50400 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:46:53
+[M2] candidat 1/5 : 2cmt_lag_Ffix · BIC 350.6 · convergé · IIV full_km_si_converge · inadmissible · 18 s
+[M2] candidat 2/5 : 1cmt_lag_mm_Ffix · départ t+24 s
+    [mh] propositions 47520 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:18
+    [mh] propositions 46080 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:23
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:26
+    [mh] propositions 53280 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:31
+    [mh] propositions 47520 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:34
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:37
+[M2] 1cmt_lag_mm_Ffix : η_Km RETENU · convergé ET améliore le BIC : η_Km retenu · ΔBIC -10.582 · 10.7 s
+[M2] candidat 2/5 : 1cmt_lag_mm_Ffix · BIC 344.0 · convergé · IIV full_km_si_converge · inadmissible · 38 s
+[M2] candidat 3/5 : 1cmt_transit_Ffix · départ t+67 s
+    [mh] propositions 33120 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:56
+    [mh] propositions 33120 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:57
+    [mh] propositions 31680 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:47:57
+[M2] candidat 3/5 : 1cmt_transit_Ffix · BIC 355.3 · convergé · IIV full_km_si_converge · ADMISSIBLE · 15 s
+[M2] candidat 4/5 : 1cmt_lag_Ffix · départ t+87 s
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:03
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:03
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:04
+[M2] candidat 4/5 : 1cmt_lag_Ffix · BIC 332.4 · convergé · IIV full_km_si_converge · ADMISSIBLE · 2 s
+[M2] candidat 5/5 : 1cmt_fo_mm_Ffix · départ t+94 s
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:11
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:13
+    [mh] propositions 46080 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:16
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:18
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:21
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:23
+[M2] 1cmt_fo_mm_Ffix : η_Km RETENU · convergé ET améliore le BIC : η_Km retenu · ΔBIC -1.498 · 7.2 s
+[M2] candidat 5/5 : 1cmt_fo_mm_Ffix · BIC 402.7 · convergé · IIV full_km_si_converge · inadmissible · 15 s
+[M2] longueur de chaîne : pénalité de 4.812 par transfert (log(nobs), nobs=123) — BIC comparé = BIC_n + n×pénalité
+    [mh] propositions 30240 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:29
+    [mh] propositions 28800 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:29
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:30
+[M2] longueur n2 · départ init_appelant : OFV 307.6011 · BIC 346.0985 · converged=true · 1.6 s
+    [mh] propositions 33120 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:30
+    [mh] propositions 31680 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:31
+    [mh] propositions 33120 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:31
+[M2] longueur n2 · départ theta_n3 : OFV 308.1223 · BIC 346.6198 · converged=true · 1.3 s
+[M2] longueur n2 : départ RETENU « init_appelant » · l'autre départ perd 0.5212 points d'OFV
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:32
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:33
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:33
+[M2] longueur n4 · départ init_appelant : OFV 341.3928 · BIC 379.8903 · converged=true · 1.5 s
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:34
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:34
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:35
+[M2] longueur n4 · départ theta_n2 : OFV 342.3776 · BIC 380.875 · converged=true · 1.6 s
+[M2] longueur n4 : départ RETENU « init_appelant » · l'autre départ perd 0.9848 points d'OFV
+[M2] longueur avant arbitrage : 1cmt_transit_Ffix n3 → 1cmt_transit_Ffix_n2 · BIC brut 346.0985 + pénalité 4.8122 = 350.9107
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+<GOODAM>/engine/pillars/pillar_B_appjp/bridges/xgb_adjudicator_bridge.py:119: PerformanceWarning: DataFrame is highly fragmented.  This is usually the result of calling `frame.insert` many times, which has poor performance.  Consider joining all columns at once using pd.concat(axis=1) instead. To get a de-fragmented frame, use `newframe = frame.copy()`
+  cand[k] = v
+[M2] structure = 1cmt_lag_Ffix · base = bic_adjudicator_overruled · estimabilité = identified
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:48
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 12/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.22e-6, q90 1.8e-5, MAX 2.26e-5. Motifs de sortie — recherche_lineaire_calee : 11. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 12
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.224636805995942e-6
+│   grad_inf_q90 = 1.7998791790319046e-5
+│   grad_inf_max = 2.2593048765173762e-5
+│   motifs = Dict{String, Int64} with 1 entry: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.14e-6, q90 1.83e-5, MAX 2.51e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.144801556473567e-6
+│   grad_inf_q90 = 1.829437312750315e-5
+│   grad_inf_max = 2.506194762830205e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.94e-6, q90 1.88e-5, MAX 2.42e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.939908369143268e-6
+│   grad_inf_q90 = 1.8786286304361965e-5
+│   grad_inf_max = 2.42034294828386e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 12/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.22e-6, q90 1.8e-5, MAX 2.26e-5. Motifs de sortie — recherche_lineaire_calee : 11. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 12
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.224636805995942e-6
+│   grad_inf_q90 = 1.7998791790319046e-5
+│   grad_inf_max = 2.2593048765173762e-5
+│   motifs = Dict{String, Int64} with 1 entry: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.14e-6, q90 1.83e-5, MAX 2.51e-5. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.144801556473567e-6
+│   grad_inf_q90 = 1.829437312750315e-5
+│   grad_inf_max = 2.506194762830205e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.94e-6, q90 1.88e-5, MAX 2.42e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.939908369143268e-6
+│   grad_inf_q90 = 1.8786286304361965e-5
+│   grad_inf_max = 2.42034294828386e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.57e-6, q90 3.39e-5, MAX 4.45e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.57493881561777e-6
+│   grad_inf_q90 = 3.386171543162675e-5
+│   grad_inf_max = 4.448552459734856e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.73e-6, q90 1.86e-5, MAX 1.94e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.728222702254925e-6
+│   grad_inf_q90 = 1.860858933611098e-5
+│   grad_inf_max = 1.944003980014486e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.64e-6, q90 1.33e-5, MAX 2.99e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.644429590390132e-6
+│   grad_inf_q90 = 1.32567405941586e-5
+│   grad_inf_max = 2.9877996521321393e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Info: M2 : classeur d'élimination indisponible — la politique seule décide
+│   statut = "skipped"
+└   note = "classeur absent: <GOODAM>/engine/artifacts/pillar_b_adjudicator/classeur_elim/classeur_elim_g2026.joblib"
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.33e-6, q90 7.85e-5, MAX 0.000204. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.3317117953401976e-6
+│   grad_inf_q90 = 7.846907479347465e-5
+│   grad_inf_max = 0.0002037063886461965
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.59e-6, q90 0.000126, MAX 0.000156. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.5928620079062057e-6
+│   grad_inf_q90 = 0.00012564052198626996
+│   grad_inf_max = 0.00015571923484003491
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.13e-5, q90 0.000365, MAX 0.000397. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.1311403147473698e-5
+│   grad_inf_q90 = 0.00036524925217662485
+│   grad_inf_max = 0.0003968295323453219
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.3e-6, q90 8.74e-5, MAX 0.00018. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.302867282594661e-6
+│   grad_inf_q90 = 8.738474210900904e-5
+│   grad_inf_max = 0.00018044576433062787
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.45e-6, q90 6.81e-5, MAX 0.000315. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.454294932898506e-6
+│   grad_inf_q90 = 6.807115493501215e-5
+│   grad_inf_max = 0.0003152369887349238
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.5e-6, q90 0.000249, MAX 0.00156. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.503511450541623e-6
+│   grad_inf_q90 = 0.00024944212650979125
+│   grad_inf_max = 0.0015560472976794415
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Info: M2 : classeur d'élimination indisponible — la politique seule décide
+│   statut = "skipped"
+└   note = "classeur absent: <GOODAM>/engine/artifacts/pillar_b_adjudicator/classeur_elim/classeur_elim_g2026.joblib"
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.42e-5, q90 5.05e-5, MAX 6.49e-5. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.4162756301061563e-5
+│   grad_inf_q90 = 5.049042695048911e-5
+│   grad_inf_max = 6.488040860119781e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 6/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.15e-7, q90 4.95e-5, MAX 5.49e-5. Motifs de sortie — critere : 6 · recherche_lineaire_calee : 6. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 6
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.1520564764141454e-7
+│   grad_inf_q90 = 4.9496213350153084e-5
+│   grad_inf_max = 5.486155885137123e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.9e-5, q90 9.3e-5, MAX 0.000185. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.898632439103267e-5
+│   grad_inf_q90 = 9.300498682307534e-5
+│   grad_inf_max = 0.00018450865457708687
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Info: M2 : classeur d'élimination indisponible — la politique seule décide
+│   statut = "skipped"
+└   note = "classeur absent: <GOODAM>/engine/artifacts/pillar_b_adjudicator/classeur_elim/classeur_elim_g2026.joblib"
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.8e-6, q90 5.63e-5, MAX 0.000204. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.795705166316111e-6
+│   grad_inf_q90 = 5.633032262863935e-5
+│   grad_inf_max = 0.00020409186096692622
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.93e-6, q90 9.9e-5, MAX 0.000194. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.932193041819801e-6
+│   grad_inf_q90 = 9.897030528449591e-5
+│   grad_inf_max = 0.000193625929512109
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.18e-5, q90 7.91e-5, MAX 0.00135. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.1808926836387457e-5
+│   grad_inf_q90 = 7.907045684873992e-5
+│   grad_inf_max = 0.0013475433842113915
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Info: M2 : classeur d'élimination indisponible — la politique seule décide
+│   statut = "skipped"
+└   note = "classeur absent: <GOODAM>/engine/artifacts/pillar_b_adjudicator/classeur_elim/classeur_elim_g2026.joblib"
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.59e-6, q90 3.47e-5, MAX 3.59e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.593445149391755e-6
+│   grad_inf_q90 = 3.470999843102618e-5
+│   grad_inf_max = 3.5921098096025617e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.46e-5, q90 3.88e-5, MAX 6.9e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.4563749317630936e-5
+│   grad_inf_q90 = 3.8756610365453525e-5
+│   grad_inf_max = 6.898049331738321e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.24e-5, q90 3.73e-5, MAX 4.08e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.2367829427262222e-5
+│   grad_inf_q90 = 3.7320713630606406e-5
+│   grad_inf_max = 4.078766924209276e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 12/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.19e-6, q90 1.89e-5, MAX 2.26e-5. Motifs de sortie — recherche_lineaire_calee : 12. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 12
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.193076356770689e-6
+│   grad_inf_q90 = 1.8902869491910224e-5
+│   grad_inf_max = 2.2618063422186196e-5
+│   motifs = Dict{String, Int64} with 1 entry: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.36e-5, q90 2.67e-5, MAX 3.8e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.3573680845979652e-5
+│   grad_inf_q90 = 2.673899501814958e-5
+│   grad_inf_max = 3.8025275816977455e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.09e-6, q90 2.59e-5, MAX 2.73e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.08512198805056e-6
+│   grad_inf_q90 = 2.5882545884314823e-5
+│   grad_inf_max = 2.7324746021406554e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Info: M2 : classeur d'élimination indisponible — la politique seule décide
+│   statut = "skipped"
+└   note = "classeur absent: <GOODAM>/engine/artifacts/pillar_b_adjudicator/classeur_elim/classeur_elim_g2026.joblib"
+┌ Info: M2 : boucle séquentielle terminée
+│   chemin = 5-element Vector{String}: …
+│   ajustements = 5
+│   budget = 5
+└   politique = "repair_policy_classeur_skipped"
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.58e-5, q90 3.71e-5, MAX 7.75e-5. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.5766316252552315e-5
+│   grad_inf_q90 = 3.711885110391222e-5
+│   grad_inf_max = 7.745328822750253e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.67e-5, q90 5.81e-5, MAX 6.66e-5. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.6681391157291614e-5
+│   grad_inf_q90 = 5.8140257941374784e-5
+│   grad_inf_max = 6.659768381211961e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.25e-5, q90 4.0e-5, MAX 4.49e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.2545526617557812e-5
+│   grad_inf_q90 = 3.9963292230993375e-5
+│   grad_inf_max = 4.485491533756658e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.27e-5, q90 3.4e-5, MAX 7.64e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.274206423180658e-5
+│   grad_inf_q90 = 3.3992406445193524e-5
+│   grad_inf_max = 7.643405641744039e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.81e-5, q90 2.76e-5, MAX 6.0e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.8146422364750947e-5
+│   grad_inf_q90 = 2.7567520710647386e-5
+│   grad_inf_max = 5.996766638816098e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.36e-6, q90 5.78e-5, MAX 9.81e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.3561149676871764e-6
+│   grad_inf_q90 = 5.781648271252493e-5
+│   grad_inf_max = 9.811697943007403e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.53e-6, q90 2.7e-5, MAX 5.89e-5. Motifs de sortie — recherche_lineaire_calee : 6 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.53417561882452e-6
+│   grad_inf_q90 = 2.702368862017579e-5
+│   grad_inf_max = 5.890258458762787e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.72e-6, q90 9.51e-5, MAX 0.000213. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.722379015082879e-6
+│   grad_inf_q90 = 9.511333631806451e-5
+│   grad_inf_max = 0.00021269479422159066
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 7/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.01e-6, q90 5.5e-5, MAX 0.000104. Motifs de sortie — recherche_lineaire_calee : 7 · critere : 5. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 7
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.007831678696448e-6
+│   grad_inf_q90 = 5.495580834846692e-5
+│   grad_inf_max = 0.00010401529992876135
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.38e-5, q90 9.88e-5, MAX 0.00019. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.3833091117021468e-5
+│   grad_inf_q90 = 9.879142348623304e-5
+│   grad_inf_max = 0.00018969867898732673
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.25e-5, q90 8.08e-5, MAX 0.000216. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.2481283562237877e-5
+│   grad_inf_q90 = 8.081983304819573e-5
+│   grad_inf_max = 0.00021596860033668008
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.89e-6, q90 0.000129, MAX 0.000171. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.889737586528554e-6
+│   grad_inf_q90 = 0.0001287541371297607
+│   grad_inf_max = 0.00017149499154101022
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Info: [S0/ADJ] scores de l'adjudicateur
+│   n = 6
+└   top = "1cmt_transit_Ffix_n2"
+┌ Info: M2 : l'adjudicateur voulait écarter le choix BIC hors de la fenêtre d'égalité — le BIC tient
+│   voulu = "1cmt_transit_Ffix_n2"
+│   retenu = "1cmt_lag_Ffix"
+│   Δbic = 18.51
+└   fenetre = 10.0
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.32e-6, q90 8.96e-5, MAX 0.000649. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.318800511133759e-6
+│   grad_inf_q90 = 8.957521213659447e-5
+│   grad_inf_max = 0.0006489935633346988
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:48
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:49
+    [mh] propositions 0 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:48:53
+[M3/(c1)] référence du ΔBIC : point_fixe_eta_map · BIC = 332.2306 (optimisation séparée : 332.2306 · écart 0.0)
+[M3/priors] aucun prior biologique (aveugle) — criblage aveugle, ce qui est un mode VALIDE du pilier, pas un défaut (invariant §5.5)
+[M3/priors] dictionnaire : absent → 0 colonne(s) de sens déclaré ; appariement PAR LE PONT `pillar_a_covariate`, jamais par le nom de la colonne
+[M3/priors]   WT : aucun prior (dictionnaire_absent)
+[M3/proposition] départ : 0 effet(s) REPRIS
+[M3/proposition] itération 1 : 2 paire(s) proposée(s) sans SAEM — WT->KA, WT->V
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:08
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:09
+    [mh] propositions 33120 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:09
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:10
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:11
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:11
+[M3/proposition] itération 1 : RETIRE WT->KA · coût 1.54 (forcé)
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:12
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:13
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:13
+[M3/proposition] itération 1 : RETIRE WT->V · coût 0.17
+[M3/proposition] itération 2 : 0 paire(s) proposée(s) sans SAEM — 
+[M3/proposition] arrêt : stable · 0 terme(s) retenu(s) en 2 itération(s) et 3 ajustement(s)
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:16
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:17
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:17
+[M3] covariables retenues = 0 · BIC = 332.23
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:18
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:19
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:19
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:20
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:21
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:22
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:22
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:23
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:24
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:24
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:25
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:26
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:26
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:27
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:27
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:28
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:29
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:29
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:30
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:30
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:31
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:32
+    [mh] propositions 44640 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:32
+    [mh] propositions 50400 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:33
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:34
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:34
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:35
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.05e-5, q90 0.000189, MAX 0.000918. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0484092705098647e-5
+│   grad_inf_q90 = 0.00018870548146310284
+│   grad_inf_max = 0.0009178696209755088
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.59e-6, q90 7.64e-5, MAX 9.98e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.589657512520944e-6
+│   grad_inf_q90 = 7.636075594064096e-5
+│   grad_inf_max = 9.979139647953161e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: engine_fit : évaluation seule — `n_perturb` forcé à 0, un point déclaré ne se perturbe pas
+│   n_perturb_demande = 2
+└ @ Main <GOODAM>/engine/pillars/pillar_B_appjp/julia/src/engine/adapter.jl:1639
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.32e-6, q90 8.96e-5, MAX 0.000649. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.318800511133759e-6
+│   grad_inf_q90 = 8.957521213659447e-5
+│   grad_inf_max = 0.0006489935633346988
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.33e-6, q90 0.000179, MAX 0.000597. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.332799452555491e-6
+│   grad_inf_q90 = 0.00017860218815002327
+│   grad_inf_max = 0.0005971976837493287
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.56e-5, q90 0.000123, MAX 0.000562. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.5592825919341635e-5
+│   grad_inf_q90 = 0.00012287402650912327
+│   grad_inf_max = 0.000562399882220177
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.62e-6, q90 0.000144, MAX 0.00141. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.620328925535432e-6
+│   grad_inf_q90 = 0.00014374546708495473
+│   grad_inf_max = 0.0014079532215660606
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.01e-6, q90 0.000128, MAX 0.000929. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.010338227113721e-6
+│   grad_inf_q90 = 0.00012800648674371473
+│   grad_inf_max = 0.0009285395816682751
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.64e-6, q90 0.000222, MAX 0.00119. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.6371001765900246e-6
+│   grad_inf_q90 = 0.00022192821225175408
+│   grad_inf_max = 0.0011860529873786163
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.44e-5, q90 0.000192, MAX 0.00118. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.4380264978797186e-5
+│   grad_inf_q90 = 0.00019238721860048713
+│   grad_inf_max = 0.0011770569108282558
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.32e-6, q90 8.96e-5, MAX 0.000649. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.318800511133759e-6
+│   grad_inf_q90 = 8.957521213659447e-5
+│   grad_inf_max = 0.0006489935633346988
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.05e-5, q90 0.000189, MAX 0.000918. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0484092705098647e-5
+│   grad_inf_q90 = 0.00018870548146310284
+│   grad_inf_max = 0.0009178696209755088
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.59e-6, q90 7.64e-5, MAX 9.98e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.589657512520944e-6
+│   grad_inf_q90 = 7.636075594064096e-5
+│   grad_inf_max = 9.979139647953161e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.32e-6, q90 8.96e-5, MAX 0.000649. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.318800511133759e-6
+│   grad_inf_q90 = 8.957521213659447e-5
+│   grad_inf_max = 0.0006489935633346988
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.05e-5, q90 0.000189, MAX 0.000918. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0484092705098647e-5
+│   grad_inf_q90 = 0.00018870548146310284
+│   grad_inf_max = 0.0009178696209755088
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.59e-6, q90 7.64e-5, MAX 9.98e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.589657512520944e-6
+│   grad_inf_q90 = 7.636075594064096e-5
+│   grad_inf_max = 9.979139647953161e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.09e-6, q90 0.000162, MAX 0.000743. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.094017569400421e-6
+│   grad_inf_q90 = 0.00016227225607678974
+│   grad_inf_max = 0.0007430426709476023
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.72e-6, q90 0.000164, MAX 0.000873. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.7228096161356916e-6
+│   grad_inf_q90 = 0.00016418347748015094
+│   grad_inf_max = 0.0008732657013066358
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.33e-6, q90 0.00022, MAX 0.000314. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.327114109363265e-6
+│   grad_inf_q90 = 0.00022008382938309978
+│   grad_inf_max = 0.00031437902681119567
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.88e-6, q90 6.32e-5, MAX 0.00025. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.882276138928887e-6
+│   grad_inf_q90 = 6.317953182843894e-5
+│   grad_inf_max = 0.0002504699438965474
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.04e-5, q90 0.000198, MAX 0.000296. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0350501344902341e-5
+│   grad_inf_q90 = 0.00019801785011708262
+│   grad_inf_max = 0.00029628285735938675
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.39e-6, q90 0.000104, MAX 0.000738. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.392755074775437e-6
+│   grad_inf_q90 = 0.00010418310969484423
+│   grad_inf_max = 0.0007384806379739928
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.51e-6, q90 6.28e-5, MAX 0.000682. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.514782739472594e-6
+│   grad_inf_q90 = 6.276153152739994e-5
+│   grad_inf_max = 0.0006818685487353093
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.04e-5, q90 0.00017, MAX 0.00019. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0418616636087563e-5
+│   grad_inf_q90 = 0.00017022324616533524
+│   grad_inf_max = 0.00018994141282036026
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.0e-5, q90 8.9e-5, MAX 0.000173. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.000031191189521e-5
+│   grad_inf_q90 = 8.89743214660399e-5
+│   grad_inf_max = 0.0001727976648435714
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.69e-6, q90 0.00013, MAX 0.000494. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.6897027655413694e-6
+│   grad_inf_q90 = 0.00012993402087602135
+│   grad_inf_max = 0.0004940935820485493
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.91e-6, q90 5.13e-5, MAX 0.000638. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.907849599471547e-6
+│   grad_inf_q90 = 5.126156743529009e-5
+│   grad_inf_max = 0.0006376454830814282
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.15e-6, q90 0.000192, MAX 0.000387. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.1452313259118228e-6
+│   grad_inf_q90 = 0.00019228301617602028
+│   grad_inf_max = 0.0003870195952604405
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.69e-6, q90 0.00013, MAX 0.000494. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.68970054509532e-6
+│   grad_inf_q90 = 0.0001299340182114861
+│   grad_inf_max = 0.000494093580494237
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.91e-6, q90 5.13e-5, MAX 0.000638. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.907842271999584e-6
+│   grad_inf_q90 = 5.126156388257641e-5
+│   grad_inf_max = 0.0006376454881884541
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.15e-6, q90 0.000192, MAX 0.000387. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.1452295495549834e-6
+│   grad_inf_q90 = 0.0001922830481504434
+│   grad_inf_max = 0.0003870195948163513
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.64e-6, q90 0.000173, MAX 0.00049. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.63642288398114e-6
+│   grad_inf_q90 = 0.00017324835255294602
+│   grad_inf_max = 0.0004900464318779996
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.03e-5, q90 8.67e-5, MAX 0.000779. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0299422203985387e-5
+│   grad_inf_q90 = 8.674476559278332e-5
+│   grad_inf_max = 0.0007789484817166681
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.29e-5, q90 0.000232, MAX 0.000595. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.2896367529435793e-5
+│   grad_inf_q90 = 0.00023201004362150002
+│   grad_inf_max = 0.0005947264698491495
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.64e-6, q90 0.000173, MAX 0.00049. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.636420663535091e-6
+│   grad_inf_q90 = 0.00017324834900023234
+│   grad_inf_max = 0.0004900464314339104
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.03e-5, q90 8.67e-5, MAX 0.000779. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0299422203985387e-5
+│   grad_inf_q90 = 8.67447647046049e-5
+│   grad_inf_max = 0.0007789484817166681
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.29e-5, q90 0.000232, MAX 0.000595. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.2896367529435793e-5
+│   grad_inf_q90 = 0.0002320100342956266
+│   grad_inf_max = 0.0005947264698491495
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.96e-6, q90 0.000243, MAX 0.000417. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.96359103713462e-6
+│   grad_inf_q90 = 0.00024341262294669264
+│   grad_inf_max = 0.00041735016598209995
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.28e-6, q90 0.000202, MAX 0.00103. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.283861792548805e-6
+│   grad_inf_q90 = 0.00020243627618654614
+│   grad_inf_max = 0.0010296386827590709
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.61e-6, q90 0.000189, MAX 0.000642. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.6050948065403645e-6
+│   grad_inf_q90 = 0.00018919266064898466
+│   grad_inf_max = 0.0006418516056427848
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.72e-6, q90 0.000198, MAX 0.000449. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.723819222566931e-6
+│   grad_inf_q90 = 0.00019752895585867236
+│   grad_inf_max = 0.000448569070554683
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 12/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.75e-6, q90 8.61e-5, MAX 0.000686. Motifs de sortie — recherche_lineaire_calee : 11 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 12
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.747835458118743e-6
+│   grad_inf_q90 = 8.61254241257825e-5
+│   grad_inf_max = 0.0006859300254458134
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.07e-6, q90 0.000191, MAX 0.000444. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.074738546577805e-6
+│   grad_inf_q90 = 0.0001910561344686812
+│   grad_inf_max = 0.0004444507939460607
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+    [mh] propositions 47520 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:36
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:36
+    [mh] propositions 50400 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:37
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:38
+    [mh] propositions 50400 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:38
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:39
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:40
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:40
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:41
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:42
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:42
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:43
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:43
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:44
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:45
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:45
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:46
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:47
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:47
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:48
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:48
+    [mh] propositions 40320 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:49
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:50
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:50
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:51
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:51
+    [mh] propositions 38880 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:52
+[M6] formes covariables retenues = 0 · BIC = 331.95
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:54
+    [mh] propositions 34560 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:54
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:55
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:56
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:57
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:57
+[M4] IOV = false · IIV active = 4
+    [mh] propositions 31680 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:58
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:59
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:49:59
+[M5] erreur résiduelle = combined · BIC = 333.3
+[M7] re-contrôle structural avec le modèle final, puis rejeu des décisions périmées
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:02
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:02
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:03
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:03
+    [mh] propositions 47520 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:04
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.41e-6, q90 0.000191, MAX 0.000261. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.4053434495624515e-6
+│   grad_inf_q90 = 0.00019110313687065172
+│   grad_inf_max = 0.00026093559579720704
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.74e-6, q90 2.67e-5, MAX 0.000297. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.738179291256643e-6
+│   grad_inf_q90 = 2.665238008070503e-5
+│   grad_inf_max = 0.0002974111554809866
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 8/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.17e-6, q90 0.000133, MAX 0.00145. Motifs de sortie — recherche_lineaire_calee : 8 · critere : 4. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 8
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.173097756243749e-6
+│   grad_inf_q90 = 0.00013283283539777813
+│   grad_inf_max = 0.001448804102688328
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.08e-6, q90 0.000354, MAX 0.000749. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.083817367079746e-6
+│   grad_inf_q90 = 0.00035412306154114503
+│   grad_inf_max = 0.0007488412223644048
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.36e-6, q90 4.01e-5, MAX 0.000452. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.356513703233759e-6
+│   grad_inf_q90 = 4.006608644857579e-5
+│   grad_inf_max = 0.00045195351772164827
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.72e-6, q90 0.000183, MAX 0.000279. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.716609325328136e-6
+│   grad_inf_q90 = 0.00018311938099202507
+│   grad_inf_max = 0.0002792069839774314
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.76e-6, q90 0.000203, MAX 0.000233. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.763244465522121e-6
+│   grad_inf_q90 = 0.00020287407398456025
+│   grad_inf_max = 0.0002328477841651022
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.03e-5, q90 0.000189, MAX 0.000451. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.025166707080416e-5
+│   grad_inf_q90 = 0.00018923702427287026
+│   grad_inf_max = 0.0004508685274018376
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.94e-6, q90 0.000165, MAX 0.000315. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.943726870214164e-6
+│   grad_inf_q90 = 0.00016470243657806805
+│   grad_inf_max = 0.00031465264993535413
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.49e-6, q90 0.000203, MAX 0.000233. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.493960314988499e-6
+│   grad_inf_q90 = 0.00020287406954366816
+│   grad_inf_max = 0.00023284778438714682
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.02e-5, q90 0.000189, MAX 0.000451. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0216396617579449e-5
+│   grad_inf_q90 = 0.00018923702427287026
+│   grad_inf_max = 0.0004508685278459268
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.94e-6, q90 0.000165, MAX 0.000315. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.943727980437188e-6
+│   grad_inf_q90 = 0.00016470243391353279
+│   grad_inf_max = 0.0003146526534880678
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.34e-6, q90 0.000131, MAX 0.00037. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.33532648564028e-6
+│   grad_inf_q90 = 0.0001313252617762828
+│   grad_inf_max = 0.0003704110882463141
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 12/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 9.54e-6, q90 0.000108, MAX 0.000201. Motifs de sortie — recherche_lineaire_calee : 11 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 12
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 9.53582102170003e-6
+│   grad_inf_q90 = 0.00010811337891603046
+│   grad_inf_max = 0.00020107504461464032
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.03e-6, q90 0.000175, MAX 0.000355. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.025375227063478e-6
+│   grad_inf_q90 = 0.00017473577340609836
+│   grad_inf_max = 0.00035468644266067884
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.94e-6, q90 0.000154, MAX 0.000367. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.94240826043324e-6
+│   grad_inf_q90 = 0.00015387312668480035
+│   grad_inf_max = 0.00036703186001574295
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.44e-6, q90 0.000191, MAX 0.000515. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.439049015152023e-6
+│   grad_inf_q90 = 0.00019070633694440176
+│   grad_inf_max = 0.0005146800128308371
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.58e-6, q90 0.000147, MAX 0.000233. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.5770374157427796e-6
+│   grad_inf_q90 = 0.00014708719398015546
+│   grad_inf_max = 0.00023313258878943088
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.15e-6, q90 9.67e-5, MAX 0.000595. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.146903265223045e-6
+│   grad_inf_q90 = 9.666388933737835e-5
+│   grad_inf_max = 0.000594621417437935
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.14e-6, q90 0.000143, MAX 0.000175. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.140250168902185e-6
+│   grad_inf_q90 = 0.00014329786957034685
+│   grad_inf_max = 0.00017495295101532804
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.11e-6, q90 0.000156, MAX 0.000351. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.105206479782964e-6
+│   grad_inf_q90 = 0.00015636581629507873
+│   grad_inf_max = 0.00035113438823231036
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.15e-6, q90 9.67e-5, MAX 0.000595. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.146894827528058e-6
+│   grad_inf_q90 = 9.666389111373519e-5
+│   grad_inf_max = 0.0005946214154395335
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.14e-6, q90 0.000143, MAX 0.000175. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.140252389348234e-6
+│   grad_inf_q90 = 0.0001432978624649195
+│   grad_inf_max = 0.00017495295234759567
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.11e-6, q90 0.000156, MAX 0.000351. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.105204259336915e-6
+│   grad_inf_q90 = 0.0001563658154069003
+│   grad_inf_max = 0.00035113438778822115
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.09e-6, q90 0.000162, MAX 0.000743. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.094017569400421e-6
+│   grad_inf_q90 = 0.00016227225607678974
+│   grad_inf_max = 0.0007430426709476023
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.72e-6, q90 0.000164, MAX 0.000873. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.7228096161356916e-6
+│   grad_inf_q90 = 0.00016418347748015094
+│   grad_inf_max = 0.0008732657013066358
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.33e-6, q90 0.00022, MAX 0.000314. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.327114109363265e-6
+│   grad_inf_q90 = 0.00022008382938309978
+│   grad_inf_max = 0.00031437902681119567
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.11e-6, q90 2.68e-5, MAX 0.00116. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.108177963426442e-6
+│   grad_inf_q90 = 2.6757791538045694e-5
+│   grad_inf_max = 0.0011629726979212052
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.5e-6, q90 9.77e-5, MAX 0.000423. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.5024793610414235e-6
+│   grad_inf_q90 = 9.768858433290006e-5
+│   grad_inf_max = 0.00042270168276736797
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.79e-6, q90 0.000212, MAX 0.00111. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.786540135943596e-6
+│   grad_inf_q90 = 0.00021199280286765543
+│   grad_inf_max = 0.0011142713369771684
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.01e-5, q90 0.000242, MAX 0.000561. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.0133115679877847e-5
+│   grad_inf_q90 = 0.0002420750107035019
+│   grad_inf_max = 0.0005610423929880426
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.12e-6, q90 8.16e-5, MAX 0.00021. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.123630491572385e-6
+│   grad_inf_q90 = 8.160965236925222e-5
+│   grad_inf_max = 0.00021008973760672234
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.03e-6, q90 2.95e-5, MAX 0.000215. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.032097157211865e-6
+│   grad_inf_q90 = 2.951322741751028e-5
+│   grad_inf_max = 0.00021474329514603596
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.27e-5, q90 8.53e-5, MAX 0.000697. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.2673807781027335e-5
+│   grad_inf_q90 = 8.525197525699468e-5
+│   grad_inf_max = 0.0006966593142365696
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.22e-6, q90 0.000108, MAX 0.000202. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.217686727121418e-6
+│   grad_inf_q90 = 0.00010754625545672525
+│   grad_inf_max = 0.00020163463698708028
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.45e-6, q90 0.000112, MAX 0.000163. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.447442052997076e-6
+│   grad_inf_q90 = 0.0001120987609404267
+│   grad_inf_max = 0.00016319385132135267
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.83e-6, q90 0.000153, MAX 0.000189. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.830557230941281e-6
+│   grad_inf_q90 = 0.00015293656119297339
+│   grad_inf_max = 0.0001887844822689999
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.1e-5, q90 0.000144, MAX 0.00131. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.101959656857332e-5
+│   grad_inf_q90 = 0.00014414588189737287
+│   grad_inf_max = 0.0013108923373472692
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.27e-6, q90 0.000131, MAX 0.000386. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.2743921169783334e-6
+│   grad_inf_q90 = 0.0001314723243606153
+│   grad_inf_max = 0.0003859341577427955
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: M7 : comptes d'η INÉGAUX entre le courant et la rivale — comparaison qualifiée, pas annulée
+│   structure = "1cmt_oral_Ffix"
+│   courant = 4
+│   rivale = 3
+│   perdus = 1-element Vector{String}: …
+└ @ Main <GOODAM>/engine/pillars/pillar_B_appjp/julia/src/stages/m7_reloop.jl:265
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.85e-6, q90 2.13e-5, MAX 2.3e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.849421639922639e-6
+│   grad_inf_q90 = 2.1275582184898667e-5
+│   grad_inf_max = 2.29885488423065e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.88e-6, q90 2.27e-5, MAX 2.61e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.8831332876677607e-6
+│   grad_inf_q90 = 2.2695585855103673e-5
+│   grad_inf_max = 2.6122187524180163e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+    [mh] propositions 56160 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:05
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:06
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:07
+    [mh] propositions 41760 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:08
+    [mh] propositions 44640 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:14
+    [mh] propositions 50400 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:21
+    [mh] propositions 50400 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:27
+    [mh] propositions 47520 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:32
+    [mh] propositions 37440 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:36
+    [mh] propositions 33120 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:40
+    [mh] propositions 28800 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:40
+    [mh] propositions 31680 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:41
+    [mh] propositions 30240 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:41
+[M7] structure = 1cmt_lag_Ffix · base = bic_adjudicator_overruled · statut = clean
+    [mh] propositions 36000 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:42
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:43
+    [mh] propositions 43200 · refusées au bord |η|>5.0 : 0 · candidat non évaluable : 0 · ancien non évaluable (sortie) : 0 · 2026-12-15T18:50:44
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.86e-6, q90 1.94e-5, MAX 2.12e-5. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.864210450567953e-6
+│   grad_inf_q90 = 1.9414337693035577e-5
+│   grad_inf_max = 2.1223437229878073e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 3.8e-6, q90 0.000182, MAX 0.000259. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 3.7977092581797933e-6
+│   grad_inf_q90 = 0.00018205068741394825
+│   grad_inf_max = 0.0002585909766317229
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 5.04e-6, q90 9.78e-5, MAX 0.000236. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 5.039834771736196e-6
+│   grad_inf_q90 = 9.78373844162661e-5
+│   grad_inf_max = 0.00023647040015006837
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 4.24e-6, q90 0.000253, MAX 0.000256. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 4.237481365798601e-6
+│   grad_inf_q90 = 0.00025306853679296637
+│   grad_inf_max = 0.00025617751853168613
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: M7 : comptes d'η INÉGAUX entre le courant et la rivale — comparaison qualifiée, pas annulée
+│   structure = "1cmt_lag_mm_Ffix"
+│   courant = 4
+│   rivale = 3
+│   perdus = 1-element Vector{String}: …
+└ @ Main <GOODAM>/engine/pillars/pillar_B_appjp/julia/src/stages/m7_reloop.jl:265
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.18e-6, q90 2.97e-5, MAX 5.54e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.184180805808182e-6
+│   grad_inf_q90 = 2.9742955653944136e-5
+│   grad_inf_max = 5.5449638658444655e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 7.98e-6, q90 3.2e-5, MAX 6.57e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 7.979579663697223e-6
+│   grad_inf_q90 = 3.1983436787896835e-5
+│   grad_inf_max = 6.567230803611324e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 12/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.55e-5, q90 3.48e-5, MAX 6.84e-5. Motifs de sortie — recherche_lineaire_calee : 12. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 12
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.5483964332929645e-5
+│   grad_inf_q90 = 3.4831686424041663e-5
+│   grad_inf_max = 6.837322708008742e-5
+│   motifs = Dict{String, Int64} with 1 entry: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: M7 : comptes d'η INÉGAUX entre le courant et la rivale — comparaison qualifiée, pas annulée
+│   structure = "1cmt_fo_mm_Ffix"
+│   courant = 4
+│   rivale = 2
+│   perdus = 2-element Vector{String}: …
+└ @ Main <GOODAM>/engine/pillars/pillar_B_appjp/julia/src/stages/m7_reloop.jl:265
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.22e-5, q90 4.35e-5, MAX 4.88e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.215553346867182e-5
+│   grad_inf_q90 = 4.3466636512334844e-5
+│   grad_inf_max = 4.883402660027514e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.73e-5, q90 3.24e-5, MAX 3.5e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.7265411322853197e-5
+│   grad_inf_q90 = 3.242053203678097e-5
+│   grad_inf_max = 3.499886247482209e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.88e-5, q90 3.31e-5, MAX 3.65e-5. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.8825627279284163e-5
+│   grad_inf_q90 = 3.3119805564751914e-5
+│   grad_inf_max = 3.647064872325245e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: M7 : comptes d'η INÉGAUX entre le courant et la rivale — comparaison qualifiée, pas annulée
+│   structure = "1cmt_transit_Ffix_n2"
+│   courant = 4
+│   rivale = 3
+│   perdus = 1-element Vector{String}: …
+└ @ Main <GOODAM>/engine/pillars/pillar_B_appjp/julia/src/stages/m7_reloop.jl:265
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.46e-5, q90 4.08e-5, MAX 5.74e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.4570650847266506e-5
+│   grad_inf_q90 = 4.0751935159732966e-5
+│   grad_inf_max = 5.744755959824488e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 9/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 8.21e-6, q90 4.86e-5, MAX 4.97e-5. Motifs de sortie — recherche_lineaire_calee : 9 · critere : 3. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 9
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 8.211229918231311e-6
+│   grad_inf_q90 = 4.863902169915946e-5
+│   grad_inf_max = 4.9747438168878944e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 2.54e-5, q90 7.57e-5, MAX 8.1e-5. Motifs de sortie — recherche_lineaire_calee : 11 · critere : 1. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 2.542169008634687e-5
+│   grad_inf_q90 = 7.571720583854358e-5
+│   grad_inf_max = 8.096405057500533e-5
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.83e-6, q90 0.000153, MAX 0.000189. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.830557230941281e-6
+│   grad_inf_q90 = 0.00015293656119297339
+│   grad_inf_max = 0.0001887844822689999
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 10/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 1.1e-5, q90 0.000144, MAX 0.00131. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 2. AUCUN sujet n'a épuisé le plafond de 50 pas : relever PKDT_B_MARGINAL_NEWTON_MAX ne changerait rien ici.
+│   n_sujets_non_converges = 10
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 1.101959656857332e-5
+│   grad_inf_q90 = 0.00014414588189737287
+│   grad_inf_max = 0.0013108923373472692
+│   motifs = Dict{String, Int64} with 2 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+┌ Warning: vraisemblance marginale : le critère strict max|g| < 1e-6 n'est pas atteint pour 11/12 sujet(s). ⚠️ LE COMPTE NE DIT PAS LA QUALITÉ DES MODES — lire le gradient : médiane 6.27e-6, q90 0.000131, MAX 0.000386. Motifs de sortie — recherche_lineaire_calee : 10 · critere : 1 · plafond : 1. 1 sujet(s) ont épuisé le plafond de 50 pas : pour CEUX-LÀ, relever PKDT_B_MARGINAL_NEWTON_MAX peut aider.
+│   n_sujets_non_converges = 11
+│   n_sujets = 12
+│   plafond = 50
+│   grad_inf_median = 6.2743921169783334e-6
+│   grad_inf_q90 = 0.0001314723243606153
+│   grad_inf_max = 0.0003859341577427955
+│   motifs = Dict{String, Int64} with 3 entries: …
+└ @ Main.SaemUDE <GOODAM>/engine/engines/saem_ude_julia/src/SaemUDE.jl:5127
+[M8] diagnostic flux = linear_signal
+[M9] vérification = pass · 0 échec(s), 0 avertissement(s)
+[M10] manifeste B→C = <GOODAM>/runs/20261215-184251_theophylline_quick/out/PIPE_V2_B_MODEL_MANIFEST.json · composé = deviné sur le radical (dataset_stem_heuristic) · estimabilité par paramètre = Dict("KA" => "identified", "V" => "identified", "CL" => "identified", "TLAG" => "identified")
+
+══════════════════════════════════════════════════════════════════════════════
+ÉTAT : <GOODAM>/runs/20261215-184251_theophylline_quick/out/model_state.json
+Décisions tracées : M0/data → M1/data_shape → M2/bic → M2/bic → M2/bic_adjudicator_overruled → M3/bic → M6/scm → M4/data → M5/bic → M7/bic → M7/bic → M7/loop → M8/diagnostic → M9/gate → M10/contract
+
+[!] M2 : BOUCLE SÉQUENTIELLE — 5 structure(s) ajustée(s) sur 16 disponibles ; 10 n'ont PAS été essayées (2cmt_fo_mm_Ffix, 2cmt_oral_Ffix, 2cmt_transit_mm_Ffix, 2cmt_transit_Ffix, 1cmt_zero_Ffix, 1cmt_zero_mm_Ffix, 2cmt_lag_mm_Ffix, 2cmt_zero_Ffix, 1cmt_transit_mm_Ffix, 2cmt_zero_mm_Ffix). La structure retenue est la meilleure du CHEMIN parcouru, pas le meilleur des 16 — la fiabilité du proposeur (vérité dans le top-3 : 0,36) rend cette distinction matérielle.
+[!] M9 : stabilité bootstrap NON mesurée (données ou options absentes à l'appel) — `bootstrap_stability` sera vide, donc le Pilier C ne pourra pas élever le modèle parallèle. Ce n'est PAS un verdict de stabilité nulle.
+══════════════════════════════════════════════════════════════════════════════
+### GOOD AM run end rc=0 wall_s=476
