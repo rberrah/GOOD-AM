@@ -23,15 +23,18 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_messages as em  # noqa: E402
 import goodam_core as gc  # noqa: E402
+import ui  # noqa: E402
 
-st.set_page_config(page_title="GOOD AM", layout="wide")
+st.set_page_config(page_title="GOOD AM", page_icon="💊", layout="wide")
+ui.style()
 
-PAGES = (["4 · Results", "3 · Progress", "About"] if gc.DEMO_MODE
-         else ["1 · Data", "2 · Run options", "3 · Progress", "4 · Results", "About"])
+RESULTS, PROGRESS = ("Model", "Build history") if gc.DEMO_MODE else ("4 · Results", "3 · Progress")
+PAGES = (["Overview", RESULTS, PROGRESS, "About"] if gc.DEMO_MODE
+         else ["1 · Data", "2 · Run options", PROGRESS, RESULTS, "About"])
 
 
 def disclaimer():
-    st.warning(gc.DISCLAIMER, icon="⚠️")
+    ui.disclaimer(gc.DISCLAIMER)
 
 
 # ── Sidebar ─────────────────────────────────────────────────────────────────────────────────
@@ -69,7 +72,7 @@ def _load_demo_into_session():
 
 
 def _open_example():
-    st.session_state["page"] = "4 · Results"
+    st.session_state["page"] = RESULTS
     st.session_state["run_pick"] = gc.EXAMPLE_LABEL
 
 
@@ -288,7 +291,7 @@ STATE_TEXT = {"starting": "starting", "running": "running", "finished": "finishe
 
 # ── Page 3: progress ────────────────────────────────────────────────────────────────────────
 def page_progress():
-    st.header("3 · Progress")
+    st.header(PROGRESS)
     disclaimer()
     run = pick_run()
     if run is None:
@@ -426,7 +429,7 @@ def summary_markdown(run: Path, s: dict, params: pd.DataFrame, covs: pd.DataFram
 
 
 def page_results():
-    st.header("4 · Results")
+    st.header(RESULTS)
     disclaimer()
     run = pick_run()
     if run is None:
@@ -445,36 +448,32 @@ def page_results():
     if not s:
         st.warning("No model state yet.")
         return
-    a, b, c = st.columns(3)
-    a.metric("Structural model", s.get("structure", "?"))
-    b.metric("Residual error", s.get("residual_error", "?"))
-    c.metric("BIC", _fmt(s.get("bic"), 7))
-    st.caption(f"Structure decided by: {s.get('structure_basis') or 'n/a'} · stage of this state: {s.get('stage')} · "
-               "names read: number of compartments (1cmt/2cmt), absorption (oral = first order, lag, transit, "
-               "zero = zero order), mm = saturable (Michaelis-Menten) elimination; Ffix = bioavailability fixed.")
+    struct = s.get("structure", "?")
+    left, right = st.columns([3, 2], gap="large")
+    with left:
+        st.markdown(f'<div class="ga-model">{html.escape(ui.describe_structure(struct))}</div>'
+                    f'<div class="ga-sub">engine name: <code>{html.escape(struct)}</code> · decided by: '
+                    f'{html.escape(str(s.get("structure_basis") or "n/a"))}</div>', unsafe_allow_html=True)
+        ui.stats([("Residual error", str(s.get("residual_error", "?"))),
+                  ("Covariates kept", str(len(covs))),
+                  ("BIC", _fmt(s.get("bic"), 7)),
+                  ("Run time", f"{(stt.get('wall_s') or 0) / 60:.0f} min")])
+    with right:
+        st.html(ui.model_svg(struct))
     st.subheader("Parameters")
-    st.caption("RSE = relative standard error (precision of the estimate). Above ~50 % the value is poorly "
-               "determined by the data.")
     st.dataframe(params, hide_index=True, width="stretch")
+    st.caption("RSE = relative standard error. Above about 50 % the data determine the value poorly.")
     st.subheader("Covariate effects")
     if len(covs):
-        st.caption("θ_i = θ · exp(β · z), where z is the transformed covariate (log-ratio to the median for "
-                   "positive continuous covariates, 0/1 for categorical ones).")
-        st.dataframe(covs, hide_index=True, width="stretch")
+        for _, r in covs.iterrows():
+            st.markdown(f"- **{r['Covariate']} → {r['On parameter']}** · {r['Shape']} · β = {r['Effect (β)']} "
+                        f"(RSE {r['RSE %']} %) · BIC gain {r['BIC gain']}")
+        st.caption("θ_i = θ · exp(β · z), z the transformed covariate (log-ratio to the median for positive "
+                   "continuous covariates, 0/1 for categorical ones).")
     else:
-        st.write("No covariate effect was retained.")
-    if s.get("warnings"):
-        with st.expander(f"Engine warnings ({len(s['warnings'])})", expanded=True):
-            show_orig = st.toggle("Show the engine's original text (French)", key="orig_warn")
-            for w in s["warnings"]:
-                t = em.translate_warning(w)
-                if show_orig:
-                    st.write("• " + t["original"])
-                    continue
-                st.write("• " + (t["english"] if t["known"] else "[untranslated] " + t["original"]))
-                if t["note"]:
-                    st.caption(t["note"])
+        st.markdown("No covariate effect was retained.")
     # Diagnostics, when the engine wrote them.
+    tabs = {}
     obs = out / "M9_src_observations.csv"
     if obs.is_file():
         d = pd.read_csv(obs)
@@ -482,44 +481,49 @@ def page_results():
         pcol = next((c for c in d.columns if c.lower() in ("ipred", "pred_ind", "ipre")), None)
         ppcol = next((c for c in d.columns if c.lower() in ("pred", "pred_pop", "ppred")), None)
         if ycol and (pcol or ppcol):
-            st.subheader("Observed against predicted")
             fig = go.Figure()
             for col, nm in ((ppcol, "population prediction"), (pcol, "individual prediction")):
                 if col:
                     fig.add_trace(go.Scatter(x=d[col], y=d[ycol], mode="markers", name=nm, opacity=0.6))
             mx = float(pd.concat([d[ycol]] + [d[c] for c in (pcol, ppcol) if c]).max())
-            fig.add_trace(go.Scatter(x=[0, mx], y=[0, mx], mode="lines", name="identity", line=dict(dash="dash")))
-            fig.update_layout(xaxis_title="predicted", yaxis_title="observed", height=420)
-            st.plotly_chart(fig, width="stretch")
+            fig.add_trace(go.Scatter(x=[0, mx], y=[0, mx], mode="lines", name="identity",
+                                     line=dict(dash="dash", color="#94A3B8")))
+            fig.update_layout(xaxis_title="predicted", yaxis_title="observed")
+            tabs["Observed vs predicted"] = (fig, "Points should lie along the identity line.")
         if "cwres" in d.columns and "time" in d.columns:
-            st.subheader("Conditional weighted residuals (CWRES) against time")
-            st.caption("Points should scatter evenly around 0, mostly between -2 and 2, with no trend.")
             fig = go.Figure(go.Scatter(x=d["time"], y=d["cwres"], mode="markers", opacity=0.6, name="CWRES"))
-            fig.add_hline(y=0, line_dash="dash")
-            fig.update_layout(xaxis_title="time (h)", yaxis_title="CWRES", height=380)
-            st.plotly_chart(fig, width="stretch")
+            fig.add_hline(y=0, line_dash="dash", line_color="#94A3B8")
+            fig.update_layout(xaxis_title="time (h)", yaxis_title="CWRES")
+            tabs["Residuals (CWRES)"] = (fig, "Points should scatter evenly around 0, mostly between -2 and 2, "
+                                              "with no trend.")
     vpc = out / "M9_pcvpc.csv"
     if vpc.is_file():
         v = pd.read_csv(vpc)
         need = {"pcvpc_bin", "time", "pcvpc_dv", "pcvpc_p05", "pcvpc_p50", "pcvpc_p95"}
         if need <= set(v.columns):
-            st.subheader("Prediction-corrected visual predictive check")
-            st.caption("Dots: observations (prediction-corrected). Lines: 5th, 50th and 95th percentiles "
-                       "simulated by the model, per time bin. About 90 % of dots should fall between the outer lines.")
             b = v.groupby("pcvpc_bin").agg(t=("time", "median"), p05=("pcvpc_p05", "median"),
                                            p50=("pcvpc_p50", "median"), p95=("pcvpc_p95", "median")).sort_values("t")
             fig = go.Figure(go.Scatter(x=v["time"], y=v["pcvpc_dv"], mode="markers", opacity=0.5, name="observed"))
             for col, nm, dash in (("p05", "5th percentile", "dot"), ("p50", "median", "solid"),
                                   ("p95", "95th percentile", "dot")):
                 fig.add_trace(go.Scatter(x=b["t"], y=b[col], mode="lines", name=nm, line=dict(dash=dash)))
-            if "pcvpc_in_90" in v.columns:
-                st.caption(f"Observations inside the 90 % band: {100 * v['pcvpc_in_90'].astype(bool).mean():.0f} %.")
-            fig.update_layout(xaxis_title="time (h)", yaxis_title="concentration (mg/L)", height=420)
-            st.plotly_chart(fig, width="stretch")
-    with st.expander("All files written by the engine"):
-        files = sorted(p for p in out.rglob("*") if p.is_file())
-        st.write(", ".join(str(p.relative_to(out)) for p in files))
-    with st.expander("Checks"):
+            fig.update_layout(xaxis_title="time (h)", yaxis_title="concentration (mg/L)")
+            inside = (f" Observations inside the 90 % band: {100 * v['pcvpc_in_90'].astype(bool).mean():.0f} %."
+                      if "pcvpc_in_90" in v.columns else "")
+            tabs["Visual predictive check"] = (fig, "Dots: prediction-corrected observations. Lines: 5th, 50th and "
+                                                    "95th simulated percentiles per time bin." + inside)
+    if tabs:
+        st.subheader("Diagnostics")
+        for tab, (fig, note) in zip(st.tabs(list(tabs)), tabs.values()):
+            with tab:
+                st.plotly_chart(ui.fig_style(fig), width="stretch")
+                st.caption(note)
+    with st.expander("Technical details: engine warnings, checks, files"):
+        for w in s.get("warnings") or []:
+            t = em.translate_warning(w)
+            st.write("• " + (t["english"] if t["known"] else "[untranslated] " + t["original"]))
+            if t["note"]:
+                st.caption(t["note"])
         for role, v in pc.items():
             if isinstance(v, dict):
                 note = v.get("note") or ""
@@ -527,6 +531,8 @@ def page_results():
                 shown = "" if not note else (tn["english"] if tn["known"] else "[untranslated] " + note)
                 st.write(f"• {role}: status **{v.get('status')}**" + (f" · {shown}" if shown else ""))
         st.write(f"• Manifest written: {pc.get('manifest_written')} · fallback used: {pc.get('fallback_used')}")
+        files = sorted(p for p in out.rglob("*") if p.is_file())
+        st.caption("Files: " + ", ".join(str(p.relative_to(out)) for p in files))
     md = summary_markdown(run, s, params, covs, stt, cfg)
     c1, c2, c3 = st.columns(3)
     c1.download_button("Summary (Markdown)", md, file_name=f"{run.name}_summary.md")
@@ -558,5 +564,46 @@ own decisions, and exports the final model.
                  hide_index=True, width="stretch")
 
 
-{"1 · Data": page_data, "2 · Run options": page_options, "3 · Progress": page_progress,
- "4 · Results": page_results, "About": page_about}[page]()
+# ── Overview (demo mode) ────────────────────────────────────────────────────────────────────
+EXAMPLE_TEXT = {"example_run": ("Simulated demo", "40 subjects, five candidate covariates, one true effect (CYP on CL)."),
+                "theophylline": ("Theophylline", "12 subjects, single oral dose (Boeckmann, Sheiner and Beal)."),
+                "warfarin": ("Warfarin", "32 subjects, single oral dose (O'Reilly et al.).")}
+
+
+def _open_run(label):
+    st.session_state["run_pick"] = label
+    st.session_state["page"] = RESULTS
+
+
+def page_overview():
+    st.markdown('<div class="ga-hero"><h1>GOOD AM</h1><p>Guided Optimization, Open-source, Data-driven AutoModeler: '
+                'it builds a population pharmacokinetic model from the data, step by step, and explains each '
+                'decision. Explore finished runs below; nothing is computed here.</p></div>', unsafe_allow_html=True)
+    disclaimer()
+    runs = gc.example_runs()
+    for col, run in zip(st.columns(len(runs)), runs):
+        title, text = EXAMPLE_TEXT.get(run.name, (run.name, ""))
+        stt = gc.read_json(run / "out" / "model_state.json") or {}
+        wall = (gc.run_status(run).get("wall_s") or 0) / 60
+        covs = ", ".join(f"{c.get('covariate')} on {c.get('parameter')}" for c in stt.get("covariates") or []) or "none"
+        with col.container(border=True):
+            st.markdown(f"#### {title}")
+            st.caption(text)
+            st.markdown(f"**Model** · {ui.describe_structure(stt.get('structure', ''))}  \n"
+                        f"**Covariates kept** · {covs}  \n**Run time** · {wall:.0f} min")
+            st.button("Open", key=f"open_{run.name}", on_click=_open_run, args=(gc.run_label(run),),
+                      type="primary", width="stretch")
+    st.subheader("How a model is built")
+    st.markdown('<div class="ga-steps">'
+                '<div class="ga-step"><b>Structure</b>NCA start, then a machine-learning proposer and the BIC '
+                'choose compartments, absorption and elimination (M0-M2).</div>'
+                '<div class="ga-step"><b>Covariates</b>Candidate effects are proposed, fitted and kept only if '
+                'they improve the BIC (M3, M6).</div>'
+                '<div class="ga-step"><b>Variability and error</b>Between-subject variability and the residual '
+                'error model are chosen (M4, M5).</div>'
+                '<div class="ga-step"><b>Checks</b>The structure is re-checked with the final model, then '
+                'diagnostics and export (M7-M10).</div></div>', unsafe_allow_html=True)
+
+
+{"Overview": page_overview, "1 · Data": page_data, "2 · Run options": page_options, PROGRESS: page_progress,
+ RESULTS: page_results, "About": page_about}[page]()
