@@ -18,8 +18,18 @@ assert all(gc.run_from_label(gc.run_label(r)) == r for r in runs)
 at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=90)
 at.run()
 assert not at.exception, [e.value for e in at.exception]
-assert list(at.sidebar.radio[0].options) == ["Overview", "Build history", "Model", "About"]
+assert list(at.sidebar.radio[0].options) == ["Overview", "Build history", "Model", "Symbolic discovery", "About"]
 assert len([b for b in at.button if b.label == "Open"]) == len(runs)
+at.sidebar.radio[0].set_value("Symbolic discovery")
+at.run()
+assert not at.exception, [e.value for e in at.exception]
+assert len(at.get("plotly_chart")) == 2 and len(at.dataframe) == 1
+sel = [x for x in at.selectbox if x.label == "Scenario"][0]
+for opt in sel.options:                            # every discovery scenario renders
+    sel.set_value(opt)
+    at.run()
+    assert not at.exception, (opt, [e.value for e in at.exception])
+    sel = [x for x in at.selectbox if x.label == "Scenario"][0]
 at.sidebar.radio[0].set_value("Model")
 at.run()
 for r in runs:                                     # every shipped run renders its Build history page

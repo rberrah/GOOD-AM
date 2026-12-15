@@ -24,14 +24,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import engine_messages as em  # noqa: E402
 import goodam_core as gc  # noqa: E402
 import history  # noqa: E402
+import symbolic  # noqa: E402
 import ui  # noqa: E402
 
 st.set_page_config(page_title="GOOD AM", page_icon="💊", layout="wide")
 ui.style()
 
 RESULTS, PROGRESS = ("Model", "Build history") if gc.DEMO_MODE else ("4 · Results", "3 · Progress")
-PAGES = (["Overview", PROGRESS, RESULTS, "About"] if gc.DEMO_MODE
-         else ["1 · Data", "2 · Run options", PROGRESS, RESULTS, "About"])
+PAGES = (["Overview", PROGRESS, RESULTS, "Symbolic discovery", "About"] if gc.DEMO_MODE
+         else ["1 · Data", "2 · Run options", PROGRESS, RESULTS, "Symbolic discovery", "About"])
 
 
 def disclaimer():
@@ -609,5 +610,5 @@ def page_overview():
                 'diagnostics and export (M7-M10).</div></div>', unsafe_allow_html=True)
 
 
-{"Overview": page_overview, "1 · Data": page_data, "2 · Run options": page_options, PROGRESS: page_progress,
+{"Overview": page_overview, "Symbolic discovery": symbolic.page, "1 · Data": page_data, "2 · Run options": page_options, PROGRESS: page_progress,
  RESULTS: page_results, "About": page_about}[page]()
