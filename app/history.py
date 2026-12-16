@@ -43,15 +43,139 @@ def _outcomes(run: Path) -> dict:
     return out
 
 
-def _timeline(run: Path, done: set):
-    oc = _outcomes(run)
-    cells = []
-    for sid, title, expl in gc.STAGES:
-        txt = oc.get(sid, "").split(":", 1)[-1].strip() or ("done" if sid in done else "not reached")
-        colour = ui.ACCENT if sid in done else LIGHT
-        cells.append(f'<div class="ga-step" style="border-left-color:{colour}"><b>{sid} · {html.escape(title)}</b>'
-                     f'<span class="ga-sub">{html.escape(txt[:140])}</span></div>')
-    st.markdown('<div class="ga-steps">' + "".join(cells) + "</div>", unsafe_allow_html=True)
+ORDER = ["M0", "M1", "M2", "M3", "M6", "M4", "M5", "M7", "M8", "M9", "M10"]
+ICON = {"M0": "🧪", "M1": "🧭", "M2": "🏗️", "M3": "👥", "M6": "〰️", "M4": "🎲", "M5": "🎯", "M7": "🔁", "M8": "🔎",
+        "M9": "✅", "M10": "📦"}
+TITLE = {sid: t for sid, t, _ in gc.STAGES}
+
+
+def _f(x, nd=1):
+    try:
+        return f"{float(x):.{nd}f}"
+    except (TypeError, ValueError):
+        return "?"
+
+
+def _story(run: Path, state: dict, cand, m3, m4, m5, m7) -> dict:
+    """One (choice, why) per stage, in plain words, from the files the engine wrote."""
+    p = run / "run.log"
+    log = p.read_text(errors="replace") if p.is_file() else ""
+    def D(name):
+        d = ui.describe_structure(name)
+        return d[:1].lower() + d[1:]
+    out = {}
+    hist = state.get("history") or []
+    m0 = ((hist[0].get("details") or {}).get("structure") if hist else "") or (cand["model"].iloc[0] if len(cand) else "")
+    out["M0"] = (f"Started from a simple model: {D(m0)}.",
+                 f"A simple fit first checks the data ({state.get('n_subjects', '?')} subjects, {state.get('n_obs', '?')} "
+                 "concentrations) and gives starting values for everything that follows.")
+    head = re.search(r"tête = (\S+)", log)
+    out["M1"] = (f"Ranked the 16 possible structures; first in line: {D(head.group(1))}." if head else
+                 "Ranked the 16 possible structures.",
+                 "A classifier trained on thousands of simulated datasets reads the shape of the curves (the rise, the "
+                 "peak, the terminal slope) so that the most likely structures are fitted first.")
+    m2 = re.search(r"^\[M2\] structure = (\S+) · base = (\S+)", log, re.M)
+    if m2 and len(cand):
+        c = cand.assign(bic=pd.to_numeric(cand["bic"], errors="coerce")).dropna(subset=["bic"])
+        chosen = c[c["model"] == m2.group(1)]
+        others = c[c["model"] != m2.group(1)].sort_values("bic")
+        gap = (f" The next best was {_f(others['bic'].iloc[0] - chosen['bic'].iloc[0])} BIC points worse."
+               if len(chosen) and len(others) else "")
+        why_adj = {"adjudicator_agrees_bic": " A second classifier, trained on fit diagnostics, agreed.",
+                   "bic_adjudicator_overruled": " A second classifier preferred another structure, but that one was "
+                                                "more than 10 BIC points worse, so the BIC choice held.",
+                   "adjudicator": " Two structures were within 10 BIC points; a second classifier broke the tie."
+                   }.get(m2.group(2), "")
+        out["M2"] = (f"Chose {D(m2.group(1))}.",
+                     f"{len(cand)} structures were fitted in that order. This one gave the best balance between fit and "
+                     f"simplicity (the lowest BIC).{gap}{why_adj}")
+    if len(m3):
+        m3 = m3.assign(gain=pd.to_numeric(m3["delta_bic_vs_current"], errors="coerce"))
+        best_gain = m3.groupby("effect")["gain"].max()
+        d = m3.drop_duplicates("effect", keep="last")
+        kept, notes = [], []
+        for _, r in d.iterrows():
+            gv = best_gain.get(r["effect"])
+            g, dec, e = _f(gv), str(r.get("decision", "")), str(r["effect"]).replace("->", " → ")
+            if "REMOVED" in dec:
+                notes.append(f"{e} was dropped (worth only {g} BIC points)")
+            elif "KEPT" in dec or "SELECTED" in dec:
+                kept.append(e)
+                notes.append(f"{e} improves the BIC by {g} points" if pd.notna(gv) else f"{e} was kept")
+            else:
+                notes.append(f"{e} was not kept ({g} points)")
+        out["M3"] = ((f"Kept {', '.join(kept)}." if kept else "Kept no covariate."),
+                     f"{len(d)} covariate effect(s) were proposed from how the individual parameters vary with the "
+                     "covariates, then fitted one by one: " + "; ".join(notes) + ". An effect must earn more than 2 BIC "
+                     "points to enter.")
+    if "[M6] ⛔ LIGNE 8" in log:
+        out["M6"] = ("Kept the covariate shapes from M3 unchanged.",
+                     "Other shapes (power, Emax, …) were tried, but fitted together they did not beat the model received "
+                     "from M3, so nothing was changed.")
+    else:
+        tr = _csv(run / "out", "M6_covariate_shapes_trace.csv")
+        added = tr[tr["action"] == "add"] if len(tr) and "action" in tr else pd.DataFrame()
+        if len(added):
+            eff = ", ".join(str(x).replace("->", " → ").replace(":", " (") + ")" for x in added["effect"])
+            out["M6"] = (f"Added {eff}.",
+                         "Besides testing other shapes (power, Emax) for the effects already kept, this stage can add an "
+                         "effect that only shows with a non-linear shape; here it improved the BIC by "
+                         f"{_f(pd.to_numeric(added['bic_gain'], errors='coerce').max())} points (more than 2).")
+        else:
+            out["M6"] = ("Kept the covariate shapes from M3.",
+                         "Each retained effect is tried with other shapes (linear, power, Emax); none fitted better.")
+    if len(m4):
+        base = m4[m4["decision_type"] == "iiv_baseline"]
+        drops = m4[m4["decision_type"] == "iiv_drop"]
+        n = int(base["n_iiv_active"].iloc[0]) if len(base) else "?"
+        costs = "; ".join(f"removing it on {r['candidate']} would cost {_f(r['delta_bic_vs_current'])} points"
+                          for _, r in drops.iterrows())
+        out["M4"] = (f"Kept between-subject variability on {n} parameter(s).",
+                     "Each patient differs from the typical patient; the model keeps a random effect only where it is "
+                     "worth it" + (f": {costs}." if costs else "."))
+    if len(m5):
+        chosen = state.get("residual_error", "?")
+        none_ok = "AUCUN MODÈLE D'ERREUR RÉSIDUELLE ADMISSIBLE" in log
+        out["M5"] = (f"Residual error: {chosen}.",
+                     "The residual error describes the scatter left around each patient's curve (constant, proportional "
+                     "to the concentration, or both). " + ("No candidate met the precision rules, so the model in place "
+                     "was kept by default." if none_ok else "This model gave the lowest BIC."))
+    if len(m7):
+        alt = m7[m7["courante"].astype(str).str.lower() != "true"]
+        gaps = -pd.to_numeric(alt["gain_vs_courante"], errors="coerce")
+        prec = re.findall(r"^\[M7/précision\] RETIRE (\S+) \(RSE ([\d.]+) %\)", log, re.M)
+        extra = "".join(f" {e.replace('->', ' → ')} was then removed: its estimate was too imprecise (RSE {r} %)."
+                        for e, r in prec)
+        out["M7"] = ("Structure confirmed." if len(gaps.dropna()) else "Structure re-checked.",
+                     (f"With the covariates in place, {len(alt)} alternative structures were fitted again; the closest "
+                      f"was still {_f(gaps.min())} BIC points worse." if len(gaps.dropna()) else "") + extra)
+    m8 = re.search(r"^\[M8\] diagnostic flux = (\S+)", log, re.M)
+    if m8:
+        out["M8"] = ({"no_signal": "No pattern left in the residuals.",
+                      "linear_signal": "A small linear trend was left in the residuals.",
+                      "nonlinear_signal": "A nonlinear pattern was left in the residuals."}.get(m8.group(1), m8.group(1)),
+                     "A small neural network looks for structure the model missed. It is a diagnostic only: nothing is "
+                     "changed here; a saturable alternative is tested by the re-check (M7).")
+    m9 = re.search(r"^\[M9\] vérification = (\S+) · (\d+) échec\(s\), (\d+) avertissement", log, re.M)
+    if m9:
+        out["M9"] = (f"Final checks: {m9.group(1)} ({m9.group(2)} failure(s), {m9.group(3)} warning(s)).",
+                     "Diagnostics, parameter precision and a visual predictive check are verified on the final model.")
+    if "[M10]" in log:
+        out["M10"] = ("Model exported.", "The final model is written with its full decision trail, so every choice "
+                      "above can be traced.")
+    return out
+
+
+def _timeline(run: Path, done: set, story: dict):
+    cards = []
+    for k, sid in enumerate(ORDER):
+        choice, why = story.get(sid, ("done" if sid in done else "not reached", ""))
+        cards.append(f'<div class="ga-node" style="animation-delay:{0.07 * k:.2f}s"><div class="ga-dot">{ICON[sid]}</div>'
+                     f'<div class="ga-body"><div class="ga-tag">{sid} · {html.escape(TITLE.get(sid, ""))}</div>'
+                     f'<div class="ga-choice">{html.escape(choice)}</div><div class="ga-why">{html.escape(why)}</div>'
+                     "</div></div>")
+    st.markdown('<div class="ga-tl">' + "".join(cards) + "</div>", unsafe_allow_html=True)
+    st.caption("Stages in the order they ran: covariate shapes (M6) come right after the covariates (M3).")
 
 
 def _bic_path(run: Path, cand: pd.DataFrame, m7: pd.DataFrame):
@@ -118,8 +242,8 @@ def render(run: Path, done: set):
     if not len(m7):
         m7 = _csv(out, "M7_structure_recheck_pass1.csv")
 
-    st.subheader("The eleven stages")
-    _timeline(run, done)
+    st.subheader("The eleven stages: what was chosen, and why")
+    _timeline(run, done, _story(run, state, cand, m3, m4, m5, m7))
     st.subheader("BIC as the model was built")
     _bic_path(run, cand, m7)
     _convergence(out)

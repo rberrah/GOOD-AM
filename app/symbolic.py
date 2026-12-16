@@ -36,6 +36,26 @@ def page():
                 'it must beat the best fixed form by more than 6 BIC points.</div></div>', unsafe_allow_html=True)
     st.caption(d.get("source", ""))
 
+    st.subheader("Why 20 replicates, and why the results differ")
+    st.markdown('<div class="ga-steps">'
+                '<div class="ga-step"><b>🎲 One dataset, one possible study</b>Each replicate simulates 120 virtual '
+                'patients drawn at random: their covariates, how each differs from the typical patient, and the '
+                'measurement noise. The true covariate relationship is the same in every replicate; only chance '
+                'differs.</div>'
+                '<div class="ga-step"><b>🔁 Why repeat it 20 times</b>One success could be luck and one failure bad luck. '
+                'Each scenario is simulated 20 times with different random seeds, and the whole method (model fit, '
+                'networks, PySR, re-insertion) runs on each. The 20 replicates and the pass mark (14 of 20; 18 of 20 '
+                'for the two controls) were written down before the runs.</div>'
+                '<div class="ga-step"><b>🧩 Why the equations differ</b>With other patients and other noise the evidence '
+                'differs, and symbolic regression searches a huge space of formulas. It can land on different formulas '
+                'that rank the patients the same way, for instance a sum or a product of the same covariates. What is '
+                'judged is the correlation with the true effect and the BIC gain, not the look of the formula. When '
+                'the signal is weak (maturation to 9 years), the search can settle for weight alone, and that replicate '
+                'fails.</div>'
+                '<div class="ga-step"><b>✅ Confirmed on new data</b>Each retained equation is also refitted on the next '
+                'replicate, an independent simulated study, to check that its gain holds outside the data it was '
+                'found on.</div></div>', unsafe_allow_html=True)
+
     sc = d["scenarios"]
     st.subheader("Eight simulated scenarios, 20 replicates each")
     fig = go.Figure()

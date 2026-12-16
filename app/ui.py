@@ -33,6 +33,16 @@ h3 {{margin-top: 1.6rem;}}
 .ga-step {{flex: 1 1 160px; border-left: 3px solid {ACCENT}; background: #F8FAFC; border-radius: 8px;
   padding: 0.6rem 0.8rem; font-size: 0.9rem; color: {INK};}}
 .ga-step b {{display: block; margin-bottom: 0.15rem;}}
+.ga-tl {{position: relative; margin: 0.6rem 0 0.4rem 0; padding-left: 0.2rem;}}
+.ga-tl:before {{content: ""; position: absolute; left: 1.35rem; top: 0.4rem; bottom: 0.4rem; width: 2px; background: #E2E8F0;}}
+.ga-node {{display: flex; gap: 0.9rem; margin-bottom: 0.7rem; opacity: 0; animation: ga-in 0.45s ease forwards;}}
+.ga-dot {{flex: 0 0 2.3rem; height: 2.3rem; border-radius: 50%; background: #F0FDFA; border: 2px solid {ACCENT};
+  display: flex; align-items: center; justify-content: center; font-size: 1.05rem; z-index: 1;}}
+.ga-body {{flex: 1; border: 1px solid #E2E8F0; border-radius: 12px; padding: 0.6rem 0.9rem; background: #FFFFFF;}}
+.ga-tag {{font-size: 0.75rem; color: {MUTED}; text-transform: uppercase; letter-spacing: 0.04em;}}
+.ga-choice {{font-weight: 600; color: {INK}; margin: 0.1rem 0 0.2rem 0;}}
+.ga-why {{color: #334155; font-size: 0.92rem;}}
+@keyframes ga-in {{from {{opacity: 0; transform: translateY(6px);}} to {{opacity: 1; transform: none;}}}}
 </style>
 """
 
