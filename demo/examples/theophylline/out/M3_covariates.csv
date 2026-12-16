@@ -1,3 +1,3 @@
 effect,covariate,parameter,transform,eta_corr,beta,se_beta,rse_beta_pct,delta_bic_vs_current,bic,decision,prior_supported,note
-WT->KA,WT,KA,log_ratio,,2.958498420913712,1.6279158623805472,55.025071193980104,1.5355830124743193,330.52732579416727,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée) · retrait FORCÉ (RSE du β ou paramètre hors seuil)"
-WT->V,WT,V,log_ratio,,0.5925297177503954,0.2887675786763267,48.73469971644034,0.16766142015450214,332.0629088066416,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
+WT->KA,WT,KA,log_ratio,,2.8485066120513065,1.5059741878492627,52.868902655091944,1.4159001206475637,333.83413018050084,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée) · retrait FORCÉ (RSE du β ou paramètre hors seuil)"
+WT->V,WT,V,log_ratio,,0.6146797476938576,0.3002413616358071,48.845169010732214,0.5973450118270875,335.2500303011484,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"

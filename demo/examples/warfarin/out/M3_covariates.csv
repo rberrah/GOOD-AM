@@ -1,5 +1,5 @@
 effect,covariate,parameter,transform,eta_corr,beta,se_beta,rse_beta_pct,delta_bic_vs_current,bic,decision,prior_supported,note
-AGE->CL,AGE,CL,log_ratio,,0.3495898325561715,0.1517511712358276,43.40834804211432,0.8961009343989872,683.4984509871599,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
-WT->CL,WT,CL,log_ratio,,0.6084654914280015,0.2626300369775777,43.162683944690755,1.5811253975741693,684.3945519215589,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
-WT->V,WT,V,log_ratio,,0.8542978211703482,0.14124661713412032,16.53365063492952,23.807362072125102,685.9756773191331,KEPT_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
-WT->V,WT,V,log_ratio,,0.8542978211703482,0.14124661713412032,16.53365063492952,23.807362072125102,685.9756773191331,SELECTED_PROPOSITION,false,retenu après 2 itération(s) de proposition et de retrait
+AGE->CL,AGE,CL,log_ratio,,0.3388020184437899,0.14945772890314823,44.11358869396599,0.5839521028801755,683.8523976960935,REMOVED_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
+WT->CL,WT,CL,log_ratio,,0.5836659403905178,0.2548461842487015,43.663021364273824,3.801289180872459,684.4363497989737,KEPT_BACKWARD,false,"itération 1, arrière, le plus faible au Wald · coût du retrait contre δ_in 2.0 (entrée)"
+WT->V,WT,V,log_ratio,,0.9115019812264716,0.13854894191914477,15.200070298554943,,684.4363497989737,SELECTED_PROPOSITION,false,retenu après 2 itération(s) de proposition et de retrait
+WT->CL,WT,CL,log_ratio,,0.5836659403905178,0.2548461842487015,43.663021364273824,3.801289180872459,684.4363497989737,SELECTED_PROPOSITION,false,retenu après 2 itération(s) de proposition et de retrait

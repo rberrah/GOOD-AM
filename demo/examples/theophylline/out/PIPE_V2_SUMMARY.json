@@ -45,7 +45,7 @@
                 "force": true,
                 "effet": "WT->KA",
                 "prefere": false,
-                "cout_retrait": 1.5355830124743193
+                "cout_retrait": 1.4159001206475637
             },
             {
                 "iteration": 1,
@@ -54,7 +54,7 @@
                 "force": false,
                 "effet": "WT->V",
                 "prefere": false,
-                "cout_retrait": 0.16766142015450214
+                "cout_retrait": 0.5973450118270875
             },
             {
                 "agregation": "aucune : un sujet par patient",
@@ -85,22 +85,22 @@
         "n_added_by_prior": 0,
         "prior_path": ""
     },
-    "source_dataset": "<GOODAM>/runs/20261215-184251_theophylline_quick/data.csv",
+    "source_dataset": "<GOODAM>/runs/20261216-164604_theophylline_article/data.csv",
     "M_FINAL_betas": {
     },
     "M_FINAL_sigma": {
         "residual_error": "combined",
-        "sigma_prop": 0.056147217545366085,
-        "sigma_add": 0.2611786674462952
+        "sigma_prop": 0.05623441636128769,
+        "sigma_add": 0.23389948191776774
     },
     "stopped_by_rule": false,
-    "parallel_structural_model": null,
+    "parallel_structural_model": "1cmt_lag_mm_Ffix",
     "marginal_truncated": false,
     "completed_budget": false,
-    "bic": 333.3023738010395,
+    "bic": 335.78011049092544,
     "mm_not_identified": false,
     "dataset_id": "data",
-    "structural_candidate_time_budget_s": 300,
+    "structural_candidate_time_budget_s": 900,
     "cohort_definition": null,
     "structural_basis": "bic_adjudicator_overruled",
     "param_estimability": "identified",
@@ -128,7 +128,7 @@
             }
         }
     },
-    "ofv": 285.18053024731535,
+    "ofv": 287.6582669372013,
     "converged": true,
     "at_bound": false,
     "compound_source": "dataset_stem_heuristic",
@@ -141,9 +141,9 @@
         "regle": "L32 (O, 2026-10-31) : au-delà du seuil de divergence, la référence est la MEILLEURE des deux, c'est-à-dire le BIC le plus BAS — donc le ΔBIC est resserré quel que soit le signe de l'écart. Générique, pas « si MM ».",
         "origine": "point_fixe_eta_map",
         "seuil_de_divergence": 0.001,
-        "ecart": 0,
-        "bic_retenu": 332.2305702267961,
-        "bic_point_fixe": 332.2305702267961,
-        "bic_optimisation_separee": 332.2305702267961
+        "ecart": -1.8931359591078945e-8,
+        "bic_retenu": 335.8473752940441,
+        "bic_point_fixe": 335.8473752940441,
+        "bic_optimisation_separee": 335.8473753129755
     }
 }

@@ -495,6 +495,24 @@ def page_results():
                                      line=dict(dash="dash", color="#94A3B8")))
             fig.update_layout(xaxis_title="predicted", yaxis_title="observed")
             tabs["Observed vs predicted"] = (fig, "Points should lie along the identity line.")
+        if {"id", "time", "dv", "ipred"} <= set(d.columns):
+            from plotly.subplots import make_subplots
+            ids = list(dict.fromkeys(d["id"]))[:12]
+            fig = make_subplots(rows=3, cols=4, shared_xaxes=True, subplot_titles=[f"subject {i}" for i in ids],
+                                vertical_spacing=0.08, horizontal_spacing=0.04)
+            for k, sid in enumerate(ids):
+                g = d[d["id"] == sid].sort_values("time")
+                r, c = k // 4 + 1, k % 4 + 1
+                fig.add_trace(go.Scatter(x=g["time"], y=g["dv"], mode="markers", name="observed", showlegend=k == 0,
+                                         marker=dict(color=ui.INK, size=5)), row=r, col=c)
+                fig.add_trace(go.Scatter(x=g["time"], y=g["ipred"], mode="lines", name="individual prediction",
+                                         showlegend=k == 0, line=dict(color=ui.ACCENT, width=2)), row=r, col=c)
+                if "pred" in g:
+                    fig.add_trace(go.Scatter(x=g["time"], y=g["pred"], mode="lines", name="population prediction",
+                                             showlegend=k == 0, line=dict(color="#94A3B8", dash="dash")), row=r, col=c)
+            fig.update_annotations(font_size=11)
+            tabs["Individual fits"] = (fig, "First 12 subjects: observations (dots), the model's individual prediction "
+                                            "(solid) and population prediction (dashed), at the sampling times.")
         if "cwres" in d.columns and "time" in d.columns:
             fig = go.Figure(go.Scatter(x=d["time"], y=d["cwres"], mode="markers", opacity=0.6, name="CWRES"))
             fig.add_hline(y=0, line_dash="dash", line_color="#94A3B8")
@@ -521,7 +539,7 @@ def page_results():
         st.subheader("Diagnostics")
         for tab, (fig, note) in zip(st.tabs(list(tabs)), tabs.values()):
             with tab:
-                st.plotly_chart(ui.fig_style(fig), width="stretch")
+                st.plotly_chart(ui.fig_style(fig, 620 if len(fig.data) > 12 else 380), width="stretch")
                 st.caption(note)
     with st.expander("Technical details: engine warnings, checks, files"):
         for w in s.get("warnings") or []:
@@ -608,6 +626,13 @@ def page_overview():
                 'error model are chosen (M4, M5).</div>'
                 '<div class="ga-step"><b>Checks</b>The structure is re-checked with the final model, then '
                 'diagnostics and export (M7-M10).</div></div>', unsafe_allow_html=True)
+    st.subheader("The article and the code")
+    st.markdown("This demo accompanies the manuscript *GOOD-AM: Automated Population Pharmacokinetic Model Building "
+                "and Covariate Discovery Using Machine Learning and Symbolic Regression* (R. Berrah, J.-B. Woillard). "
+                "The page **Symbolic discovery** shows its simulated covariate-discovery scenarios.  \n"
+                "To build models on your own data, install the full tool from "
+                "[github.com/rberrah/GOOD-AM](https://github.com/rberrah/GOOD-AM) (Julia, Python, or Docker); "
+                "how to cite it is in the repository's `CITATION.cff`.")
 
 
 {"Overview": page_overview, "Symbolic discovery": symbolic.page, "1 · Data": page_data, "2 · Run options": page_options, PROGRESS: page_progress,

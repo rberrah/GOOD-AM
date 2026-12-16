@@ -19,21 +19,21 @@
             "threshold": "finite",
             "gate": "objective",
             "message": "diagnostic numérique présent",
-            "value": "627.3802870163362"
+            "value": "623.4152884162529"
         },
         {
             "status": "pass",
             "threshold": "finite",
             "gate": "BIC",
             "message": "diagnostic numérique présent",
-            "value": "685.7766373525415"
+            "value": "685.2773746552579"
         },
         {
             "status": "pass",
             "threshold": "finite",
             "gate": "AIC",
             "message": "diagnostic numérique présent",
-            "value": "649.3802870163362"
+            "value": "647.4152884162529"
         },
         {
             "status": "pass",
@@ -47,7 +47,7 @@
             "threshold": "<=100.0%",
             "gate": "rse",
             "message": "RSE max theta/beta disponible pour qualification",
-            "value": "24.587234182964295"
+            "value": "32.64737985166666"
         },
         {
             "status": "pass",
@@ -61,7 +61,7 @@
             "threshold": "<=1.0e10",
             "gate": "fim_condition",
             "message": "conditionnement de la matrice d'information",
-            "value": "94.76610453015435"
+            "value": "173.43929430719675"
         },
         {
             "status": "pass",
@@ -75,7 +75,7 @@
             "threshold": "abs <= 0.5",
             "gate": "cwres_mean",
             "message": "biais moyen des CWRES",
-            "value": "0.07894121149861369"
+            "value": "0.09885055531999569"
         },
         {
             "status": "pass",
@@ -89,14 +89,14 @@
             "threshold": "finite",
             "gate": "vpc_coverage_90",
             "message": "diagnostic simulationnel disponible",
-            "value": "0.9094650205761317"
+            "value": "0.9176954732510288"
         },
         {
             "status": "pass",
             "threshold": "finite",
             "gate": "pcvpc_coverage_90",
             "message": "diagnostic simulationnel disponible",
-            "value": "0.9094650205761317"
+            "value": "0.9176954732510288"
         },
         {
             "status": "pass",
@@ -188,9 +188,9 @@
     "n_pass": 25,
     "n_fail": 0,
     "comparability_key": {
-        "n_conv": 50,
+        "n_conv": 100,
         "dataset_fingerprint": "n32_o243_t12534.5_y1559.6",
-        "n_burnin": 30,
+        "n_burnin": 60,
         "iov": false,
         "n_subjects": 32,
         "n_obs": 243,

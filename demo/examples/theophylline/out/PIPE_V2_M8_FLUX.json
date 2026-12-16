@@ -2,16 +2,16 @@
     "note": "diagnostic post-hoc uniquement; aucune modification de structure",
     "stage": "M8",
     "basis": "native_residuals_lasso_distillation",
-    "max_abs_relative_ires": 0.3447240449568729,
+    "max_abs_relative_ires": 0.34144155393588127,
     "engine": "saemude",
     "min_ipred_abs": 1.0e-6,
     "kind": "posthoc_flux_screen",
-    "mean_abs_relative_ires": 0.05894838214432443,
+    "mean_abs_relative_ires": 0.05966075637552797,
     "reinjected": false,
-    "expression": "0.0076*CONC",
+    "expression": "0.007*CONC",
     "status": "linear_signal",
     "trainable_ude": false,
-    "r2": 0.05273770313551607,
+    "r2": 0.04036822470766954,
     "nonlinear_detected": false,
     "mm_axis_examined": "teste_par_m7",
     "target_flux": "elimination",
@@ -19,12 +19,12 @@
     "terms": [
         {
             "feature": "CONC",
-            "coefficient": 0.0076
+            "coefficient": 0.007
         }
     ],
     "n_points": 120,
     "source_fit": {
-        "bic": 333.24769445601424,
+        "bic": 334.02897857844187,
         "residual_error": "combined",
         "iov": false,
         "structure": "1cmt_lag_Ffix",

@@ -1,17 +1,29 @@
 phase,step,candidate,combination,status,bic,delta_bic_vs_base,bic_gain,beta,rse_beta_pct,eta_corr,selected,note
-forward,1,WT->V:power,WT->V:power,converged,331.2635260099369,0.6822441787685989,0.6822441787685989,0.5549285519595557,NaN,0.49923475159864167,false,insufficient_bic_gain
-forward,1,WT->V:emax,WT->V:emax,converged,331.1252675444207,0.8205026442848293,0.8205026442848293,2.05540711127996,NaN,0.49905047389670576,false,insufficient_bic_gain
-forward,1,WT->KA:linear,WT->KA:linear,converged,332.08218331793836,-0.13641312923283522,-0.13641312923283522,0.40052015311757805,NaN,0.47961845735143516,false,insufficient_bic_gain
-forward,1,WT->KA:exp,WT->KA:exp,converged,332.08218330261934,-0.13641311391381805,-0.13641311391381805,2.9713135529997494,NaN,0.47961845735143505,false,insufficient_bic_gain
-forward,1,WT->V:exp,WT->V:exp,converged,332.1129155533222,-0.1671453646166583,-0.1671453646166583,0.5631565367553613,NaN,0.47180387609436236,false,insufficient_bic_gain
-forward,1,WT->V:linear,WT->V:linear,converged,332.1129155753927,-0.1671453866871957,-0.1671453866871957,0.07591105358191017,NaN,0.47180387609436214,false,insufficient_bic_gain
-forward,1,WT->KA:emax,WT->KA:emax,converged,334.5801181051055,-2.6343479163999746,-2.6343479163999746,5.0,NaN,0.4599759335723844,false,beta_guard
-forward,1,WT->KA:power,WT->KA:power,converged,332.31336273084594,-0.3675925421404145,-0.3675925421404145,2.7059815741908886,NaN,0.4598363319723399,false,insufficient_bic_gain
-forward,1,WT->TLAG:power,WT->TLAG:power,converged,335.797388699055,-3.8516185103494536,-3.8516185103494536,-0.5763434859268782,NaN,-0.2775472420133532,false,insufficient_bic_gain
-forward,1,WT->TLAG:emax,WT->TLAG:emax,converged,334.20626897183536,-2.260498783129833,-2.260498783129833,-4.561859794906872,NaN,-0.27684985876393703,false,insufficient_bic_gain
-forward,1,WT->TLAG:linear,WT->TLAG:linear,converged,335.1972484372181,-3.2514782485125693,-3.2514782485125693,-0.1243141763247311,NaN,-0.26545293561830474,false,insufficient_bic_gain
-forward,1,WT->TLAG:exp,WT->TLAG:exp,converged,335.1972484701217,-3.251478281416155,-3.251478281416155,-0.9222417250880126,NaN,-0.2654529356183046,false,insufficient_bic_gain
-forward,1,WT->CL:power,WT->CL:power,converged,333.979965596049,-2.034195407343475,-2.034195407343475,0.4898967087900277,NaN,0.22815387530254194,false,insufficient_bic_gain
-forward,1,WT->CL:emax,WT->CL:emax,converged,334.1174446904732,-2.1716745017676544,-2.1716745017676544,1.7593594907659549,NaN,0.22765919337947296,false,insufficient_bic_gain
-forward,1,WT->CL:exp,WT->CL:exp,converged,334.1088392045925,-2.163069015887004,-2.163069015887004,0.35019738187792354,NaN,0.20308108741625508,false,insufficient_bic_gain
-forward,1,WT->CL:linear,WT->CL:linear,converged,334.10883920473833,-2.163069016032807,-2.163069016032807,0.047205085060616825,NaN,0.20308108741625494,false,insufficient_bic_gain
+forward,1,WT->V:power,WT->V:power,converged,334.47034899749707,1.4335762073947649,1.4335762073947649,0.6062096810142329,NaN,0.5160712143907912,false,insufficient_bic_gain
+forward,1,WT->V:emax,WT->V:emax,converged,333.5613106312298,2.342614573662047,2.342614573662047,2.3263203580571647,NaN,0.5158833134069478,false,
+forward,1,WT->V:exp,WT->V:exp,converged,334.9942898768933,0.9096353279985578,0.9096353279985578,0.6128843922730336,NaN,0.4887925349109734,false,insufficient_bic_gain
+forward,1,WT->V:linear,WT->V:linear,converged,334.9942898615659,0.909635343325931,0.909635343325931,0.0826141523800958,NaN,0.48879253491097335,false,insufficient_bic_gain
+forward,1,WT->KA:linear,WT->KA:linear,converged,334.80170759581415,1.1022176090776838,1.1022176090776838,0.3681742228782731,NaN,0.48456836074813336,false,insufficient_bic_gain
+forward,1,WT->KA:exp,WT->KA:exp,converged,334.8017076279985,1.102217576893338,1.102217576893338,2.7313508441164736,NaN,0.48456836074813325,false,insufficient_bic_gain
+forward,1,WT->KA:emax,WT->KA:emax,converged,333.0660058658187,2.837919339073153,2.837919339073153,5.0,NaN,0.46554530561436425,false,beta_guard
+forward,1,WT->KA:power,WT->KA:power,converged,334.4677971858014,1.4361280190904608,1.4361280190904608,2.7096527842497253,NaN,0.4654086313220972,false,insufficient_bic_gain
+forward,1,WT->CL:power,WT->CL:power,converged,337.5879366196389,-1.68401141474709,-1.68401141474709,0.40267410959143773,NaN,0.21443710385925313,false,insufficient_bic_gain
+forward,1,WT->CL:emax,WT->CL:emax,converged,337.01550735288487,-1.1115821479930332,-1.1115821479930332,1.446951465946328,NaN,0.2139519167706977,false,insufficient_bic_gain
+forward,1,WT->CL:exp,WT->CL:exp,converged,338.07370998513136,-2.1697847802395245,-2.1697847802395245,0.32950568529026353,NaN,0.19021885224899754,false,insufficient_bic_gain
+forward,1,WT->CL:linear,WT->CL:linear,converged,338.0737099944699,-2.1697847895780455,-2.1697847895780455,0.044415934290181286,NaN,0.19021885224899734,false,insufficient_bic_gain
+forward,1,WT->TLAG:power,WT->TLAG:power,converged,339.028319287255,-3.1243940823631533,-3.1243940823631533,-0.18896718016189912,NaN,-0.1008574682665391,false,insufficient_bic_gain
+forward,1,WT->TLAG:emax,WT->TLAG:emax,converged,338.0527913151587,-2.1488661102668516,-2.1488661102668516,-1.3681774475949726,NaN,-0.10011019377905403,false,insufficient_bic_gain
+forward,2,WT->V:power,WT->V:power,converged,334.47034899749707,1.4335762073947649,-0.9090383662672821,0.6062096810142329,NaN,0.5160712143907912,false,insufficient_bic_gain
+forward,2,WT->V:exp,WT->V:exp,converged,334.9942898768933,0.9096353279985578,-1.432979245663489,0.6128843922730336,NaN,0.4887925349109734,false,insufficient_bic_gain
+forward,2,WT->V:linear,WT->V:linear,converged,334.9942898615659,0.909635343325931,-1.432979230336116,0.0826141523800958,NaN,0.48879253491097335,false,insufficient_bic_gain
+forward,2,WT->KA:linear,WT->V:emax+WT->KA:linear,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.48456836074813336,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->KA:exp,WT->V:emax+WT->KA:exp,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.48456836074813325,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->KA:emax,WT->V:emax+WT->KA:emax,converged,331.95871025134034,3.945214953551499,1.6026003798894521,5.0,NaN,0.46554530561436425,false,beta_guard
+forward,2,WT->KA:power,WT->V:emax+WT->KA:power,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.4654086313220972,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->CL:power,WT->V:emax+WT->CL:power,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.21443710385925313,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->CL:emax,WT->V:emax+WT->CL:emax,converged,337.758268934814,-1.8543437299221637,-4.196958303584211,1.4116233180129567,NaN,0.2139519167706977,false,insufficient_bic_gain
+forward,2,WT->CL:exp,WT->V:emax+WT->CL:exp,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.19021885224899754,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->CL:linear,WT->V:emax+WT->CL:linear,shape_conflict,NaN,NaN,NaN,NaN,NaN,0.19021885224899734,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->TLAG:power,WT->V:emax+WT->TLAG:power,shape_conflict,NaN,NaN,NaN,NaN,NaN,-0.1008574682665391,false,une autre forme de cette covariable est deja dans le modele
+forward,2,WT->TLAG:emax,WT->V:emax+WT->TLAG:emax,converged,335.7197761057183,0.18414909917350997,-2.158465474488537,-0.9999181679752286,NaN,-0.10011019377905403,false,insufficient_bic_gain
+support,0,WT->V:emax,WT->V:emax,converged,335.90392520489183,0.0,2.342614573662047,NaN,NaN,NaN,true,individual_delta_bic_if_removed

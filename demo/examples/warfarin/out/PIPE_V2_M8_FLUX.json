@@ -1,17 +1,17 @@
 {
-    "note": "signal non lineaire detecte; l'homologue saturable A ETE TESTE par le re-controle M7 a jeu d'effets egal et REJETE (gain -228.19 BIC, seuil 10)",
+    "note": "signal non lineaire detecte; l'homologue saturable A ETE TESTE par le re-controle M7 a jeu d'effets egal et REJETE (gain -230.01 BIC, seuil 10)",
     "stage": "M8",
     "basis": "native_residuals_lasso_distillation",
-    "max_abs_relative_ires": 1.7772171823122334,
+    "max_abs_relative_ires": 1.5672007067618114,
     "engine": "saemude",
     "min_ipred_abs": 1.0e-6,
     "kind": "posthoc_flux_screen",
-    "mean_abs_relative_ires": 0.07853984166556925,
+    "mean_abs_relative_ires": 0.07798890765241255,
     "reinjected": false,
-    "expression": "-0.0429*CONC + -4.6995*CONC/(CONC+1.606) + 4.5925*CONC/(CONC+4.817)",
+    "expression": "-0.0345*CONC + -3.8481*CONC/(CONC+1.594) + 3.7479*CONC/(CONC+4.782)",
     "status": "nonlinear_signal",
     "trainable_ude": false,
-    "r2": 0.33511287262773215,
+    "r2": 0.2706131125761577,
     "nonlinear_detected": true,
     "mm_axis_examined": "teste_par_m7",
     "target_flux": "elimination",
@@ -19,24 +19,24 @@
     "terms": [
         {
             "feature": "CONC",
-            "coefficient": -0.0429
+            "coefficient": -0.0345
         },
         {
-            "feature": "CONC/(CONC+1.606)",
-            "coefficient": -4.6995
+            "feature": "CONC/(CONC+1.594)",
+            "coefficient": -3.8481
         },
         {
-            "feature": "CONC/(CONC+4.817)",
-            "coefficient": 4.5925
+            "feature": "CONC/(CONC+4.782)",
+            "coefficient": 3.7479
         }
     ],
-    "n_points": 241,
+    "n_points": 242,
     "source_fit": {
-        "bic": 685.5120445276641,
+        "bic": 681.9096726004478,
         "residual_error": "combined",
         "iov": false,
         "structure": "1cmt_lag_Ffix",
         "converged": true,
-        "n_covariate_effects": 1
+        "n_covariate_effects": 2
     }
 }

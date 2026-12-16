@@ -1,8 +1,8 @@
 structure,courante,status,bic,bic_courante_meme_effets,gain_vs_courante,n_effets,effets_perdus,motif_reference,bic_etat_courant,origine_reference_sortant
-1cmt_lag_Ffix,true,convergé,685.5120445276641,685.5120445276641,0.0,1,,,685.7766373525415,reajustement
-1cmt_oral_Ffix,false,convergé,822.6009803561321,685.5120445276641,-137.08893582846804,1,,,NaN,
-1cmt_transit_mm_Ffix,false,non convergé,913.7003082975015,685.5120445276641,-228.18826376983736,1,,,NaN,
-2cmt_transit_Ffix,false,convergé,721.2140133202333,685.5120445276641,-35.70196879256923,1,,,NaN,
-1cmt_fo_mm_Ffix,false,non convergé,949.7763253845696,685.5120445276641,-264.26428085690554,1,,,NaN,
-1cmt_transit_Ffix_n4,false,convergé,700.2698889170894,685.5120445276641,-14.757844389425259,1,,,NaN,
-1cmt_lag_mm_Ffix,false,non convergé,922.8074489472289,685.5120445276641,-237.29540441956476,1,,,NaN,
+1cmt_lag_Ffix,true,convergé,681.9096726004478,681.9096726004478,0.0,2,,,685.2773746552579,reajustement
+1cmt_oral_Ffix,false,convergé,820.0669294770881,681.9096726004478,-138.1572568766403,2,,,NaN,
+1cmt_transit_mm_Ffix,false,non convergé,913.6544883900175,683.6494151133646,-230.00507327665287,1,WT->CL,,NaN,
+2cmt_transit_Ffix,false,convergé,718.9179994339576,681.9096726004478,-37.00832683350973,2,,,NaN,
+1cmt_fo_mm_Ffix,false,non convergé,949.5927383108791,683.6494151133646,-265.9433231975145,1,WT->CL,,NaN,
+1cmt_transit_Ffix_n4,false,convergé,699.9193539464568,681.9096726004478,-18.00968134600896,2,,,NaN,
+1cmt_lag_mm_Ffix,false,non convergé,925.7849027512582,683.6494151133646,-242.13548763789356,1,WT->CL,,NaN,

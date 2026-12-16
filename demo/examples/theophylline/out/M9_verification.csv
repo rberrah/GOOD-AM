@@ -1,18 +1,18 @@
 gate,status,value,threshold,message
 model_state,pass,12/123,"n_subjects>0,n_obs>0",taille du jeu dans l'état
 parameter_vector,pass,"params=4, theta=4","same length, finite",vecteur theta final cohérent
-objective,pass,285.18053024731535,finite,diagnostic numérique présent
-BIC,pass,333.3023738010395,finite,diagnostic numérique présent
-AIC,pass,305.18053024731535,finite,diagnostic numérique présent
+objective,pass,287.6582669372013,finite,diagnostic numérique présent
+BIC,pass,335.78011049092544,finite,diagnostic numérique présent
+AIC,pass,307.6582669372013,finite,diagnostic numérique présent
 fit_converged,pass,true,true,critère de convergence du moteur
-rse,pass,22.941204006004025,<=100.0%,RSE max theta/beta disponible pour qualification
+rse,pass,23.58567751495104,<=100.0%,RSE max theta/beta disponible pour qualification
 covariance_usable,pass,true,true,covariance post-fit exploitable
-fim_condition,pass,28.718431821009904,<=1.0e10,conditionnement de la matrice d'information
+fim_condition,pass,31.66008700130126,<=1.0e10,conditionnement de la matrice d'information
 cwres_available,pass,true,true,CWRES présents dans le contrat final
-cwres_mean,pass,-0.03545870585687523,abs <= 0.5,biais moyen des CWRES
-iwres_within2,pass,0.9512195121951219,>=0.7,"fraction des IWRES dans [-2,2]"
-vpc_coverage_90,pass,0.8455284552845529,finite,diagnostic simulationnel disponible
-pcvpc_coverage_90,pass,0.85,finite,diagnostic simulationnel disponible
+cwres_mean,pass,-0.025452119947370812,abs <= 0.5,biais moyen des CWRES
+iwres_within2,pass,0.959349593495935,>=0.7,"fraction des IWRES dans [-2,2]"
+vpc_coverage_90,pass,0.8617886178861789,finite,diagnostic simulationnel disponible
+pcvpc_coverage_90,pass,0.8666666666666667,finite,diagnostic simulationnel disponible
 has_steady_state,pass,0.0,finite,diagnostic numérique présent
 n_steady_state_events,pass,0.0,finite,diagnostic numérique présent
 n_steady_state_with_ii,pass,0.0,finite,diagnostic numérique présent

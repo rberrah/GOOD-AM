@@ -1,7 +1,7 @@
 {
-    "manifest_path": "<GOODAM>/runs/20261215-184251_warfarin_quick/out/PIPE_V2_B_MODEL_MANIFEST.json",
+    "manifest_path": "<GOODAM>/runs/20261216-164604_warfarin_article/out/PIPE_V2_B_MODEL_MANIFEST.json",
     "m9_status": "pass",
     "schema_version": "pillar_b_m10_export_v0.1",
-    "summary_path": "<GOODAM>/runs/20261215-184251_warfarin_quick/out/PIPE_V2_SUMMARY.json",
+    "summary_path": "<GOODAM>/runs/20261216-164604_warfarin_article/out/PIPE_V2_SUMMARY.json",
     "reference_ready": true
 }

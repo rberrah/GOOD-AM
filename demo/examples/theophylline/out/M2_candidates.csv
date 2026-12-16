@@ -1,7 +1,7 @@
 model,status,bic,bic_brut,ofv,iiv_level,core_rse,iwres,vpc,converged,admissible,motifs
-1cmt_oral_Ffix,convergé,388.01,388.01,349.51,full_km_si_converge,19.0,0.927,0.878,true,true,
-2cmt_lag_Ffix,convergé,350.64,350.64,283.27,full_km_si_converge,26.9,0.951,0.854,true,false,rse_effets_fixes = 166.49 > 30.0
-1cmt_lag_mm_Ffix,convergé,344.0,344.0,286.26,full_km_si_converge,61.4,0.959,0.87,true,false,rse_effets_fixes = 61.43 > 30.0
-1cmt_lag_Ffix,convergé,332.4,332.4,284.28,full_km_si_converge,23.0,0.959,0.862,true,true,
-1cmt_fo_mm_Ffix,convergé,402.71,402.71,354.58,full_km_si_converge,76.0,0.927,0.87,true,false,rse_effets_fixes = 76.01 > 30.0
-1cmt_transit_Ffix_n2,convergé,350.91,346.1,307.6,full_km_si_converge,14.9,0.935,0.854,true,true,
+1cmt_oral_Ffix,convergé,388.83,388.83,350.34,full_km_si_converge,20.3,0.927,0.87,true,true,
+2cmt_lag_Ffix,convergé,353.97,353.97,286.6,full_km_si_converge,23.7,0.943,0.829,true,false,rse_effets_fixes = 282.67 > 30.0
+1cmt_lag_mm_Ffix,convergé,345.08,345.08,287.34,full_km_si_converge,61.5,0.943,0.854,true,false,rse_effets_fixes = 61.54 > 30.0
+1cmt_lag_Ffix,convergé,335.75,335.75,287.63,full_km_si_converge,25.9,0.959,0.862,true,true,
+1cmt_fo_mm_Ffix,convergé,402.78,402.78,354.66,full_km_si_converge,78.1,0.927,0.886,true,false,rse_effets_fixes = 78.07 > 30.0
+1cmt_transit_Ffix_n2,convergé,351.72,346.91,308.41,full_km_si_converge,15.7,0.935,0.862,true,true,

@@ -1,1 +1,2 @@
 effect,covariate,parameter,shape,beta,rse_beta_pct,individual_delta_bic
+WT->V:emax,WT,V,emax,2.3263203580571647,48.343954034235594,2.342614573662047

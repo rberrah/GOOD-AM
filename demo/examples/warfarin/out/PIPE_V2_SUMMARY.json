@@ -1,6 +1,7 @@
 {
     "M_FINAL_effects": [
-        "WT->V"
+        "WT->V",
+        "WT->CL"
     ],
     "structural_candidates_not_evaluated_within_budget": [
     ],
@@ -25,7 +26,7 @@
         "tolerance_m2ll_similaire": 3.84,
         "rse_parametre_max_pct": 50,
         "max_candidates": 12,
-        "n_ajustements": 4,
+        "n_ajustements": 3,
         "n_iterations": 2,
         "corr_threshold": 0.15,
         "journal": [
@@ -47,25 +48,16 @@
                 "force": false,
                 "effet": "AGE->CL",
                 "prefere": false,
-                "cout_retrait": 0.8961009343989872
-            },
-            {
-                "iteration": 1,
-                "retire": true,
-                "sens": "arriere",
-                "force": false,
-                "effet": "WT->CL",
-                "prefere": false,
-                "cout_retrait": 1.5811253975741693
+                "cout_retrait": 0.5839521028801755
             },
             {
                 "iteration": 1,
                 "retire": false,
                 "sens": "arriere",
                 "force": false,
-                "effet": "WT->V",
+                "effet": "WT->CL",
                 "prefere": false,
-                "cout_retrait": 23.807362072125102
+                "cout_retrait": 3.801289180872459
             },
             {
                 "agregation": "aucune : un sujet par patient",
@@ -98,23 +90,24 @@
         "n_added_by_prior": 0,
         "prior_path": ""
     },
-    "source_dataset": "<GOODAM>/runs/20261215-184251_warfarin_quick/data.csv",
+    "source_dataset": "<GOODAM>/runs/20261216-164604_warfarin_article/data.csv",
     "M_FINAL_betas": {
-        "WT->V": 0.9019117989887422
+        "WT->V": 0.9061890392724163,
+        "WT->CL": 0.6116433024518184
     },
     "M_FINAL_sigma": {
         "residual_error": "combined",
-        "sigma_prop": 0.06765398483895287,
-        "sigma_add": 0.28213953642880796
+        "sigma_prop": 0.06806680296806554,
+        "sigma_add": 0.2743114950220897
     },
     "stopped_by_rule": false,
     "parallel_structural_model": null,
     "marginal_truncated": false,
     "completed_budget": false,
-    "bic": 685.7766373525415,
+    "bic": 685.2773746552579,
     "mm_not_identified": false,
     "dataset_id": "data",
-    "structural_candidate_time_budget_s": 300,
+    "structural_candidate_time_budget_s": 900,
     "cohort_definition": null,
     "structural_basis": "bic_adjudicator_overruled",
     "param_estimability": "identified",
@@ -162,7 +155,7 @@
             }
         }
     },
-    "ofv": 627.3802870163362,
+    "ofv": 623.4152884162529,
     "converged": true,
     "at_bound": false,
     "compound_source": "dataset_stem_heuristic",
@@ -175,9 +168,9 @@
         "regle": "L32 (O, 2026-10-31) : au-delà du seuil de divergence, la référence est la MEILLEURE des deux, c'est-à-dire le BIC le plus BAS — donc le ΔBIC est resserré quel que soit le signe de l'écart. Générique, pas « si MM ».",
         "origine": "point_fixe_eta_map",
         "seuil_de_divergence": 0.001,
-        "ecart": -2.6477891879039817e-8,
-        "bic_retenu": 709.7830393647803,
-        "bic_point_fixe": 709.7830393647803,
-        "bic_optimisation_separee": 709.7830393912582
+        "ecart": 3.751665644813329e-12,
+        "bic_retenu": 713.6433795774371,
+        "bic_point_fixe": 713.6433795774371,
+        "bic_optimisation_separee": 713.6433795774334
     }
 }

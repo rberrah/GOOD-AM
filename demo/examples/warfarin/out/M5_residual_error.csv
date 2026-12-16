@@ -1,2 +1,2 @@
 residual_error,status,bic,sigma_add,sigma_prop,converged,n_indefinies,admissible,motifs,note
-combined,convergé,685.7766373525415,0.28213953642880796,0.06765398483895287,true,0,true,,
+combined,convergé,685.2773746552579,0.2743114950220897,0.06806680296806554,true,0,false,rse_effets_fixes = 41.6 > 30.0,

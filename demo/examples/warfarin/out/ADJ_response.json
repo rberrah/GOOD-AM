@@ -1,12 +1,12 @@
 {
   "status": "ok",
   "scores": {
-    "1cmt_oral_Ffix": 0.0024190000258386135,
-    "1cmt_transit_mm_Ffix": 0.010152000002563,
-    "1cmt_lag_Ffix": 0.0003809999907389283,
-    "2cmt_transit_Ffix": 0.00020199999562464654,
-    "1cmt_fo_mm_Ffix": 6.0999998822808266e-05,
-    "1cmt_transit_Ffix_n4": 0.009934999980032444
+    "1cmt_oral_Ffix": 0.0009379999828524888,
+    "1cmt_transit_mm_Ffix": 0.11873500049114227,
+    "1cmt_lag_Ffix": 0.00028899998869746923,
+    "2cmt_transit_Ffix": 0.00021499999274965376,
+    "1cmt_fo_mm_Ffix": 0.0003319999959785491,
+    "1cmt_transit_Ffix_n4": 0.013674999587237835
   },
   "selected": "1cmt_transit_mm_Ffix",
   "model_path": "<GOODAM>/engine/artifacts/pillar_b_adjudicator/adjudicator_julia_kb.joblib",

@@ -1,4 +1,4 @@
 decision_type,candidate,status,bic,delta_bic_vs_current,converged,iiv_mask,iov_mask,n_iiv_active,n_iov_active,omega_max,omega_k_max,shrinkage_pct,dropped,note
-iiv_baseline,current,convergé,684.6635199837093,-1.233505902608158,true,1111,,4,0,0.523723690175812,NaN,NaN,false,
-iiv_drop,V,convergé,734.3682136553902,49.70469367168084,true,1110,,3,0,0.6928673628857346,NaN,10.440653627411034,false,
+iiv_baseline,current,convergé,684.590979631178,0.154629832204364,true,1111,,4,0,0.9126378632184098,NaN,NaN,false,
+iiv_drop,V,convergé,734.7381083340304,50.14712870285234,true,1110,,3,0,0.7092644098371149,NaN,9.016454069384128,false,
 iov,none,not_applicable,NaN,NaN,false,1111,,4,0,NaN,NaN,NaN,false,aucun regroupement ORIG_ID multi-occasion

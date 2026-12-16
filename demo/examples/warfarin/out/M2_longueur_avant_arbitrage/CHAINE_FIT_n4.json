@@ -1,45 +1,45 @@
 {
     "depart_retenu": "theta_n3",
-    "ecart_bic_entre_departs": 1.6005,
-    "ecart_ofv_entre_departs": 1.6005,
+    "ecart_bic_entre_departs": 2.2491,
+    "ecart_ofv_entre_departs": 2.2491,
     "theta": [
-        2.439325380504777,
-        0.1325343506441143,
-        7.967629910270362
+        2.4065137309151496,
+        0.13268666921854166,
+        7.961441378894604
     ],
     "omega": [
-        0.34973930587221486,
-        0.08540569592130881,
-        0.04943226959199419
+        0.38357939051960316,
+        0.08398498223404799,
+        0.047929925658353675
     ],
     "n_transit": 4,
     "clinical_use": false,
-    "bic": 720.9045499957477,
+    "bic": 721.9872982655169,
     "structure": "1cmt_transit_Ffix_n4",
-    "ofv": 676.9600584490233,
+    "ofv": 678.0428067187925,
     "converged": true,
     "research_poc_only": true,
     "n_ajustements": 2,
     "departs": [
         {
-            "bic": 722.5050610225895,
-            "budget_s": 300,
+            "bic": 724.2364316290924,
+            "budget_s": 900,
             "retenu": false,
             "tronque": false,
-            "ofv": 678.5605694758651,
+            "ofv": 680.291940082368,
             "converged": true,
-            "duree_s": 1,
+            "duree_s": 1.4,
             "depart": "init_appelant"
         },
         {
-            "bic": 720.9045499957477,
-            "budget_s": 300,
+            "bic": 721.9872982655169,
+            "budget_s": 900,
             "retenu": true,
             "tronque": false,
             "traduction": "3 θ traduits (noms de l'ajustement n3)",
-            "ofv": 676.9600584490233,
+            "ofv": 678.0428067187925,
             "converged": true,
-            "duree_s": 0.9,
+            "duree_s": 1.3,
             "depart": "theta_n3",
             "source_n": 3
         }
