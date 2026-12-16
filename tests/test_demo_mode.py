@@ -39,6 +39,14 @@ for r in runs:                                     # every shipped run renders i
     at.run()
     assert not at.exception, ("history", r.name, [e.value for e in at.exception])
     assert any(h.value == "BIC as the model was built" for h in at.subheader), r.name
+    assert any(h.value == "How the estimates converged" for h in at.subheader), r.name
+    at.sidebar.radio[0].set_value("Model")
+    at.run()
+    assert any(h.value == "What if? Move a covariate" for h in at.subheader), r.name
+    for sl in at.slider:                           # moving a covariate recomputes the curve
+        sl.set_value(sl.max)
+        at.run()
+        assert not at.exception, ("what if", r.name, [e.value for e in at.exception])
 at.sidebar.radio[0].set_value("Model")
 at.run()
 assert not [b for b in at.button if b.label == "Start the run"]

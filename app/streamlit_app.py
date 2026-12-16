@@ -25,6 +25,7 @@ import engine_messages as em  # noqa: E402
 import goodam_core as gc  # noqa: E402
 import history  # noqa: E402
 import symbolic  # noqa: E402
+import whatif  # noqa: E402
 import ui  # noqa: E402
 
 st.set_page_config(page_title="GOOD AM", page_icon="💊", layout="wide")
@@ -465,6 +466,7 @@ def page_results():
                   ("Run time", f"{(stt.get('wall_s') or 0) / 60:.0f} min")])
     with right:
         st.html(ui.model_svg(struct))
+    whatif.render(run)
     st.subheader("Parameters")
     st.dataframe(params, hide_index=True, width="stretch")
     st.caption("RSE = relative standard error. Above about 50 % the data determine the value poorly.")

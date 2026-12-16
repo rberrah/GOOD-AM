@@ -87,6 +87,29 @@ def _bic_path(run: Path, cand: pd.DataFrame, m7: pd.DataFrame):
                "enough for the parameters it adds.")
 
 
+def _convergence(out: Path):
+    t = _csv(out, "M9_trajectoire_saem.csv")
+    th = [c for c in t.columns if c.startswith("theta_")]
+    if len(t) < 3 or not th:
+        return
+    st.subheader("How the estimates converged")
+    rel = t[th].apply(pd.to_numeric, errors="coerce") / pd.to_numeric(t[th].iloc[-1], errors="coerce")
+    it = t["iter"]
+    def lines(k):
+        return [go.Scatter(x=it[:k + 1], y=rel[c][:k + 1], mode="lines+markers", name=c[6:]) for c in th]
+    fig = go.Figure(data=lines(0), frames=[go.Frame(data=lines(k), name=str(k)) for k in range(len(t))])
+    lo, hi = float(rel.min().min()), float(rel.max().max())
+    fig.update_layout(xaxis=dict(range=[float(it.min()), float(it.max())], title="SAEM iteration"),
+                      yaxis=dict(range=[lo - 0.05 * (hi - lo), hi + 0.05 * (hi - lo)], title="estimate ÷ final value"),
+                      updatemenus=[dict(type="buttons", x=0, y=1.18, xanchor="left", showactive=False,
+                                        buttons=[dict(label="▶ Play", method="animate",
+                                                      args=[None, {"frame": {"duration": 450, "redraw": True},
+                                                                   "fromcurrent": True, "transition": {"duration": 0}}])])])
+    st.plotly_chart(ui.fig_style(fig, 380), width="stretch")
+    st.caption("Press Play. Each line is a typical parameter divided by its final value: the stochastic algorithm "
+               "(SAEM) first explores, then settles at 1 as the estimates stabilise.")
+
+
 def render(run: Path, done: set):
     out = run / "out"
     state = gc.read_json(out / "model_state.json") or {}
@@ -99,6 +122,7 @@ def render(run: Path, done: set):
     _timeline(run, done)
     st.subheader("BIC as the model was built")
     _bic_path(run, cand, m7)
+    _convergence(out)
 
     final = state.get("structure", "")
     if len(cand):
