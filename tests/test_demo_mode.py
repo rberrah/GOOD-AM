@@ -23,12 +23,16 @@ assert len([b for b in at.button if b.label == "Open"]) == len(runs)
 at.sidebar.radio[0].set_value("Symbolic discovery")
 at.run()
 assert not at.exception, [e.value for e in at.exception]
-assert len(at.get("plotly_chart")) == 2 and len(at.dataframe) == 1
+assert len(at.get("plotly_chart")) >= 2 and len(at.dataframe) == 2
 sel = [x for x in at.selectbox if x.label == "Scenario"][0]
 for opt in sel.options:                            # every discovery scenario renders
     sel.set_value(opt)
     at.run()
     assert not at.exception, (opt, [e.value for e in at.exception])
+    for ss in [x for x in at.select_slider if x.label == "Replicate"]:   # the replicate inspector too
+        ss.set_value(ss.options[-1])
+        at.run()
+        assert not at.exception, (opt, "replicate", [e.value for e in at.exception])
     sel = [x for x in at.selectbox if x.label == "Scenario"][0]
 at.sidebar.radio[0].set_value("Model")
 at.run()

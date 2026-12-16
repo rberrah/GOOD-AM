@@ -66,30 +66,73 @@ def page():
     st.caption("F1a and F1c are controls: in F1a the true effect is already a predefined form, in F1c there is no "
                "effect; success there means not being fooled. F4b is a declared negative result.")
 
-    st.subheader("One equation, against the truth")
+    st.subheader("Scenario by scenario: every equation GOOD AM proposed")
     pick = st.selectbox("Scenario", [f"{s['id']} · {s['title']}" for s in sc], index=1)
     s = sc[[f"{x['id']} · {x['title']}" for x in sc].index(pick)]
     st.markdown(s["text"])
-    ex = s.get("example")
-    if not ex:
-        st.info("No equation was retained in this scenario, as expected for a null control.")
-        return
+    reps = s.get("replicates") or []
     a, b = st.columns([3, 2], gap="large")
     with a:
-        st.markdown(f"**Retained equation** ({ex['replicate']}, on {ex['parameter']}):")
-        st.code(ex["equation"], language="text")
-        st.markdown(f"**True function**: `{ex.get('true_form') or 'see the article'}`")
-        ui.stats([("Correlation with the truth", f"{ex['r_with_true']:.3f}"),
-                  ("Discoveries", f"{s['n_success']}/{s['n_replicates']}")])
+        st.markdown(f"**Simulated effect on {s.get('parameter') or '?'}**: `{s.get('true_form') or 'see the article'}`  \n"
+                    f"**Covariates that act**: {', '.join(s.get('acting') or []) or 'none'}  \n"
+                    f"**Decoys offered to the search**: {', '.join(s.get('decoys') or []) or 'none'}")
+        tr = (f"{s['transfer_success']}/{s['transfer_done']}" if s.get("transfer_done") else "n/a")
+        ui.stats([("Discoveries", f"{s['n_success']}/{s['n_replicates']}"),
+                  ("Needed to pass", f"{s['pass_threshold']}/{s['n_replicates']}"),
+                  ("Confirmed on new data", tr)])
     with b:
-        fig = go.Figure(go.Scatter(x=ex["z_true_std"], y=ex["z_found_std"], mode="markers", name="subjects",
-                                   marker=dict(color=ui.ACCENT, size=6, opacity=0.7)))
-        lo = min(ex["z_true_std"] + ex["z_found_std"]) - 0.2
-        hi = max(ex["z_true_std"] + ex["z_found_std"]) + 0.2
-        fig.add_trace(go.Scatter(x=[lo, hi], y=[lo, hi], mode="lines", line=dict(dash="dash", color="#94A3B8"),
-                                 name="identity"))
-        fig.update_layout(xaxis_title="true effect (standardised)", yaxis_title="equation (standardised)",
-                          showlegend=False)
-        st.plotly_chart(ui.fig_style(fig, 360), width="stretch")
-    st.caption("Each point is a simulated subject. A discovered equation need not look like the true one: it must "
-               "rank and scale the subjects the same way.")
+        used = {}
+        for r in reps:
+            for c in r.get("covariates_used") or []:
+                used[c] = used.get(c, 0) + 1
+        if used:
+            names = sorted(used, key=lambda c: -used[c])
+            fig = go.Figure(go.Bar(x=[used[c] for c in names], y=names, orientation="h",
+                                   marker_color=[ui.ACCENT if c in (s.get("acting") or []) else LIGHT for c in names]))
+            fig.update_layout(xaxis_title="equations using it (of 20)", yaxis=dict(autorange="reversed"))
+            st.plotly_chart(ui.fig_style(fig, 260), width="stretch")
+            st.caption("Green: covariates that really act. Grey: decoys.")
+        else:
+            st.info("No equation was proposed in any replicate.")
+
+    def tick(v):
+        return "✓" if v else "✗"
+    table = [{"Replicate": r["replicate"].split("_")[-1],
+              "Equation proposed by GOOD AM": r.get("equation") or f"none: {r.get('stopped', '')}",
+              "Covariates": ", ".join(r.get("covariates_used") or []),
+              "Complexity": r.get("complexity"),
+              "ΔBIC vs best fixed form": None if r.get("delta_vs_fixed") is None else round(r["delta_vs_fixed"], 1),
+              "r with truth": None if r.get("r_with_true") is None else round(r["r_with_true"], 3),
+              "Discovery": tick(r["success"]),
+              "Confirmed on new data": "–" if not r.get("transfer") else tick(r["transfer"]["success"])}
+             for r in reps]
+    st.dataframe(table, hide_index=True, width="stretch")
+    st.caption("Discovery: ΔBIC below −6 and r ≥ 0.9. Confirmed on new data: the same equation, refitted on the next "
+               "independently simulated replicate, still beats the best fixed form there.")
+
+    with_eq = [r for r in reps if r.get("equation")]
+    if not with_eq:
+        return
+    st.markdown("**Look at one replicate**")
+    k = st.select_slider("Replicate", options=[r["replicate"].split("_")[-1] for r in with_eq])
+    r = next(x for x in with_eq if x["replicate"].split("_")[-1] == k)
+    c1, c2 = st.columns([3, 2], gap="large")
+    with c1:
+        st.latex(r"z = " + (r.get("latex") or r["equation"]))
+        ui.stats([("ΔBIC vs best fixed form", f"{r['delta_vs_fixed']:.1f}" if r.get("delta_vs_fixed") is not None else "n/a"),
+                  ("r with truth", f"{r['r_with_true']:.3f}" if r.get("r_with_true") is not None else "n/a"),
+                  ("Discovery", "yes" if r["success"] else "no")])
+        st.caption(f"The model uses {s.get('parameter') or 'the parameter'}_i = θ · exp(β · z), with z the "
+                   "equation above, standardised; β and θ are refitted.")
+    with c2:
+        if r.get("z_true_std"):
+            fig = go.Figure(go.Scatter(x=r["z_true_std"], y=r["z_found_std"], mode="markers",
+                                       marker=dict(color=ui.ACCENT, size=6, opacity=0.7)))
+            lo = min(r["z_true_std"] + r["z_found_std"]) - 0.2
+            hi = max(r["z_true_std"] + r["z_found_std"]) + 0.2
+            fig.add_trace(go.Scatter(x=[lo, hi], y=[lo, hi], mode="lines", line=dict(dash="dash", color="#94A3B8")))
+            fig.update_layout(xaxis_title="true effect (standardised)", yaxis_title="equation (standardised)",
+                              showlegend=False)
+            st.plotly_chart(ui.fig_style(fig, 320), width="stretch")
+            st.caption("Each point is a simulated subject: an equation need not look like the true one, it must "
+                       "rank and scale the subjects the same way.")
