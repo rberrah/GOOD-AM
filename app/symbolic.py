@@ -97,17 +97,34 @@ def page():
 
     def tick(v):
         return "✓" if v else "✗"
+
+    def final(r):
+        f = r.get("final_effect") or {}
+        if f.get("kind") == "equation":
+            rse = f" (RSE {f['rse_pct']:.0f} %)" if f.get("rse_pct") is not None else ""
+            return f"the discovered equation · β = {f['beta']:.3g}{rse}"
+        if f.get("kind") == "fixed":
+            return (f"{f.get('covariate')} → {s.get('parameter')} ({f.get('shape')}) · β = {f['beta']:.3g}"
+                    if f.get("beta") is not None else f"{f.get('covariate')} ({f.get('shape')})")
+        return "no covariate"
+
+    kinds = [(r.get("final_effect") or {}).get("kind") for r in reps]
+    st.markdown(f"**Effect kept in the final model**: the discovered equation in **{kinds.count('equation')}**, a "
+                f"predefined form in **{kinds.count('fixed')}**, no covariate in **{kinds.count('none')}** of the "
+                f"{len(reps)} replicates.")
     table = [{"Replicate": r["replicate"].split("_")[-1],
               "Equation proposed by GOOD AM": r.get("equation") or f"none: {r.get('stopped', '')}",
               "Covariates": ", ".join(r.get("covariates_used") or []),
               "Complexity": r.get("complexity"),
               "ΔBIC vs best fixed form": None if r.get("delta_vs_fixed") is None else round(r["delta_vs_fixed"], 1),
               "r with truth": None if r.get("r_with_true") is None else round(r["r_with_true"], 3),
+              "Effect kept in the final model": final(r),
               "Discovery": tick(r["success"]),
               "Confirmed on new data": "–" if not r.get("transfer") else tick(r["transfer"]["success"])}
              for r in reps]
     st.dataframe(table, hide_index=True, width="stretch")
-    st.caption("Discovery: ΔBIC below −6 and r ≥ 0.9. Confirmed on new data: the same equation, refitted on the next "
+    st.caption("Effect kept: GOOD AM keeps the equation when it beats the best predefined form by more than 6 BIC "
+               "points, otherwise that predefined form if it improves on no covariate. Discovery: ΔBIC below −6 and r ≥ 0.9. Confirmed on new data: the same equation, refitted on the next "
                "independently simulated replicate, still beats the best fixed form there.")
 
     with_eq = [r for r in reps if r.get("equation")]
@@ -122,6 +139,7 @@ def page():
         ui.stats([("ΔBIC vs best fixed form", f"{r['delta_vs_fixed']:.1f}" if r.get("delta_vs_fixed") is not None else "n/a"),
                   ("r with truth", f"{r['r_with_true']:.3f}" if r.get("r_with_true") is not None else "n/a"),
                   ("Discovery", "yes" if r["success"] else "no")])
+        st.markdown(f"**Effect kept in the final model**: {final(r)}")
         st.caption(f"The model uses {s.get('parameter') or 'the parameter'}_i = θ · exp(β · z), with z the "
                    "equation above, standardised; β and θ are refitted.")
     with c2:
